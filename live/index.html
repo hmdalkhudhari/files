@@ -61,13 +61,13 @@
     return waitView();
   }
 
-  const EMOJIS = ['🦁','🐯','🦅','🐺','🦊','🐼','🐬','🦈','🐉','🦄','🚀','⚡','🔥','💎','🎯','🧠','🤖','👾','🏆','⭐','🌙','☕','🎮','🛠️'];
+  const EMOJIS = ['🏗️', '📐', '📏', '🧱', '⚙️', '🔧', '🛠️', '🧭', '🗺️', '🏛️', '🌉', '🏢', '🏭', '⚡', '💡', '🔬', '🧪', '💻', '📊', '📈', '🎯', '🧠', '🚀', '💎'];
   function joinView() {
     if (document.activeElement && document.activeElement.id === 'nm') return; // don't wipe while typing
     let emo = localStorage.getItem('live-emoji') || '';
-    app.innerHTML = `<h1>هلا فيك 👋</h1><p class="sub">١. اكتب اسمك</p>
+    app.innerHTML = `<h1>أهلاً بك</h1><p class="sub">١. اكتب اسمك</p>
       <input class="field" id="nm" placeholder="اسمك" maxlength="20" value="${E(localStorage.getItem('live-name') || '')}">
-      <p class="sub">٢. اختر إيموجي يمثلك</p>
+      <p class="sub">٢. اختر رمزك</p>
       <div class="emogrid">${EMOJIS.map(e => `<button class="emo${e === emo ? ' on' : ''}" data-e="${e}">${e}</button>`).join('')}</div>
       <button class="btn" id="go">ادخل</button>`;
     app.querySelectorAll('.emo').forEach(b => b.onclick = () => { emo = b.dataset.e; app.querySelectorAll('.emo').forEach(x => x.classList.toggle('on', x === b)); });
