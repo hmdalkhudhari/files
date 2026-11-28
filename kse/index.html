@@ -51,13 +51,13 @@ h1{font-size:28px;font-weight:900;line-height:1.35;margin-bottom:6px}
 
   <!-- 1. الدخول -->
   <section id="login" class="hide">
-    <h1>هلا فيك 👋</h1>
+    <h1>أهلاً بك في الدورة</h1>
     <p class="sub">سجّل دخولك مرة وحدة، وبعدها كل شي بالدورة من هني.</p>
     <input class="field" id="nm" placeholder="اسمك" maxlength="30" autocomplete="name">
     <input class="field" id="em" type="email" placeholder="إيميلك" maxlength="80" autocomplete="email" dir="ltr" style="text-align:right">
     <p class="err" id="err"></p>
-    <p class="sub">اختر إيموجي يمثلك</p>
-    <p class="hint">اسحب يمين ويسار 👈👉</p>
+    <p class="sub">اختر رمزك</p>
+    <p class="hint">اسحب يميناً ويساراً</p>
     <div class="emogrid" id="emos"></div>
     <button class="btn" id="go">ادخل</button>
     <p class="hint" style="margin-top:10px;text-align:center">بياناتك للدورة بس، وتوصل للمدرب.</p>
@@ -66,7 +66,7 @@ h1{font-size:28px;font-weight:900;line-height:1.35;margin-bottom:6px}
   <!-- 2. الرئيسية -->
   <section id="home" class="hide">
     <h1 id="hi">هلا</h1>
-    <p class="sub">اختر وين تروح. تابع مع المدرب، ولما يقول «افتحوا…» اضغط نفس البطاقة.</p>
+    <p class="sub">تابع مع المدرب، وافتح القسم اللي يطلبه.</p>
     <div class="grid">
       <a class="tile gold" href="../agent/"><span class="ic">📋</span><b>البرومبتات</b><span>انسخ الأمر والصقه بـ Claude</span></a>
       <a class="tile" href="../engineers-course/"><span class="ic">✅</span><b>الاختبارات</b><span>اختبار كل محور ونهاية كل يوم</span></a>
@@ -96,7 +96,7 @@ h1{font-size:28px;font-weight:900;line-height:1.35;margin-bottom:6px}
 <script src="../live/config.js"></script>
 <script src="../live/common.js"></script>
 <script>
-const EMOJIS=['🦁','🐻','🐨','🐸','🐙','🦉','🐝','🦋','🌴','🌊','🏗️','📐','🧱','⚙️','💡','📊','🐯','🦅','🐺','🦊','🐼','🐬','🦈','🐉','🦄','🚀','⚡','🔥','💎','🎯','🧠','🤖','👾','🏆','⭐','🌙','☕','🎮','🛠️'];
+const EMOJIS=['🏗️','📐','📏','🧱','⚙️','🔧','🛠️','🧭','🗺️','🏛️','🌉','🏢','🏭','⚡','💡','🔬','🧪','💻','📊','📈','🎯','🧠','🚀','💎'];
 const DAYS=[
  {t:'اليوم ١',h:'نفهم المحرك',items:['المحور ١: من الذكاء الاصطناعي لين الـ LLM (٥ طبقات)','شلون يكتب النموذج، والـ Context Window، والهلوسة','من التوليدي إلى الوكيل: حلقة الفحص','أنشطة: روتين الصباح · اصطد الهلوسة · كن أنت الوكيل · أتمتة ولا وكيل','مسابقة اليوم الأول لايف + بطاقة وكيلك']},
  {t:'اليوم ٢',h:'نكلمه ونبني الوكيل',items:['مراجعة اليوم الأول','هندسة البرومبت: الدور، المهمة، السياق، الشكل، القيود','لعبة: وش الناقص؟','نبني وكيلك داخل Claude Project بالأمر القوي','اختبار نهاية اليوم الثاني']},
@@ -132,7 +132,7 @@ function home(){
   const nm=localStorage.getItem('live-name'),e=localStorage.getItem('live-emoji');
   if(!nm||!e||!localStorage.getItem('kse-email')) return login();
   $('#who').textContent=e+' '+nm+' · غيّر';$('#who').classList.remove('hide');
-  $('#hi').textContent='هلا '+nm+' '+e;
+  $('#hi').textContent='أهلاً م. '+nm;
   show('home');
   if(location.hash==='#content') content();
 }
