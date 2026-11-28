@@ -18,8 +18,8 @@ h1{font-size:28px;font-weight:900;line-height:1.35;margin-bottom:6px}
 .sub{color:var(--mut);font-size:16px;line-height:1.6;margin-bottom:16px}
 .field{width:100%;background:var(--navy);border:2px solid var(--line);border-radius:14px;padding:14px;color:#fff;font:700 18px Tajawal;margin-bottom:16px}
 .field:focus{outline:none;border-color:var(--gold)}
-.emogrid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:18px}
-.emo{font-size:26px;background:var(--navy);border:2px solid var(--line);border-radius:12px;padding:8px 0;cursor:pointer}
+.emogrid{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;margin-bottom:12px;-webkit-overflow-scrolling:touch;scrollbar-width:none}.emogrid::-webkit-scrollbar{display:none}
+.emo{flex:none;width:56px;scroll-snap-align:start;font-size:26px;background:var(--navy);border:2px solid var(--line);border-radius:12px;padding:8px 0;cursor:pointer}
 .emo.on{border-color:var(--gold);background:rgba(242,194,48,.15)}
 .need{animation:sh .45s}@keyframes sh{0%,100%{transform:none}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 .btn{display:block;width:100%;background:var(--gold);color:var(--navy);border:0;border-radius:14px;padding:15px;font:900 18px Tajawal;cursor:pointer;text-align:center;text-decoration:none}
@@ -41,6 +41,8 @@ h1{font-size:28px;font-weight:900;line-height:1.35;margin-bottom:6px}
 .sec a{color:#fff;font-weight:700}
 .back{display:inline-block;margin-bottom:14px;color:var(--mut);font-weight:700;text-decoration:none;cursor:pointer;background:none;border:0;font-family:inherit;font-size:15px}
 .hide{display:none}
+.err{color:#FF8A8F;font-size:14px;margin:-8px 0 12px;min-height:18px}
+.hint{color:var(--mut);font-size:13px;margin:-6px 0 14px}
 </style>
 </head>
 <body>
@@ -51,10 +53,14 @@ h1{font-size:28px;font-weight:900;line-height:1.35;margin-bottom:6px}
   <section id="login" class="hide">
     <h1>هلا فيك 👋</h1>
     <p class="sub">سجّل دخولك مرة وحدة، وبعدها كل شي بالدورة من هني.</p>
-    <input class="field" id="nm" placeholder="اسمك" maxlength="20" autocomplete="name">
+    <input class="field" id="nm" placeholder="اسمك" maxlength="30" autocomplete="name">
+    <input class="field" id="em" type="email" placeholder="إيميلك" maxlength="80" autocomplete="email" dir="ltr" style="text-align:right">
+    <p class="err" id="err"></p>
     <p class="sub">اختر إيموجي يمثلك</p>
+    <p class="hint">اسحب يمين ويسار 👈👉</p>
     <div class="emogrid" id="emos"></div>
     <button class="btn" id="go">ادخل</button>
+    <p class="hint" style="margin-top:10px;text-align:center">بياناتك للدورة بس، وتوصل للمدرب.</p>
   </section>
 
   <!-- 2. الرئيسية -->
@@ -87,8 +93,10 @@ h1{font-size:28px;font-weight:900;line-height:1.35;margin-bottom:6px}
   </section>
 </div>
 
+<script src="../live/config.js"></script>
+<script src="../live/common.js"></script>
 <script>
-const EMOJIS=['🦁','🐯','🦅','🐺','🦊','🐼','🐬','🦈','🐉','🦄','🚀','⚡','🔥','💎','🎯','🧠','🤖','👾','🏆','⭐','🌙','☕','🎮','🛠️'];
+const EMOJIS=['🦁','🐻','🐨','🐸','🐙','🦉','🐝','🦋','🌴','🌊','🏗️','📐','🧱','⚙️','💡','📊','🐯','🦅','🐺','🦊','🐼','🐬','🦈','🐉','🦄','🚀','⚡','🔥','💎','🎯','🧠','🤖','👾','🏆','⭐','🌙','☕','🎮','🛠️'];
 const DAYS=[
  {t:'اليوم ١',h:'نفهم المحرك',items:['المحور ١: من الذكاء الاصطناعي لين الـ LLM (٥ طبقات)','شلون يكتب النموذج، والـ Context Window، والهلوسة','من التوليدي إلى الوكيل: حلقة الفحص','أنشطة: روتين الصباح · اصطد الهلوسة · كن أنت الوكيل · أتمتة ولا وكيل','مسابقة اليوم الأول لايف + بطاقة وكيلك']},
  {t:'اليوم ٢',h:'نكلمه ونبني الوكيل',items:['مراجعة اليوم الأول','هندسة البرومبت: الدور، المهمة، السياق، الشكل، القيود','لعبة: وش الناقص؟','نبني وكيلك داخل Claude Project بالأمر القوي','اختبار نهاية اليوم الثاني']},
@@ -101,21 +109,28 @@ let emo=localStorage.getItem('live-emoji')||'';
 
 function login(){
   $('#who').classList.add('hide');
-  $('#nm').value=localStorage.getItem('live-name')||'';
+  $('#nm').value=localStorage.getItem('live-name')||'';$('#em').value=localStorage.getItem('kse-email')||'';$('#err').textContent='';
   $('#emos').innerHTML=EMOJIS.map(e=>`<button class="emo${e===emo?' on':''}" data-e="${e}">${e}</button>`).join('');
   $('#emos').querySelectorAll('.emo').forEach(b=>b.onclick=()=>{emo=b.dataset.e;$('#emos').querySelectorAll('.emo').forEach(x=>x.classList.toggle('on',x===b));});
   show('login');
 }
-$('#go').onclick=()=>{
-  const nm=$('#nm').value.trim();
-  if(!nm) return $('#nm').focus();
+$('#go').onclick=async()=>{
+  const nm=$('#nm').value.trim(),em=$('#em').value.trim().toLowerCase();
+  if(!nm){$('#err').textContent='اكتب اسمك';return $('#nm').focus();}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){$('#err').textContent='اكتب إيميل صحيح';return $('#em').focus();}
+  $('#err').textContent='';
   if(!emo){const g=$('#emos');g.classList.add('need');setTimeout(()=>g.classList.remove('need'),500);return;}
-  localStorage.setItem('live-name',nm);localStorage.setItem('live-emoji',emo);
+  localStorage.setItem('live-name',nm);localStorage.setItem('live-emoji',emo);localStorage.setItem('kse-email',em);
+  let pid=localStorage.getItem('live-pid');
+  if(!pid){pid='p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);localStorage.setItem('live-pid',pid);}
+  $('#go').disabled=true;$('#go').textContent='يحفظ…';
+  try{const db=await LIVE.db();await Promise.race([db.set('signups/'+pid,{name:nm,email:em,emoji:emo,ts:db.TS}),new Promise((_,r)=>setTimeout(()=>r(0),8000))]);}catch(e){}
+  $('#go').disabled=false;$('#go').textContent='ادخل';
   home();
 };
 function home(){
   const nm=localStorage.getItem('live-name'),e=localStorage.getItem('live-emoji');
-  if(!nm||!e) return login();
+  if(!nm||!e||!localStorage.getItem('kse-email')) return login();
   $('#who').textContent=e+' '+nm+' · غيّر';$('#who').classList.remove('hide');
   $('#hi').textContent='هلا '+nm+' '+e;
   show('home');
