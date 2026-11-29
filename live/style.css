@@ -51,3 +51,27 @@ h2{font-size:21px;margin:6px 0 10px;line-height:1.35}
 .emogrid.need{box-shadow:0 0 0 3px var(--gold)}
 .emo{font-size:28px;padding:10px 0;border-radius:12px;background:var(--card);border:2px solid transparent}
 .emo.on{border-color:var(--gold);background:#2B3A85;transform:scale(1.08)}
+
+.feed{display:flex;flex-direction:column;gap:14px;margin-top:14px}
+.fpost{background:#fff;color:var(--ink);border-radius:16px;overflow:hidden}
+.fpost.mine{outline:3px solid var(--gold)}
+.fhead{display:flex;align-items:center;gap:8px;padding:10px 12px;font-size:15px}
+.fhead small{color:#6B7194;margin-inline-start:auto}
+.fhead .tag{background:var(--gold);color:#1E2A66;border-radius:999px;padding:2px 8px;font-size:12px;font-weight:800}
+.fpost img{width:100%;display:block;background:#E8ECF8}
+.fpost .tx{padding:10px 12px;white-space:pre-wrap;line-height:1.55;font-size:14px}
+.ffoot{display:flex;align-items:center;gap:10px;padding:10px 12px;border-top:1px solid #E6E8F2}
+.ffoot small{color:#6B7194;font-size:12px}
+.flike{display:inline-flex;align-items:center;gap:6px;background:#F1F2F8;color:#1E2A66;border:0;border-radius:999px;padding:8px 14px;font:800 15px inherit;cursor:pointer}
+.flike.on{background:#E5484D;color:#fff}
+.flike.on svg{fill:#fff}
+.flike:disabled{opacity:.45;cursor:default}
+.fab{position:fixed;bottom:calc(22px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:66px;height:66px;border-radius:50%;background:var(--gold);color:#1E2A66;border:0;box-shadow:0 10px 30px rgba(0,0,0,.45);display:grid;place-items:center;cursor:pointer;z-index:5}
+.fab:active{transform:translateX(-50%) scale(.94)}
+.upl{position:fixed;inset:0;background:rgba(10,15,46,.7);display:grid;place-items:center;font-size:20px;font-weight:800;z-index:9}
+.clist{display:flex;flex-direction:column;gap:8px}
+.citem{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:12px 14px;font-weight:700}
+.citem small{color:var(--gold);font-weight:700}
+.ref{background:#fff;border-radius:14px;padding:8px;margin:6px 0 10px;text-align:center}
+.ref img{width:100%;max-height:200px;object-fit:contain;display:block}
+.ref small{color:#1E2A66;font-weight:700}

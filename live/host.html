@@ -67,6 +67,7 @@ select.sel{padding:11px;border-radius:10px;font-size:17px;border:0}
   <button class="tab" data-m="quiz">الأسئلة</button>
   <button class="tab" data-m="wall">الجدار</button>
   <button class="tab" data-m="cup">الكأس</button>
+  <button class="tab" id="regs">المسجلين</button>
   <button class="tab" id="reset" style="background:#3A4580">⋯</button>
 </div>
 <div class="stage" id="stage"></div>
@@ -88,11 +89,29 @@ select.sel{padding:11px;border-radius:10px;font-size:17px;border:0}
   const toast = t => { const el = $('#toast'); el.textContent = t; el.style.display = 'block'; clearTimeout(toast.h); toast.h = setTimeout(() => el.style.display = 'none', 2200); };
   document.querySelectorAll('[data-m]').forEach(b => b.onclick = () => setState({ mode: b.dataset.m }));
   $('#reset').onclick = () => modal(`<h2 style="margin-top:0">إعدادات</h2>
-    <p>مسح كل شي (المشاركين، الأجوبة، الصور، الكأس) قبل بداية الدورة. اكتب <b>مسح</b> للتأكيد.</p>
+    <p>مسح كل شي (المشاركين، الأجوبة، الصور، الكأس) قبل بداية الدورة. قائمة المسجلين تبقى. اكتب <b>مسح</b> للتأكيد.</p>
     <input class="field" id="cf" placeholder="مسح"><button class="cbtn r" id="doit">امسح الكل</button> <button class="cbtn g" id="cl">إلغاء</button>`, () => {
       $('#cl').onclick = closeModal;
-      $('#doit').onclick = async () => { if ($('#cf').value.trim() !== 'مسح') return; await db.set('', { state: { mode: 'lobby' } }); closeModal(); toast('انمسح كل شي'); };
+      $('#doit').onclick = async () => { if ($('#cf').value.trim() !== 'مسح') return; await db.set('', { state: { mode: 'lobby' }, signups: S.signups || null }); closeModal(); toast('انمسح كل شي'); };
     });
+  sub('signups', 'signups');
+  $('#regs').onclick = () => {
+    const rows = Object.values(S.signups || {}).sort((a, b) => (a.ts || 0) - (b.ts || 0));
+    const fmt = t => t ? new Date(t).toLocaleString('ar-KW', { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
+    modal(`<h2 style="margin-top:0">المسجلين (${rows.length})</h2>
+      <div style="max-height:60vh;overflow:auto"><table style="width:100%;border-collapse:collapse;font-size:18px">
+      <tr style="color:#F2C230;text-align:right"><th>#</th><th></th><th>الاسم</th><th>الإيميل</th><th>الوقت</th></tr>
+      ${rows.map((r, i) => `<tr style="border-top:1px solid rgba(255,255,255,.12)"><td>${i + 1}</td><td>${E(r.emoji)}</td><td>${E(r.name)}</td><td dir="ltr" style="text-align:right">${E(r.email)}</td><td>${fmt(r.ts)}</td></tr>`).join('')}
+      </table></div>
+      <div style="margin-top:14px"><button class="cbtn" id="csv">نزّل Excel (CSV)</button> <button class="cbtn g" id="cl">سكّر</button></div>`, () => {
+      $('#cl').onclick = closeModal;
+      $('#csv').onclick = () => {
+        const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+        const csv = '\ufeff' + [['الاسم', 'الإيميل', 'الإيموجي', 'الوقت'], ...rows.map(r => [r.name, r.email, r.emoji, r.ts ? new Date(r.ts).toISOString() : ''])].map(r => r.map(q).join(',')).join('\n');
+        const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); a.download = 'المسجلين-KSE.csv'; a.click();
+      };
+    });
+  };
   function modal(html, wire) { $('#mbox').innerHTML = html; $('#modal').style.display = 'grid'; wire && wire(); }
   function closeModal() { $('#modal').style.display = 'none'; }
 
@@ -192,7 +211,7 @@ select.sel{padding:11px;border-radius:10px;font-size:17px;border:0}
     const ph = st.wphase;
     stage.innerHTML = `<div style="display:flex;align-items:baseline;gap:16px"><h1 style="font-size:38px;margin:0">${E(st.wtitle)}</h1><span class="meta">${ph === 'upload' ? 'استقبال المشاركات' : ph === 'vote' ? 'التصويت شغّال' : 'سكّر التصويت'} · ${posts.length} مشاركة · ${Object.keys(votes).length} صوت</span></div>
       <div class="hwall" style="margin-top:16px">${sorted.map(([k, p, c], i) => `<div class="post" ${ph === 'closed' && i === 0 ? 'style="outline:5px solid var(--gold)"' : ''}>${p.img ? `<img src="${p.img}">${p.text ? `<div class="tx" style="font-size:14px">${E(p.text)}</div>` : ''}` : `<div class="tx">${E(p.text)}</div>`}
-        <div class="meta"><span>${E(tname(p.team))}${p.cap ? ` <small style="color:var(--muted)">· ${E(p.cap)}</small>` : ''}</span>${ph !== 'upload' ? `<span class="cnt-like">♥ ${c}</span>` : ''}</div></div>`).join('')}</div>
+        <div class="meta"><span>${E(tname(p.team))}${p.cap ? ` <small style="color:var(--muted)">· ${E(p.cap)}</small>` : ''}</span><span class="cnt-like">♥ ${c}</span></div></div>`).join('')}</div>
       <div class="ctrl"><span style="flex:1"></span>
         ${ph === 'upload' ? `<button class="cbtn" id="next">افتح التصويت ←</button>` : ph === 'vote' ? `<button class="cbtn" id="next">سكّر وأعلن الفايز</button>` : `<button class="cbtn" id="cupit">اعتمد نقاط الكأس (3·2·1)</button>`}
         <button class="cbtn g" id="clr">مسح الجدار</button><button class="cbtn g" id="back">جدار ثاني</button></div>`;
