@@ -211,7 +211,7 @@ select.sel{padding:11px;border-radius:10px;font-size:17px;border:0}
     const ph = st.wphase;
     stage.innerHTML = `<div style="display:flex;align-items:baseline;gap:16px"><h1 style="font-size:38px;margin:0">${E(st.wtitle)}</h1><span class="meta">${ph === 'upload' ? 'استقبال المشاركات' : ph === 'vote' ? 'التصويت شغّال' : 'سكّر التصويت'} · ${posts.length} مشاركة · ${Object.keys(votes).length} صوت</span></div>
       <div class="hwall" style="margin-top:16px">${sorted.map(([k, p, c], i) => `<div class="post" ${ph === 'closed' && i === 0 ? 'style="outline:5px solid var(--gold)"' : ''}>${p.img ? `<img src="${p.img}">${p.text ? `<div class="tx" style="font-size:14px">${E(p.text)}</div>` : ''}` : `<div class="tx">${E(p.text)}</div>`}
-        <div class="meta"><span>${E(tname(p.team))}${p.cap ? ` <small style="color:var(--muted)">· ${E(p.cap)}</small>` : ''}</span>${ph !== 'upload' ? `<span class="cnt-like">♥ ${c}</span>` : ''}</div></div>`).join('')}</div>
+        <div class="meta"><span>${E(tname(p.team))}${p.cap ? ` <small style="color:var(--muted)">· ${E(p.cap)}</small>` : ''}</span><span class="cnt-like">♥ ${c}</span></div></div>`).join('')}</div>
       <div class="ctrl"><span style="flex:1"></span>
         ${ph === 'upload' ? `<button class="cbtn" id="next">افتح التصويت ←</button>` : ph === 'vote' ? `<button class="cbtn" id="next">سكّر وأعلن الفايز</button>` : `<button class="cbtn" id="cupit">اعتمد نقاط الكأس (3·2·1)</button>`}
         <button class="cbtn g" id="clr">مسح الجدار</button><button class="cbtn g" id="back">جدار ثاني</button></div>`;
