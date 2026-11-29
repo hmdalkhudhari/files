@@ -54,6 +54,7 @@ select.sel{padding:11px;border-radius:10px;font-size:17px;border:0}
 .award button{background:var(--gold);color:var(--navy);border-radius:8px;padding:6px 10px;font-weight:800;font-size:15px}
 .award button.m{background:#3A4580;color:#fff}
 .modal{position:fixed;inset:0;background:rgba(10,14,40,.75);display:none;place-items:center}
+.rtab th,.rtab td{padding:8px 10px;white-space:nowrap}
 .modal .box{background:#fff;color:var(--ink);border-radius:16px;padding:24px;width:420px}
 .toast{position:fixed;bottom:20px;inset-inline-start:20px;background:var(--ok);color:#fff;padding:12px 18px;border-radius:10px;font-weight:700;display:none}
 .mode-local{position:fixed;bottom:8px;inset-inline-end:10px;font-size:12px;color:#8F96BF}
@@ -92,27 +93,29 @@ select.sel{padding:11px;border-radius:10px;font-size:17px;border:0}
     <p>مسح كل شي (المشاركين، الأجوبة، الصور، الكأس) قبل بداية الدورة. قائمة المسجلين تبقى. اكتب <b>مسح</b> للتأكيد.</p>
     <input class="field" id="cf" placeholder="مسح"><button class="cbtn r" id="doit">امسح الكل</button> <button class="cbtn g" id="cl">إلغاء</button>`, () => {
       $('#cl').onclick = closeModal;
-      $('#doit').onclick = async () => { if ($('#cf').value.trim() !== 'مسح') return; await db.set('', { state: { mode: 'lobby' }, signups: S.signups || null }); closeModal(); toast('انمسح كل شي'); };
+      $('#doit').onclick = async () => { if ($('#cf').value.trim() !== 'مسح') return; await db.set('', { state: { mode: 'lobby' }, signups: S.signups || null, results: S.results || null }); closeModal(); toast('انمسح كل شي'); };
     });
-  sub('signups', 'signups');
+  sub('signups', 'signups'); sub('results', 'results');
   $('#regs').onclick = () => {
-    const rows = Object.values(S.signups || {}).sort((a, b) => (a.ts || 0) - (b.ts || 0));
+    const TK = [['t1','ي١'],['t2','ي٢'],['t3','ي٣'],['final','النهائي']], sc = (pid, k) => { const r = ((S.results || {})[pid] || {})[k]; return r ? r.first + '/' + r.total : '—'; };
+    const rows = Object.entries(S.signups || {}).map(([pid, r]) => Object.assign({ pid }, r)).sort((a, b) => (a.ts || 0) - (b.ts || 0));
     const fmt = t => t ? new Date(t).toLocaleString('ar-KW', { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
+    $('#mbox').style.width = 'min(960px,94vw)';
     modal(`<h2 style="margin-top:0">المسجلين (${rows.length})</h2>
-      <div style="max-height:60vh;overflow:auto"><table style="width:100%;border-collapse:collapse;font-size:18px">
-      <tr style="color:#F2C230;text-align:right"><th>#</th><th></th><th>الاسم</th><th>الإيميل</th><th>الوقت</th></tr>
-      ${rows.map((r, i) => `<tr style="border-top:1px solid rgba(255,255,255,.12)"><td>${i + 1}</td><td>${E(r.emoji)}</td><td>${E(r.name)}</td><td dir="ltr" style="text-align:right">${E(r.email)}</td><td>${fmt(r.ts)}</td></tr>`).join('')}
+      <div style="max-height:60vh;overflow:auto"><table style="width:100%;border-collapse:collapse;font-size:18px" class="rtab">
+      <tr style="color:#F2C230;text-align:right"><th>#</th><th></th><th>الاسم</th><th>الإيميل</th>${TK.map(([, t]) => `<th>${t}</th>`).join('')}<th>الوقت</th></tr>
+      ${rows.map((r, i) => `<tr style="border-top:1px solid rgba(255,255,255,.12)"><td>${i + 1}</td><td>${E(r.emoji)}</td><td>${E(r.name)}</td><td dir="ltr" style="text-align:right">${E(r.email)}</td>${TK.map(([k]) => `<td>${sc(r.pid, k)}</td>`).join('')}<td>${fmt(r.ts)}</td></tr>`).join('')}
       </table></div>
       <div style="margin-top:14px"><button class="cbtn" id="csv">نزّل Excel (CSV)</button> <button class="cbtn g" id="cl">سكّر</button></div>`, () => {
       $('#cl').onclick = closeModal;
       $('#csv').onclick = () => {
         const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
-        const csv = '\ufeff' + [['الاسم', 'الإيميل', 'الإيموجي', 'الوقت'], ...rows.map(r => [r.name, r.email, r.emoji, r.ts ? new Date(r.ts).toISOString() : ''])].map(r => r.map(q).join(',')).join('\n');
+        const csv = '\ufeff' + [['الاسم', 'الإيميل', 'الإيموجي', ...TK.map(([, t]) => 'اختبار ' + t), 'الوقت'], ...rows.map(r => [r.name, r.email, r.emoji, ...TK.map(([k]) => sc(r.pid, k)), r.ts ? new Date(r.ts).toISOString() : ''])].map(r => r.map(q).join(',')).join('\n');
         const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); a.download = 'المسجلين-KSE.csv'; a.click();
       };
     });
   };
-  function modal(html, wire) { $('#mbox').innerHTML = html; $('#modal').style.display = 'grid'; wire && wire(); }
+  function modal(html, wire) { if (!/المسجلين/.test(html)) $('#mbox').style.width = ''; $('#mbox').innerHTML = html; $('#modal').style.display = 'grid'; wire && wire(); }
   function closeModal() { $('#modal').style.display = 'none'; }
 
   // timer loop: auto reveal at time-out
