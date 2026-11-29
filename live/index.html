@@ -86,7 +86,9 @@
   function waitView() {
     app.innerHTML = `<div class="center"><h1>أنت داخل ✅</h1><p class="sub">باسم <b>${E(myTeamName())}</b>. خل الصفحة مفتوحة، أول ما يبدأ المدرب اللعبة تطلع لك هني.</p>
       <div class="big">${teamPts()}</div><p class="sub">نقاطك بالكأس</p>
-      <button class="btn ghost" id="chg">غيّر اسمي</button></div>`;
+      <button class="btn ghost" id="chg">غيّر اسمي</button></div>
+      <h3 style="margin:26px 0 8px">مسابقات الدورة</h3><p class="sub" style="margin-top:0">كل مسابقة تفتح هني لحالها لما يشغّلها المدرب: ترفع بزر + وتسوي لايك.</p>
+      <div class="clist">${[['كمّل الرسمة','اليوم ١'],['كمّل الرسمة · نسخة Claude','اليوم ١'],['لعبتي بأمر واحد','اليوم ١'],['تحدي التعليمات الدقيقة','اليوم ٢'],['معركة البرومبت','اليوم ٢'],['الكويت ٢٠٣٥ بعين مهندس','اليوم ٣']].map(([t,d]) => `<div class="citem"><span>${t}</span><small>${d}</small></div>`).join('')}</div>`;
     $('#chg').onclick = () => db.remove('players/' + pid);
   }
 
@@ -136,7 +138,8 @@
     if (S.sending || S.compose) { if (S.compose && !document.getElementById('cmp')) composeView(); return; }
     const allowText = st.wkind === 'text', both = st.wkind === 'imgtext';
     const HEART = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-9.3-9.3C1.4 7.8 3.6 4.5 7 4.5c2 0 3.3 1.1 5 3 1.7-1.9 3-3 5-3 3.4 0 5.6 3.3 4.3 6.7-1.8 4.7-9.3 9.3-9.3 9.3z"/></svg>';
-    app.innerHTML = `<h1>${E(title)}</h1><p class="sub">${my ? 'مشاركتك نازلة. اضغط ♡ على أحلى مشاركة (صوت واحد، وتقدر تغيّره).' : allowText ? 'اضغط + واكتب برومبتك.' : 'اضغط + وارفع صورتك. تطلع للكل على طول.'}</p>
+    const ref = (st.wall === 'draw' || st.wall === 'drawai') ? `<div class="ref"><img src="draw-line.jpg" alt="الخط"><small>كمّل على هالخط</small></div>` : '';
+    app.innerHTML = `<h1>${E(title)}</h1>${ref}<p class="sub">${my ? 'مشاركتك نازلة. اضغط ♡ على أحلى مشاركة (صوت واحد، وتقدر تغيّره).' : allowText ? 'اضغط + واكتب برومبتك.' : 'اضغط + وارفع صورتك. تطلع للكل على طول.'}</p>
       <div class="feed">${posts.map(([k, p]) => { const own = k === pid || p.team === S.me.team, on = myVote === k; return `<div class="fpost${own ? ' mine' : ''}">
         <div class="fhead"><b>${E((S.teams[p.team] || {}).name || p.name || '')}</b>${own ? '<span class="tag">أنت</span>' : ''}${p.cap ? `<small>${E(p.cap)}</small>` : ''}</div>
         ${p.img ? `<img src="${p.img}" loading="lazy">` : ''}${p.text ? `<div class="tx">${E(p.text)}</div>` : ''}
