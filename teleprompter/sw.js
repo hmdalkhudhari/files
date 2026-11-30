@@ -1,6 +1,6 @@
 // يخلي التطبيق يفتح حتى بدون نت. الشبكة أولاً عشان التحديثات توصل على طول.
-const CACHE = 'teleprompter-v1';
-const FILES = ['./', 'manifest.webmanifest', 'icon-180.png', 'icon-512.png'];
+const CACHE = 'teleprompter-v2';
+const FILES = ['./', 'manifest.webmanifest', 'icon-180.png', 'icon-512.png', 'mp4-muxer.js'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
 });

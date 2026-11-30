@@ -31,7 +31,7 @@ header{background:var(--navy);color:#fff;padding:calc(var(--st) + 22px) 18px 24p
 header h1{margin:0;font-size:26px;font-weight:900;line-height:1.3}
 header h1 b{color:var(--y)}
 header p{margin:6px 0 0;opacity:.85;font-size:15px}
-.wrap{width:100%;max-width:560px;margin:0 auto;padding:16px 18px calc(var(--sb) + 110px);flex:1}
+.wrap{width:100%;max-width:560px;margin:0 auto;padding:16px 18px calc(var(--sb) + 170px);flex:1}
 .row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
 .row label{font-weight:800}
 .mini{font-size:14px;font-weight:700;color:var(--navy);background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:5px 14px}
@@ -47,6 +47,20 @@ header p{margin:6px 0 0;opacity:.85;font-size:15px}
 .cta{position:fixed;inset-inline:0;bottom:0;padding:12px 18px calc(var(--sb) + 14px);background:linear-gradient(to top,var(--paper) 70%,transparent)}
 .cta button{display:block;width:100%;max-width:524px;margin:0 auto;background:var(--y);color:var(--navy);font-weight:900;font-size:19px;border-radius:16px;padding:15px;box-shadow:0 6px 18px rgba(30,42,102,.18)}
 .cta button:active{transform:scale(.98)}
+.cta button.alt{margin-top:9px;background:var(--navy);color:#fff;font-size:16.5px;padding:12px;box-shadow:none}
+.cta button.alt small{font-weight:500;opacity:.8}
+#float{position:fixed;inset:0;z-index:15;background:#0B0C12;color:#fff;overflow:auto;padding:calc(var(--st) + 12px) 16px calc(var(--sb) + 20px)}
+#float .in{max-width:560px;margin:0 auto}
+#float .sh{margin-bottom:12px}
+#float .sh button{background:rgba(255,255,255,.14);color:#fff}
+#float .lead{font-size:15px;opacity:.85;margin:0 0 10px}
+#float .big{display:block;width:100%;background:var(--y);color:var(--navy);font-weight:900;font-size:19px;border-radius:16px;padding:14px;margin-top:14px}
+#float .big:disabled{opacity:.5}
+#fvid{display:block;width:100%;aspect-ratio:2/1;background:#000;border-radius:14px;margin-top:14px}
+#fprog{height:8px;border-radius:9px;background:rgba(255,255,255,.14);overflow:hidden;margin-top:14px}
+#fprog i{display:block;height:100%;width:0;background:var(--y)}
+#float ol{margin:14px 0 0;padding-inline-start:22px;font-size:15.5px;line-height:1.9}
+#float .note{font-size:13.5px;opacity:.7;margin-top:12px;line-height:1.7}
 footer{text-align:center;font-size:13px;color:var(--soft);margin-top:18px}
 footer a{color:var(--navy);font-weight:700}
 
@@ -150,7 +164,7 @@ input[type=range]{width:100%;accent-color:var(--y);height:30px;margin:0;directio
     </div>
     <footer>أداة مجانية من <a href="https://www.instagram.com/hmdalkhudhari/">حمد الخضري</a> · نصك وفيديوك يبقون على جهازك</footer>
   </div>
-  <div class="cta"><button id="open">افتح الكاميرا</button></div>
+  <div class="cta"><button id="open">افتح الكاميرا</button><button class="alt" id="openfloat">نص عايم فوق كاميرا الآيفون <small>(سينماتيك)</small></button></div>
 </main>
 
 <!-- ============ التصوير ============ -->
@@ -178,6 +192,26 @@ input[type=range]{width:100%;accent-color:var(--y);height:30px;margin:0;directio
     </div>
   </div>
 </section>
+
+<!-- ============ النص العايم ============ -->
+<section id="float" hidden><div class="in">
+  <div class="sh"><h2>النص العايم</h2><button id="fback">رجوع</button></div>
+  <p class="lead">نصك يتحول لنافذة صغيرة تطفو فوق تطبيق الكاميرا الأصلي، فتصور بالسينماتيك وبدقة الآيفون والفيديو ينحفظ بالصور على طول.</p>
+  <div class="f"><div><span>السرعة</span><output id="o-fspeed"></output></div><input type="range" id="s-fspeed" min="1" max="25" step="1"></div>
+  <div class="f"><div><span>حجم الخط</span></div><div class="seg" data-k="flines"><button data-v="5">صغير</button><button data-v="4">وسط</button><button data-v="3">كبير</button></div></div>
+  <div class="f"><div><span>متى يبدأ النص يمشي؟</span></div><div class="seg" data-k="fstart"><button data-v="0">لما أضغط ▶</button><button data-v="5">بعد 5 ث</button><button data-v="10">بعد 10 ث</button></div></div>
+  <div id="fprog" hidden><i></i></div>
+  <video id="fvid" playsinline muted controls hidden></video>
+  <button class="big" id="fmake">جهّز النص</button>
+  <button class="big" id="fgo" hidden>طيّر النافذة</button>
+  <ol>
+    <li>اضغط «جهّز النص» ثم «طيّر النافذة».</li>
+    <li>افتح تطبيق <b>الكاميرا</b> واختر سينماتيك أو أي وضع تبيه.</li>
+    <li>اسحب النافذة فوق جنب العدسة، وكبّرها بإصبعين.</li>
+    <li>ابدأ التسجيل، واضغط ▶ على النافذة عشان النص يمشي.</li>
+  </ol>
+  <p class="note" id="fnote">ميزة تجريبية: تحتاج iOS 16.4 أو أحدث. النافذة ما تطلع بالفيديو. إذا غيرت النص أو السرعة لازم تجهزه من جديد.</p>
+</div></section>
 
 <!-- ============ الإعدادات ============ -->
 <div class="sheet" id="settings" hidden><div>
@@ -207,7 +241,7 @@ input[type=range]{width:100%;accent-color:var(--y);height:30px;margin:0;directio
 'use strict';
 var $=function(id){return document.getElementById(id)};
 var KEY='teleprompter.v1';
-var S={text:'',font:38,speed:7,height:42,width:92,opacity:55,countdown:3,quality:'1080',auto:1,mirror:0,facing:'user'};
+var S={text:'',font:38,speed:7,height:42,width:92,opacity:55,countdown:3,quality:'1080',auto:1,mirror:0,facing:'user',flines:4,fstart:0};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 
@@ -402,6 +436,7 @@ $('flip').onclick=function(){
 /* ---------- الإعدادات ---------- */
 var RANGES=['font','speed','height','width','opacity'];
 function syncSettings(){
+  $('s-fspeed').value=S.speed;$('o-fspeed').textContent=S.speed;
   RANGES.forEach(function(k){$('s-'+k).value=S[k];$('o-'+k).textContent=S[k]+(k==='font'?'px':k==='speed'?'':'%')});
   [].forEach.call(document.querySelectorAll('.seg'),function(seg){
     [].forEach.call(seg.children,function(b){b.classList.toggle('on',String(S[seg.dataset.k])===b.dataset.v)});
@@ -411,13 +446,150 @@ RANGES.forEach(function(k){$('s-'+k).addEventListener('input',function(){S[k]=+t
 [].forEach.call(document.querySelectorAll('.seg button'),function(b){
   b.onclick=function(){
     var k=b.parentNode.dataset.k,v=b.dataset.v;
-    S[k]=(k==='quality')?v:+v;persist();syncSettings();layout();
+    S[k]=(k==='quality')?v:+v;persist();syncSettings();
+    if(k==='flines'||k==='fstart'){floatDirty();return}
+    layout();
     if(k==='quality'&&!stage.hidden)startCamera().catch(camError);
   };
 });
 $('gear').onclick=function(){syncSettings();$('settings').hidden=false};
 $('done').onclick=function(){$('settings').hidden=true};
 $('settings').addEventListener('click',function(e){if(e.target===this)this.hidden=true});
+
+/* ---------- النص العايم (Picture in Picture) ---------- */
+var FW=960,FH=480,FPS=30,fUrl=null,fBusy=false;
+var fvid=$('fvid');
+function floatDirty(){
+  if(fBusy)return;
+  $('fgo').hidden=true;fvid.hidden=true;$('fmake').hidden=false;$('fmake').disabled=false;$('fmake').textContent='جهّز النص';
+}
+$('s-fspeed').addEventListener('input',function(){S.speed=+this.value;persist();syncSettings();floatDirty()});
+$('openfloat').onclick=function(){
+  S.text=ta.value;persist();ta.blur();syncSettings();floatDirty();
+  $('home').hidden=true;$('float').hidden=false;
+};
+$('fback').onclick=function(){
+  if(document.pictureInPictureElement&&document.exitPictureInPicture)document.exitPictureInPicture().catch(function(){});
+  fvid.pause();$('float').hidden=true;$('home').hidden=false;
+};
+function loadMuxer(){
+  if(window.Mp4Muxer)return Promise.resolve();
+  return new Promise(function(ok,no){var s=document.createElement('script');s.src='mp4-muxer.js';s.onload=ok;s.onerror=function(){no(new Error('ما قدرت أحمل ملف التجهيز، تأكد من النت'))};document.head.appendChild(s)});
+}
+function pickCodec(){
+  var list=[['avc','avc1.42E01F'],['avc','avc1.42001f'],['avc','avc1.4d401f'],['avc','avc1.640028'],['vp9','vp09.00.10.08']];
+  var i=0;
+  function next(){
+    if(i>=list.length)return Promise.reject(new Error('جهازك ما يدعم تجهيز الفيديو'));
+    var c=list[i++],cfg={codec:c[1],width:FW,height:FH,bitrate:1500000,framerate:FPS};
+    return VideoEncoder.isConfigSupported(cfg).then(function(r){return r&&r.supported?{mux:c[0],cfg:cfg}:next()},next);
+  }
+  return next();
+}
+function wrapLines(ctx,text,maxW){
+  var out=[];
+  text.split('\n').forEach(function(par){
+    par=par.trim();if(!par){out.push('');return}
+    var line='';
+    par.split(/\s+/).forEach(function(w){
+      var t=line?line+' '+w:w;
+      if(line&&ctx.measureText(t).width>maxW){out.push(line);line=w}else line=t;
+    });
+    out.push(line);
+  });
+  return out;
+}
+function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
+function buildFloat(){
+  var lineH=FH/S.flines,font=Math.round(lineH/1.5),readY=lineH*0.75;
+  var cv=document.createElement('canvas');cv.width=FW;cv.height=FH;
+  var ctx=cv.getContext('2d',{alpha:false});
+  var face='700 '+font+'px Tajawal, system-ui, -apple-system, sans-serif';
+  var fontReady=(document.fonts&&document.fonts.load)?document.fonts.load('700 '+font+'px Tajawal','نص').catch(function(){}):Promise.resolve();
+  return Promise.all([fontReady,loadMuxer(),pickCodec()]).then(function(r){
+    var codec=r[2];
+    ctx.font=face;ctx.textAlign='center';ctx.textBaseline='middle';
+    var lines=wrapLines(ctx,S.text.trim()||SAMPLE,FW-110);
+    lines.push('','— النهاية —');
+    var pxps=S.speed*0.058*lineH;
+    var lead=S.fstart?+S.fstart:3;
+    var total=lead+(lines.length*lineH)/pxps+2;
+    var frames=Math.ceil(total*FPS);
+    var muxer=new Mp4Muxer.Muxer({target:new Mp4Muxer.ArrayBufferTarget(),video:{codec:codec.mux,width:FW,height:FH},fastStart:'in-memory'});
+    var fail=null;
+    var enc=new VideoEncoder({output:function(c,m){muxer.addVideoChunk(c,m)},error:function(e){fail=e}});
+    enc.configure(codec.cfg);
+    function drawFrame(t){
+      ctx.fillStyle='#000';ctx.fillRect(0,0,FW,FH);
+      var off=Math.max(0,t-lead)*pxps,waiting=t<lead;
+      ctx.font=face;
+      for(var k=0;k<lines.length;k++){
+        var y=readY+k*lineH-off;
+        if(y<-lineH||y>FH+lineH||!lines[k])continue;
+        var d=Math.abs(y-readY)/lineH;
+        ctx.globalAlpha=(waiting?0.3:1)*(y<readY-lineH*0.6?0.35:Math.max(0.55,1-d*0.15));
+        ctx.direction=/[\u0590-\u08FF]/.test(lines[k])?'rtl':'ltr';
+        ctx.fillStyle='#fff';ctx.fillText(lines[k],FW/2,y);
+      }
+      ctx.globalAlpha=1;ctx.fillStyle='#F2C230';
+      ctx.beginPath();ctx.moveTo(0,readY-16);ctx.lineTo(24,readY);ctx.lineTo(0,readY+16);ctx.fill();
+      ctx.beginPath();ctx.moveTo(FW,readY-16);ctx.lineTo(FW-24,readY);ctx.lineTo(FW,readY+16);ctx.fill();
+      if(waiting){
+        ctx.direction='ltr';ctx.font='900 '+Math.round(FH*0.62)+'px Tajawal, system-ui, sans-serif';
+        ctx.fillText(String(Math.ceil(lead-t)),FW/2,FH/2+10);
+      }
+    }
+    var bar=$('fprog').firstElementChild,i=0;
+    function step(){
+      if(fail)throw fail;
+      var end=Math.min(frames,i+15);
+      for(;i<end;i++){
+        drawFrame(i/FPS);
+        var vf=new VideoFrame(cv,{timestamp:Math.round(i*1e6/FPS),duration:Math.round(1e6/FPS)});
+        enc.encode(vf,{keyFrame:i%60===0});vf.close();
+      }
+      bar.style.width=(i/frames*100).toFixed(1)+'%';
+      $('fmake').textContent='قاعد أجهز… '+Math.round(i/frames*100)+'%';
+      if(i>=frames)return enc.flush().then(function(){
+        if(fail)throw fail;
+        muxer.finalize();
+        return {blob:new Blob([muxer.target.buffer],{type:'video/mp4'}),seconds:total,lead:lead};
+      });
+      function wait(){return enc.encodeQueueSize>10?sleep(8).then(wait):sleep(0)}
+      return wait().then(step);
+    }
+    return step();
+  });
+}
+$('fmake').onclick=function(){
+  if(fBusy)return;
+  if(!window.VideoEncoder||!window.VideoFrame){alert('هالميزة تحتاج iOS 16.4 أو أحدث، ومن Safari.');return}
+  fBusy=true;$('fmake').disabled=true;$('fprog').hidden=false;$('fprog').firstElementChild.style.width='0';
+  buildFloat().then(function(r){
+    if(fUrl)URL.revokeObjectURL(fUrl);
+    fUrl=URL.createObjectURL(r.blob);
+    fvid.src=fUrl;fvid.hidden=false;fvid.load();
+    $('fmake').hidden=true;$('fgo').hidden=false;
+    var s=Math.round(r.seconds);
+    $('fnote').textContent='النص جاهز، مدته '+Math.floor(s/60)+':'+('0'+s%60).slice(-2)+'. النافذة ما تطلع بالفيديو. إذا غيرت النص أو السرعة لازم تجهزه من جديد.';
+  }).catch(function(e){
+    alert('ما قدرت أجهز النص: '+(e&&e.message||e));$('fmake').textContent='جهّز النص';
+  }).then(function(){fBusy=false;$('fmake').disabled=false;$('fprog').hidden=true});
+};
+function holdAtStart(){if(!+S.fstart){fvid.pause();try{fvid.currentTime=0}catch(e){}}}
+fvid.addEventListener('enterpictureinpicture',holdAtStart);
+fvid.addEventListener('webkitpresentationmodechanged',function(){if(fvid.webkitPresentationMode==='picture-in-picture')holdAtStart()});
+$('fgo').onclick=function(){
+  try{fvid.currentTime=0}catch(e){}
+  var manual='إذا ما طلعت النافذة: شغّل الفيديو اللي فوق واضغط علامة النافذة الصغيرة (⧉) اللي عليه.';
+  var p=fvid.play();
+  var enter=function(){
+    if(fvid.requestPictureInPicture)return fvid.requestPictureInPicture();
+    if(fvid.webkitSupportsPresentationMode&&fvid.webkitSupportsPresentationMode('picture-in-picture')){fvid.webkitSetPresentationMode('picture-in-picture');return Promise.resolve()}
+    return Promise.reject(new Error('unsupported'));
+  };
+  (p&&p.then?p.catch(function(){}):Promise.resolve()).then(enter).catch(function(){alert(manual)});
+};
 
 /* ---------- النتيجة ---------- */
 function fileName(){
