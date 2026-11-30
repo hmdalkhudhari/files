@@ -1,5 +1,12 @@
 [
  {
+  "slug": "github-tools",
+  "title": "٥ أدوات GitHub عليها طق",
+  "desc": "ركّبها بسطر وحد وجرب أول أمر",
+  "cat": "Claude",
+  "new": true
+ },
+ {
   "slug": "free-sites",
   "title": "٥ مواقع مجانية جاهزة تبدأ منها",
   "desc": "افتح الموقع، انسخ البرومبت، والصقه بـClaude أو ChatGPT",
