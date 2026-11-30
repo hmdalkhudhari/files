@@ -14,7 +14,7 @@ const html = it => `<!doctype html><html lang="ar" dir="rtl"><head><meta charset
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;800;900&display=swap" rel="stylesheet"><style>
 *{box-sizing:border-box;margin:0}body{width:1200px;height:630px;font-family:'Tajawal',sans-serif;background:#fff;color:#1E2A66;overflow:hidden;position:relative}
 .band{position:absolute;inset:auto 0 0 0;height:14px;background:#F2C230}
-.side{position:absolute;left:0;top:0;bottom:14px;width:430px;background:#0B1638 url('${photo}') center top/cover}
+.side{position:absolute;left:0;top:0;bottom:14px;width:430px;background:${it.nophoto ? 'linear-gradient(135deg,#1E2A66,#0B1638)' : "#0B1638 url('"+photo+"') center top/cover"}}
 .ph{display:none}
 .txt{position:absolute;right:70px;left:500px;top:60px;bottom:60px;display:flex;flex-direction:column;justify-content:center}
 .k{align-self:flex-start;background:#F2C230;color:#1E2A66;font-weight:900;font-size:30px;padding:6px 22px;border-radius:999px;margin-bottom:22px}
