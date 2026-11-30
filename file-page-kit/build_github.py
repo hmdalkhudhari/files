@@ -84,14 +84,24 @@ FIX = [('الأمر ما انعرف؟ تأكد إنك داخل Claude Code مو 
        ('إذا ما اشتغل تركيب بلوقن، افتح الريبو الرسمي (الزر تحت كل كارت) وشوف قسم Install', 'If a plugin will not install, open the official repo (the button under each card) and check its Install section')]
 SRC = [('last30days', 'https://github.com/mvanhorn/last30days-skill'), ('HyperFrames', 'https://github.com/heygen-com/hyperframes'),
        ('Marketing Skills', 'https://github.com/coreyhaines31/marketingskills'), ('Claude SEO', 'https://github.com/AgriciDaniel/claude-seo'),
-       ('UI UX Pro Max', 'https://github.com/nextlevelbuilder/ui-ux-pro-max-skill'), ('أوامر /plugin من Anthropic', 'https://code.claude.com/docs/en/discover-plugins')]
+       ('UI UX Pro Max', 'https://github.com/nextlevelbuilder/ui-ux-pro-max-skill'), ('تركيب Claude Code (Anthropic)', 'https://code.claude.com/docs/en/quickstart'), ('أوامر /plugin من Anthropic', 'https://code.claude.com/docs/en/discover-plugins')]
 
 def sec(i, title, inner): return f'<section id="s{i}"><h2>{title}</h2><div class="card">{inner}</div></section>'
+INST = [('افتح الترمنال: ماك (Terminal)، ويندوز (PowerShell). ما استخدمته قبل؟ دليل الترمنال الرسمي تحت', 'Open a terminal: Mac (Terminal), Windows (PowerShell). New to it? The official terminal guide is linked below'),
+        ('الصق أمر نظامك وEnter. ما يطلع تقدم، انتظر لين يخلص', 'Paste the command for your system and press Enter. It shows no progress, wait until it finishes'),
+        ('اقفل الترمنال وافتح واحد جديد، واكتب claude --version. إذا طلع رقم فالتركيب نجح', 'Close the terminal, open a new one and type claude --version. A version number means it worked'),
+        ('اكتب claude وEnter، وسجل دخول بحساب Claude (Pro أو Max أو Team) أول مرة', 'Type claude and press Enter, then sign in with your Claude account (Pro, Max or Team) the first time')]
+inst = (B.steps(INST)
+        + '<div class="lab">ماك / لينكس / WSL · Mac, Linux, WSL</div>' + cbox('curl -fsSL https://claude.ai/install.sh | bash')
+        + '<div class="lab">ويندوز PowerShell · Windows PowerShell</div>' + cbox('irm https://claude.ai/install.ps1 | iex')
+        + '<div class="lab">ويندوز CMD · Windows CMD</div>' + cbox('curl -fsSL https://claude.ai/install.cmd -o install.cmd && install.cmd && del install.cmd')
+        + '<p class="hint">إذا قال claude غير معروف، المسار (PATH) ما انضاف بعد: افتح ترمنال جديد، وإذا استمر شوف Fix your PATH بالدليل الرسمي. PowerShell يعرف irm، وCMD ما يعرفه، فلا تخلط.</p>'
+        + go('https://code.claude.com/docs/en/quickstart', 'دليل التركيب الرسمي من Anthropic ←'))
 body = ('<p class="lead" style="margin-top:22px">٥ أدوات من GitHub نجومها بعشرات الآلاف وتحدثت هالأسبوع. كل وحدة تركبها بسطر أو سطرين وتجرب أول أمر.</p>'
-        + sec(0, 'قبل ما تبدأ · Before you start', B.steps(PRE)) + cards
+        + sec(0, 'ركّب Claude Code أول · Install Claude Code first', inst) + sec(8, 'بعد التركيب · After installing', B.steps(PRE)) + cards
         + f'<section id="s6"><h2>إذا ما اشتغل · If it does not work</h2><div class="card">{B.steps(FIX)}</div></section>'
         + '<section id="s7"><h2>المصادر · Sources</h2><div class="card">' + ''.join(go(u, n + ' ←') for n, u in SRC) + '</div></section>')
-sects = [('s0', 'قبل ما تبدأ'), ('s1', '١. last30days'), ('s2', '٢. HyperFrames'), ('s3', '٣. Marketing Skills'), ('s4', '٤. Claude SEO'), ('s5', '٥. UI UX Pro Max'), ('s6', 'إذا ما اشتغل'), ('s7', 'المصادر')]
+sects = [('s0', 'تركيب Claude Code'), ('s8', 'بعد التركيب'), ('s1', '١. last30days'), ('s2', '٢. HyperFrames'), ('s3', '٣. Marketing Skills'), ('s4', '٤. Claude SEO'), ('s5', '٥. UI UX Pro Max'), ('s6', 'إذا ما اشتغل'), ('s7', 'المصادر')]
 pg = B.page('٥ أدوات GitHub عليها طق', 'ملف حصري للمجتمع', '<em>٥ أدوات</em> من GitHub عليها طق',
             'ركّبها بسطر وحد وجرب أول أمر. كل أداة فحصناها من الريبو نفسه. الخطوات عربي وإنجليزي.', sects, body,
             'الأوامر من الريبوهات الرسمية، آخر فحص ٣٠ نوفمبر ٢٠٢٦. © حمد الخضري @hmdalkhudhari', slug='github-tools', cprompt=B.CPR('github-tools'))
