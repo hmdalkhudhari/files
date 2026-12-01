@@ -918,8 +918,9 @@ ph.addEventListener('click',function(){r2.classList.remove('burst');void r2.offs
     else{box.className='rv-grid';box.innerHTML=c}
     sec.hidden=false;
   }
-  render(SEED);
-  try{fetch(EP+'?action=reviews').then(function(r){return r.json()}).then(function(j){if(j&&j.ok&&j.data)render(j.data)}).catch(function(){})}catch(e){}
+  function noAds(a){return (a||[]).filter(function(x){return x.src!=='ads'})}
+  render(noAds(SEED));
+  try{fetch(EP+'?action=reviews').then(function(r){return r.json()}).then(function(j){if(j&&j.ok&&j.data)render(noAds(j.data))}).catch(function(){})}catch(e){}
   // followers
   function fmt(n,en){var k=(n/1000).toFixed(1);return k;return k.replace('.','\u066b').replace(/\d/g,function(d){return String.fromCharCode(1632+ +d)})}
   function putFol(n){
