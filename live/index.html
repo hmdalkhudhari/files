@@ -7,6 +7,7 @@
 <title>ابنِ وكيلك الذكي · لايف</title>
 <link rel="stylesheet" href="style.css">
 <script src="config.js"></script>
+<script src="../kse/gate.js"></script>
 <script src="data.js"></script>
 <script src="common.js"></script>
 </head>
@@ -53,7 +54,7 @@
 
   function render() {
     const st = S.state; if (!st) return;
-    $('#who').textContent = S.me ? (S.me.name + ' · ' + myTeamName()) : 'ضيف';
+    $('#who').textContent = S.me ? S.me.name : 'ضيف';
     if (!S.me || !S.teams[S.me.team]) return joinView();
     if (st.mode === 'quiz') return quizView();
     if (st.mode === 'wall') return wallView();
@@ -64,6 +65,13 @@
   const EMOJIS = ['🏗️', '📐', '📏', '🧱', '⚙️', '🔧', '🛠️', '🧭', '🗺️', '🏛️', '🌉', '🏢', '🏭', '⚡', '💡', '🔬', '🧪', '💻', '📊', '📈', '🎯', '🧠', '🚀', '💎'];
   function joinView() {
     if (document.activeElement && document.activeElement.id === 'nm') return; // don't wipe while typing
+    const hn = localStorage.getItem('live-name'), he = localStorage.getItem('live-emoji');
+    if (hn && he && localStorage.getItem('kse-email') && !S.manualJoin) {
+      app.innerHTML = '<p class="sub">يدخلك باسمك…</p>';
+      if (!S.autoTried) { S.autoTried = 1; const name = he + ' ' + hn;
+        db.update('', { ['teams/' + pid]: { name, emoji: he, ts: db.TS }, ['players/' + pid]: { name, emoji: he, team: pid, ts: db.TS } }); }
+      return;
+    }
     let emo = localStorage.getItem('live-emoji') || '';
     app.innerHTML = `<h1>أهلاً بك</h1><p class="sub">١. اكتب اسمك</p>
       <input class="field" id="nm" placeholder="اسمك" maxlength="20" value="${E(localStorage.getItem('live-name') || '')}">
@@ -89,7 +97,7 @@
       <button class="btn ghost" id="chg">غيّر اسمي</button></div>
       <h3 style="margin:26px 0 8px">مسابقات الدورة</h3><p class="sub" style="margin-top:0">كل مسابقة تفتح هني لحالها لما يشغّلها المدرب: ترفع بزر + وتسوي لايك.</p>
       <div class="clist">${[['كمّل الرسمة','اليوم ١'],['كمّل الرسمة · نسخة Claude','اليوم ١'],['لعبتي بأمر واحد','اليوم ١'],['تحدي التعليمات الدقيقة','اليوم ٢'],['معركة البرومبت','اليوم ٢'],['الكويت ٢٠٣٥ بعين مهندس','اليوم ٣']].map(([t,d]) => `<div class="citem"><span>${t}</span><small>${d}</small></div>`).join('')}</div>`;
-    $('#chg').onclick = () => db.remove('players/' + pid);
+    $('#chg').onclick = () => { S.manualJoin = 1; db.remove('players/' + pid); };
   }
 
   function quizView() {
