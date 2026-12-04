@@ -21,7 +21,7 @@ for it in items:
              f'<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
              f'<meta property="og:image:alt" content="{E_(title)}"><meta property="og:locale" content="ar_AR">'
              f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E_(title)}"><meta name="twitter:description" content="{E_(desc)}"><meta name="twitter:image" content="{img}">'
-             + ('' if 'rel="icon"' in t else FAV) + '<meta name="theme-color" content="#1E2A66"><!--/og-->')
+             + ('' if 'rel="icon"' in t else FAV) + '<meta name="theme-color" content="#1E2A66">' + ('' if 'name="color-scheme"' in t else '<meta name="color-scheme" content="only light"><style>:root{color-scheme:only light}html,body{background:#fff}</style>') + '<!--/og-->')
     t = re.sub(r'(<meta charset="utf-8">)', lambda m: m.group(1) + block, t, count=1, flags=re.I)
     if '<!--og-->' not in t: print('NO CHARSET', it['slug']); continue
     f.write_text(t, encoding='utf8')
