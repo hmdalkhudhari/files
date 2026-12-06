@@ -3,42 +3,43 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#141C47">
+<meta name="theme-color" content="#0A0F2E">
 <title>ابنِ برومبتك · دورة وكيلك الذكي</title>
 <script src="../kse/gate.js"></script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;900&family=Poppins:wght@600;700&display=swap">
+<script src="../live/config.js"></script>
+<script src="../live/common.js"></script>
+<link rel="stylesheet" href="../kse/ui.css">
 <style>
-:root{--bg:#141C47;--navy:#1E2A66;--card:#26327A;--line:rgba(255,255,255,.12);--gold:#F2C230;--w:#fff;--mut:#C9CEE6;--bad:#FF8A8E}
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{font-family:'Tajawal',Tahoma,sans-serif;background:radial-gradient(120% 70% at 70% 0%,#26327A 0%,var(--bg) 60%);color:var(--w);min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:18px 16px 60px}
-.top{width:100%;max-width:680px;display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:18px;font-size:13px;font-weight:700;color:var(--mut)}
-.top a{color:var(--mut);text-decoration:none}
-.top b{font-family:'Poppins',sans-serif;color:var(--gold)}
-.wrap{width:100%;max-width:680px;min-width:0}
-.eyebrow{color:var(--gold);font-weight:700;font-size:14px}
-h1{font-size:27px;font-weight:900;line-height:1.35;margin:4px 0 6px}
-.sub{color:var(--mut);font-size:16px;line-height:1.7;margin-bottom:16px}
-.f{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px 16px;margin-bottom:12px}
-.f label{display:flex;align-items:baseline;gap:8px;font-weight:900;font-size:19px;margin-bottom:2px}
-.f label i{font-style:normal;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:9px;background:var(--gold);color:var(--navy);font:700 15px 'Poppins',sans-serif;flex:none;align-self:center}
-.f label em{font-style:normal;font:600 13px 'Poppins',sans-serif;color:var(--gold);direction:ltr}
-.f small{display:block;color:var(--mut);font-size:14px;margin:0 0 8px}
-.f textarea{width:100%;min-height:62px;resize:vertical;background:#0F1640;color:var(--w);border:2px solid var(--line);border-radius:12px;padding:11px 12px;font:500 16px/1.7 'Tajawal',Tahoma,sans-serif;direction:rtl}
-.f textarea:focus{outline:0;border-color:var(--gold)}
-.f textarea::placeholder{color:#8891bd}
-.btn{display:block;width:100%;margin-top:12px;background:var(--gold);color:var(--navy);border:0;border-radius:14px;padding:15px 20px;font:900 18px 'Tajawal',Tahoma,sans-serif;cursor:pointer;text-align:center;text-decoration:none}
-.btn.ghost{background:transparent;color:var(--w);border:2px solid rgba(255,255,255,.28)}
+body{padding:20px 20px 60px}
+.top{width:100%;max-width:680px;display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 auto 30px}
+.wrap{width:100%;max-width:680px;min-width:0;margin:0 auto}
+.eyebrow{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);margin-bottom:12px}
+.eyebrow::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(242,194,48,.15)}
+h1{font-weight:700;font-size:clamp(26px,6.6vw,38px);line-height:1.25;margin:0 0 18px;overflow-wrap:anywhere}
+.btn{display:block;width:100%;margin-top:12px;background:var(--ink);color:var(--bg);border:1px solid transparent;border-radius:999px;padding:14px 20px;font:600 16px var(--f);cursor:pointer;text-align:center;text-decoration:none;transition:transform .15s}
+.btn:active{transform:scale(.985)}
+.btn.ghost{background:var(--glass);color:var(--ink);border-color:var(--line2)}
+.foot{margin-top:30px;font-size:12px;color:var(--dim);text-align:center}
+h1{margin-bottom:10px}
+.sub{color:var(--mut);font-size:15px;line-height:1.8;margin:0 0 20px}
+.f{border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.025));-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-radius:20px;padding:16px 16px 18px;margin-bottom:10px}
+.f label{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px;margin-bottom:4px}
+.f label i{font-style:normal;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#060A24;border:1px solid var(--line);color:var(--gold);font:600 13px var(--n);flex:none}
+.f label em{font-style:normal;font:500 12.5px var(--n);color:var(--mut);direction:ltr;margin-inline-start:auto}
+.f small{display:block;color:var(--mut);font-size:13.5px;margin:0 0 10px}
+.f textarea{width:100%;min-height:64px;resize:vertical;background:var(--deep);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font:500 15.5px/1.75 var(--f);direction:rtl;transition:border-color .2s,box-shadow .2s}
+.f textarea:focus{outline:0;border-color:rgba(242,194,48,.6);box-shadow:0 0 0 4px rgba(242,194,48,.1)}
+.f textarea::placeholder{color:var(--dim)}
 .row{display:flex;gap:10px}.row .btn{flex:1}
-.miss{display:none;margin-top:12px;border-right:4px solid var(--bad);background:rgba(229,72,77,.14);border-radius:12px;padding:11px 14px;font-size:15px;line-height:1.7}
-.out{display:none;margin-top:18px;border:1.5px dashed var(--gold);border-radius:18px;padding:16px;background:rgba(242,194,48,.06)}
-.out h2{font-size:18px;color:var(--gold);margin-bottom:10px}
-.out pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#0F1640;border-radius:12px;padding:14px;font:500 16px/1.9 'Tajawal',Tahoma,sans-serif}
-.steps{margin-top:14px;color:var(--mut);font-size:15px;line-height:1.9;padding-right:20px}
-.foot{margin-top:26px;font-size:12px;color:var(--mut);opacity:.8;text-align:center}
+.miss{display:none;margin-top:12px;border:1px solid rgba(255,107,114,.45);border-inline-start:3px solid var(--bad);background:rgba(255,107,114,.08);border-radius:14px;padding:12px 14px;font-size:14.5px;line-height:1.75}
+.out{display:none;margin-top:20px;border:1px solid rgba(242,194,48,.3);border-radius:22px;padding:18px;background:linear-gradient(160deg,rgba(242,194,48,.10),rgba(255,255,255,.02) 60%)}
+.out h2{font-size:13px;font-weight:500;color:var(--gold);margin:0 0 12px}
+.out pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--deep);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font:500 15.5px/1.95 var(--f);margin:0}
+.steps{margin-top:16px;color:var(--mut);font-size:14.5px;line-height:1.95;padding-right:20px}
 </style>
 </head>
 <body>
-<div class="top"><a href="../kse/">→ الرئيسية</a><b>@hmdalkhudhari</b></div>
+<div class="top"><a class="pill" href="../kse/" id="home"></a><span class="pill" id="who"></span></div>
 <div class="wrap">
   <div class="eyebrow">نشاط · اليوم الأول</div>
   <h1>ابنِ برومبتك بالخانات الخمس</h1>
@@ -56,6 +57,7 @@ h1{font-size:27px;font-weight:900;line-height:1.35;margin:4px 0 6px}
   </div>
   <div class="foot">دورة وكيلك الذكي · جمعية المهندسين الكويتية</div>
 </div>
+<script>(function(){var I=window.LIVE;document.getElementById('home').innerHTML=I.svg(I.I.back)+'الرئيسية';var n=localStorage.getItem('live-name');var w=document.getElementById('who');if(n)w.innerHTML=I.who({name:n,icon:localStorage.getItem('kse-av')});else w.style.display='none';var p=localStorage.getItem('live-pid');if(p&&I.db)I.db().then(function(d){return I.removed(d,p)}).then(function(x){if(x)I.signOut()}).catch(function(){});})();</script>
 <script>
 const F = [
   ['role', 'الدور', 'Role', 'مين تبيه يتقمص؟', 'مهندس بخبرة 10 سنوات في إدارة المشاريع'],
