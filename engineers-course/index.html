@@ -66,10 +66,15 @@ h1{font-size:25px;font-weight:900;line-height:1.35;margin:4px 0 14px;overflow-wr
 .menu a span em{font-style:normal;color:var(--mut);font-size:11px}
 .menu a.done{border-color:rgba(61,190,132,.55)}
 .menu a.done span{color:var(--ok)}
+.menu a.done{background:linear-gradient(160deg,rgba(61,190,132,.13),var(--card))}
+.menu a .ck{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--ok);color:#06231a;font-size:13px;font-weight:900;margin-inline-end:4px}
+.menu a.wall{border-style:dashed;border-color:rgba(242,194,48,.5)}
+.menu a.wall small{color:var(--gold)}
 .menu a.fin{border-color:rgba(242,194,48,.6);background:linear-gradient(160deg,rgba(242,194,48,.14),var(--card))}
 .note2{background:rgba(242,194,48,.12);border:1px solid var(--gold);border-radius:12px;padding:12px;margin-bottom:12px;font-weight:700}
 .note2 a{color:var(--gold)}
 .hint2{color:var(--mut);font-size:13px;text-align:center;margin-top:6px}
+.res p.saved{color:var(--ok);font-weight:800;font-size:14px;margin:6px 0 12px}
 </style>
 </head>
 <body>
@@ -90,25 +95,31 @@ const buzz = p => { try { navigator.vibrate && navigator.vibrate(p); } catch (e)
 const PID = localStorage.getItem('live-pid'), NAME = localStorage.getItem('live-name');
 let MY = {}, DB = null;
 const AR = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
-async function loadMine(){ try { DB = await LIVE.db(); if (PID) MY = (await Promise.race([DB.get('results/' + PID), new Promise(r => setTimeout(() => r(null), 6000))])) || {}; } catch (e) {} }
+const LSK = 'kse-quiz-done';
+const local = () => { try { return JSON.parse(localStorage.getItem(LSK) || '{}') || {}; } catch (e) { return {}; } };
+async function loadMine(){ MY = local(); try { DB = await LIVE.db(); if (PID) { const r = (await Promise.race([DB.get('results/' + PID), new Promise(r => setTimeout(() => r(null), 6000))])) || {}; MY = Object.assign({}, MY, r); } } catch (e) {} }
 async function saveResult(k, score, total){
-  if (!PID || !TESTS[k]) return;
+  if (!TESTS[k] && !DATA[k]) return;
   const prev = MY[k];
   const rec = prev ? { first: prev.first, best: Math.max(prev.best || 0, score), total, tries: (prev.tries || 1) + 1, ts: prev.ts, last: Date.now() } : { first: score, best: score, total, tries: 1, ts: Date.now(), last: Date.now() };
   MY[k] = rec;
-  try { if (DB) await DB.set('results/' + PID + '/' + k, rec); } catch (e) {}
+  try { const l = local(); l[k] = rec; localStorage.setItem(LSK, JSON.stringify(l)); } catch (e) {}
+  try { if (DB && PID) await DB.set('results/' + PID + '/' + k, rec); } catch (e) {}
 }
 function menu(){
-  const keys = Object.keys(TESTS), done = keys.filter(k => MY[k]);
-  const got = done.reduce((a, k) => a + MY[k].first, 0), max = keys.reduce((a, k) => a + TESTS[k].qs.length, 0);
+  const ORDER = [[1, ['axis1', 'w:draw', 'w:drawai', 'w:game', 'halluc', 'vote', 'day1', 't1', 'w:vision']], [2, ['review', 'w:exact', 'missing', 'w:battle', 'prompt', 'agent', 't2']], [3, ['traffic', 'safety', 'finalq', 't3', 'final']]];
+  const WT = { draw: 'كمّل الرسمة · ارفع رسمتك', drawai: 'كمّل الرسمة · نسخة Claude', game: 'سوّ لعبة بأمر واحد', vision: 'الكويت 2035 بعين مهندس', exact: 'تحدي التعليمات الدقيقة', battle: 'معركة البرومبت' };
+  const all = [].concat(...ORDER.map(o => o[1])).filter(k => k[1] !== ':'), done = all.filter(k => MY[k]);
+  const keys = Object.keys(TESTS), got = keys.filter(k => MY[k]).reduce((a, k) => a + MY[k].first, 0), max = keys.reduce((a, k) => a + TESTS[k].qs.length, 0);
   let h = '<div class="eyebrow">اختباراتك</div><h1>' + (NAME ? 'تقدمك يا ' + esc(NAME) : 'اختبارات الدورة') + '</h1>';
   if (!PID) h += '<div class="note2">سجّل دخولك من <a href="../kse/">الرئيسية</a> عشان تنحفظ نتايجك.</div>';
-  h += `<div class="prog"><div class="row"><span>خلصت ${AR(done.length)} من ${AR(keys.length)}</span><b>${AR(got)} / ${AR(max)}</b></div><div class="bar"><i style="width:${done.length / keys.length * 100}%"></i></div></div><div class="menu">`;
-  const ORDER = [[1, ['axis1', 'halluc', 'vote', 'day1', 't1']], [2, ['review', 'missing', 'prompt', 'agent', 't2']], [3, ['traffic', 'safety', 'finalq', 't3', 'final']]];
+  h += `<div class="prog"><div class="row"><span>خلصت ${AR(done.length)} من ${AR(all.length)}</span><b>${AR(got)} / ${AR(max)}</b></div><div class="bar"><i style="width:${done.length / all.length * 100}%"></i></div></div><div class="menu">`;
   ORDER.forEach(([d, ks]) => { h += `<h3 class="dayh">اليوم ${DAYS[d]}</h3>`;
-    ks.forEach(k => { const z = TESTS[k] || DATA[k], r = MY[k], main = !!TESTS[k];
-      h += `<a href="?q=${k}" class="${z.final ? 'fin' : ''}${r ? ' done' : ''}${main ? '' : ' mini'}"><div><small>${main ? (z.final ? 'آخر يوم · شامل' : 'اختبار اليوم · ينحسب') : 'داخل الشرح'}</small>${esc(z.title)}</div><span>${r ? '✓ ' + AR(r.first) + ' / ' + AR(r.total) + (r.best > r.first ? '<br><em>أفضل: ' + AR(r.best) + '</em>' : '') : AR(z.qs.length) + (z.qs.length > 10 ? ' سؤال' : ' أسئلة') + ' · ابدأ'}</span></a>`; }); });
-  app.innerHTML = h + '</div><p class="hint2">الاختبارات مرتبة بترتيب الشرح. اختبار كل يوم أول محاولة فيه هي اللي تنحسب، والباقي تمرين.</p>';
+    ks.forEach(k => {
+      if (k[1] === ':') { const w = k.slice(2); h += `<a href="../live/?w=${w}" class="wall"><div><small>مسابقة · ارفع مشاركتك وسوّ لايك</small>${esc(WT[w])}</div><span>افتح ←</span></a>`; return; }
+      const z = TESTS[k] || DATA[k], r = MY[k], main = !!TESTS[k];
+      h += `<a href="?q=${k}" class="${z.final ? 'fin' : ''}${r ? ' done' : ''}${main ? '' : ' mini'}"><div><small>${main ? (z.final ? 'آخر يوم · شامل' : 'اختبار اليوم · ينحسب') : 'داخل الشرح'}</small>${esc(z.title)}</div><span>${r ? '<b class="ck">✓</b> خلصته · ' + AR(r.first) + ' / ' + AR(r.total) + (r.best > r.first ? '<br><em>أفضل: ' + AR(r.best) + '</em>' : '') : AR(z.qs.length) + (z.qs.length > 10 ? ' سؤال' : ' أسئلة') + ' · ابدأ'}</span></a>`; }); });
+  app.innerHTML = h + '</div><p class="hint2">الاختبارات والمسابقات مرتبة بترتيب الشرح. اللي تخلصه يطلع عليه ✓. اختبار كل يوم أول محاولة فيه هي اللي تنحسب.</p>';
 }
 function run(k){
   const z = TESTS[k] || DATA[k], N = z.qs.length; let i = 0, score = 0; const wrong = [];
@@ -119,7 +130,7 @@ function run(k){
     const [badge, msg] = pct === 1 ? ['علامة كاملة', 'ماسك الدرس كامل. ارفع يدك!'] : pct >= .75 ? ['ممتاز', 'قريب جداً. شوف اللي فاتك تحت.'] : pct >= .5 ? ['زين', 'راجع الأسئلة اللي تحت مع زميلك.'] : ['ولا يهمك', 'اسأل المدرب عن الأسئلة اللي تحت.'];
     let h = head() + `<div class="q res"><div class="ring"><svg width="170" height="170"><circle cx="85" cy="85" r="${R}" stroke="rgba(255,255,255,.12)" stroke-width="12" fill="none"/><circle id="arc" cx="85" cy="85" r="${R}" stroke="#F2C230" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C}" style="transition:stroke-dashoffset 1s ease"/></svg><div class="n"><div>${score}/${N}<small>إجابة صحيحة</small></div></div></div><div class="badge">${badge}</div><p>${msg}</p>`;
     if (wrong.length) { h += '<div class="rev"><h3>راجع هذي</h3>'; wrong.forEach(w => { h += `<div>${esc(w.q)}<br><span>الصح: ${esc(w.a)}</span></div>`; }); h += '</div>'; }
-    h += `<button class="btn" id="again">أعد الاختبار</button><button class="btn ghost" id="all">كل الاختبارات</button></div>`;
+    h += `<p class="saved">✓ خلصت الاختبار، وعلامته طلعت بصفحة الاختبارات.</p><button class="btn" id="all">كل الاختبارات</button><button class="btn ghost" id="again">أعد الاختبار</button></div>`;
     app.innerHTML = h;
     requestAnimationFrame(() => setTimeout(() => { document.getElementById('arc').style.strokeDashoffset = C * (1 - pct); }, 60));
     if (pct === 1) buzz([40, 60, 40, 60, 120]);
