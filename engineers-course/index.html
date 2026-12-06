@@ -111,7 +111,7 @@ function menu(){
   const WT = { draw: 'كمّل الرسمة · ارفع رسمتك', drawai: 'كمّل الرسمة · نسخة Claude', game: 'سوّ لعبة بأمر واحد', vision: 'الكويت 2035 بعين مهندس', exact: 'تحدي التعليمات الدقيقة', battle: 'معركة البرومبت' };
   const all = [].concat(...ORDER.map(o => o[1])).filter(k => k[1] !== ':'), done = all.filter(k => MY[k]);
   const keys = Object.keys(TESTS), got = keys.filter(k => MY[k]).reduce((a, k) => a + MY[k].first, 0), max = keys.reduce((a, k) => a + TESTS[k].qs.length, 0);
-  let h = '<div class="eyebrow">اختباراتك</div><h1>' + (NAME ? 'تقدمك يا ' + esc(NAME) : 'اختبارات الدورة') + '</h1>';
+  let h = '<div class="eyebrow">الاختبارات والمسابقات</div><h1>' + (NAME ? 'تقدمك يا ' + esc(NAME) : 'اختبارات الدورة') + '</h1>';
   if (!PID) h += '<div class="note2">سجّل دخولك من <a href="../kse/">الرئيسية</a> عشان تنحفظ نتايجك.</div>';
   h += `<div class="prog"><div class="row"><span>خلصت ${AR(done.length)} من ${AR(all.length)}</span><b>${AR(got)} / ${AR(max)}</b></div><div class="bar"><i style="width:${done.length / all.length * 100}%"></i></div></div><div class="menu">`;
   ORDER.forEach(([d, ks]) => { h += `<h3 class="dayh">اليوم ${DAYS[d]}</h3>`;
