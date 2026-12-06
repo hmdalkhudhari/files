@@ -76,20 +76,7 @@ select.sel{padding:11px;border-radius:10px;font-size:17px;border:0}
 <div class="toast" id="toast"></div>
 <div class="mode-local" id="ml"></div>
 <script>
-async function hostGate(){
-  const H='a2418cfee1569ee3e0d07821b9e19b96cef26b0266f513a8b0ff6ad2231b6bbe', sha=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].map(b=>b.toString(16).padStart(2,'0')).join('');
-  if(localStorage.getItem('host-ok')===H) return;
-  document.body.style.visibility='visible';
-  const o=document.createElement('div');
-  o.style.cssText='position:fixed;inset:0;z-index:99;background:#121a45;display:grid;place-items:center;font-family:inherit';
-  o.innerHTML='<form id="hg" style="text-align:center;color:#fff"><h2 style="margin:0 0 14px">شاشة المدرب</h2><input id="hp" type="password" placeholder="الرمز" autocomplete="off" style="font-size:22px;padding:10px 14px;border-radius:10px;border:0;text-align:center"><br><button style="margin-top:12px;font-size:18px;padding:10px 26px;border-radius:10px;border:0;background:#F2C230;font-weight:700">دخول</button><p id="he" style="color:#ff8a8a;min-height:1em"></p></form>';
-  document.body.appendChild(o);
-  await new Promise(res=>{ o.querySelector('#hg').onsubmit=async e=>{ e.preventDefault(); if(await sha(o.querySelector('#hp').value.trim())===H){ localStorage.setItem('host-ok',H); o.remove(); res(); } else o.querySelector('#he').textContent='الرمز غلط'; }; o.querySelector('#hp').focus(); });
-}
-</script>
-<script>
 (async () => {
-  await hostGate();
   const db = await LIVE.db(), E = LIVE.esc, $ = s => document.querySelector(s), stage = $('#stage');
   const CFG = window.LIVE_CONFIG || {};
   $('#ml').textContent = db.mode === 'local' ? 'وضع التجربة (بدون نت)' : '';
