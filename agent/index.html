@@ -1,14 +1,21 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ابنِ وكيلك الذكي · الأوامر</title>
 <script src="../kse/gate.js"></script>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
-<style>body{margin:0;font-family:Tajawal,Arial,sans-serif;background:#F7F6F2;color:#1E2A66}main{max-width:760px;margin:auto;padding:28px 18px 60px}
-h1{font-size:30px;margin:0 0 4px}.sub{color:#5a6182;margin:0 0 24px}h2{font-size:20px;margin:28px 0 8px}h2 span{color:#B8901A}
-pre{white-space:pre-wrap;background:#1E2A66;color:#fff;padding:18px;border-radius:10px;font-family:inherit;font-size:16px;line-height:1.7;margin:0}
-button{margin-top:10px;width:100%;padding:14px;border:0;border-radius:10px;background:#F2C230;color:#1E2A66;font:800 18px Tajawal,Arial;cursor:pointer}
-ol{line-height:1.9}</style></head><body><main><a href="../kse/" style="display:inline-block;margin-bottom:12px;color:#5a6182;font-weight:700;text-decoration:none">→ الرئيسية</a>
+<meta name="theme-color" content="#0A0F2E">
+<link rel="stylesheet" href="../kse/ui.css">
+<script src="../live/config.js"></script>
+<script src="../live/common.js"></script>
+<style>main{max-width:680px;margin:auto;padding:20px 20px 60px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:30px}
+h1{font-size:clamp(26px,6.6vw,38px);font-weight:700;line-height:1.25;margin:0 0 10px}.sub{color:var(--mut);margin:0 0 22px;font-size:15px;line-height:1.8}
+h2{font-size:19px;font-weight:600;margin:34px 0 10px;line-height:1.5}h2 span{color:var(--gold);font-family:var(--n)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--deep);border:1px solid var(--line);color:#E3E5F1;padding:16px 18px;border-radius:18px;font-family:inherit;font-size:15px;line-height:1.9;margin:0}
+button,.go{display:block;margin-top:10px;width:100%;padding:13px 20px;border:1px solid var(--line2);border-radius:999px;background:var(--glass);color:var(--ink);font:600 15px var(--f);cursor:pointer;text-align:center;text-decoration:none}
+.go{background:var(--ink);color:var(--bg);border-color:transparent}
+ol{line-height:2;color:var(--mut);font-size:15px;padding-right:20px}</style></head><body><main><div class="top"><a class="pill" href="../kse/" id="home"></a><span class="pill" id="who"></span></div><script>(function(){var I=window.LIVE;document.getElementById('home').innerHTML=I.svg(I.I.back)+'الرئيسية';var n=localStorage.getItem('live-name');var w=document.getElementById('who');if(n)w.innerHTML=I.who({name:n,icon:localStorage.getItem('kse-av')});else w.style.display='none';var p=localStorage.getItem('live-pid');if(p&&I.db)I.db().then(function(d){return I.removed(d,p)}).then(function(x){if(x)I.signOut()}).catch(function(){});})();</script>
+<div class="kick">البرومبتات</div>
 <h1>ابنِ وكيلك الذكي</h1><p class="sub">انسخ الأمر والصقه بمحادثة جديدة داخل مشروعك بـ Claude.</p>
-<h2><span>٠ ·</span> اليوم ١: ابنِ برومبتك</h2><p class="sub" style="margin:0 0 8px">عبّ الخانات الخمس (الدور، المهمة، السياق، الشكل، القيود) ويطلع لك البرومبت كامل.</p><a href="../prompt-builder/" style="display:block;text-align:center;text-decoration:none;padding:14px;border-radius:10px;background:#F2C230;color:#1E2A66;font:800 18px Tajawal,Arial">افتح صفحة «ابنِ برومبتك»</a>
+<h2><span>٠ ·</span> اليوم ١: ابنِ برومبتك</h2><p class="sub" style="margin:0 0 8px">عبّ الخانات الخمس (الدور، المهمة، السياق، الشكل، القيود) ويطلع لك البرومبت كامل.</p><a href="../prompt-builder/" class="go">افتح صفحة «ابنِ برومبتك»</a>
 <h2><span>١ ·</span> اليوم ٢: أول وكيل بأمر واحد</h2><pre id="m2">أبي أبني وكيل ذكاء اصطناعي داخل Claude Project يسوي لي شغلة تتكرر عندي.
 
 الخطوة ١: اسألني سؤال واحد كل مرة، وانتظر جوابي، لين تعرف:
@@ -40,7 +47,7 @@ ol{line-height:1.9}</style></head><body><main><a href="../kse/" style="display:i
 <h2 style="font-size:17px">٤ · المتوازي</h2><p class="sub" style="margin:0 0 6px">داخل Project:</p><pre id="a3">ابحث عن ٥ موردين ____ بالكويت بنفس الوقت، كل واحد لحاله، واكتب لكل واحد: شنو يبيع، الأسعار، ونقطة ضعف. وبالأخير اجمعهم بجدول واحد مع رابط كل مصدر.</pre><button data-c="a3">انسخ الأمر</button>
 <h2 style="font-size:17px">٥ · الموجّه</h2><p class="sub" style="margin:0 0 6px">ربط Gmail، وبعدها:</p><pre id="a4">اقرا إيميلات آخر أسبوع وحط لكل واحد ليبل: «عرض سعر» أو «شكوى» أو «اجتماع» أو «ثاني». وعطني جدول: الإيميل، الليبل، وليش.</pre><button data-c="a4">انسخ الأمر</button>
 <h2 style="font-size:17px">٦ · إنسان بالحلقة</h2><p class="sub" style="margin:0 0 6px">خل Gmail على Always ask من Connectors، وبعدها:</p><pre id="a5">جهّز رد قصير لكل إيميل يحتاج رد، واحفظه مسودة بجيميل. لا ترسل شي. اعرض لي الردود وحدة وحدة وانطر موافقتي.</pre><button data-c="a5">انسخ الأمر</button>
-<h2 style="font-size:17px">٧ · المنسّق</h2><p class="sub" style="margin:0 0 6px">داخل Project:</p><pre id="a6">إنت مدير المشروع ____. وزّع الشغل على ٣ مهام بنفس الوقت: ١) جدول كميات مبدئي ٢) جدول زمني بالمراحل ٣) رسالة للمقاول بالمطلوب. راجع شغلهم، وصلّح أي تعارض، واجمعهم بملف واحد.</pre><button data-c="a6">انسخ الأمر</button>
+<h2 style="font-size:17px">٧ · المنسّق</h2><p class="sub" style="margin:0 0 6px">داخل Project:</p><pre id="a6">إنت مدير المشروع ____. وزّع الشغل على ٣ مهام بنفس الوقت: ١) قائمة المهام والمتطلبات ٢) جدول زمني بالمراحل ٣) رسالة للمورّد بالمطلوب. راجع شغلهم، وصلّح أي تعارض، واجمعهم بملف واحد.</pre><button data-c="a6">انسخ الأمر</button>
 <h2><span>٣ ·</span> اليوم ٣: الأمر القوي: Claude يبني ملف وكيلك كامل</h2><pre id="m">أبي أبني وكيل ذكاء اصطناعي كامل داخل هالمشروع، يسوي لي شغلة تتكرر عندي ويشتغل لحاله بموعد.
 
 الخطوة ١: اسألني سؤال واحد كل مرة، وانتظر جوابي، لين تعرف:
@@ -71,4 +78,4 @@ ol{line-height:1.9}</style></head><body><main><a href="../kse/" style="display:i
 
 <h2><span>٤ ·</span> آخر يوم: خذ وكيلك معك</h2><pre id="t">اعطني «وكيلي.md» بآخر نسخة، فيه كل التعديلات اللي سويناها، كنص واحد جاهز للنسخ. وبآخره خطوات أركّبه فيها بمشروع جديد بحسابي، وأرجّع مهمته المجدولة.</pre><button data-c="t">انسخ الأمر</button>
 <p class="sub" style="margin-top:14px">ارسل الملف لإيميلك، وبحسابك: مشروع جديد والصقه.</p>
-</main><script>document.querySelectorAll('button').forEach(b=>b.onclick=async()=>{await navigator.clipboard.writeText(document.getElementById(b.dataset.c).innerText);b.textContent='تم النسخ ✓';setTimeout(()=>b.textContent='انسخ الأمر',1800)})</script></body></html>
+</main><script>document.querySelectorAll('button').forEach(b=>b.onclick=async()=>{await navigator.clipboard.writeText(document.getElementById(b.dataset.c).innerText);b.textContent='تم النسخ';setTimeout(()=>b.textContent='انسخ الأمر',1800)})</script></body></html>

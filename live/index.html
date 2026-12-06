@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#141C47">
-<title>ابنِ وكيلك الذكي · لايف</title>
+<title>وكيلك الذكي · المسابقات</title>
+<meta name="theme-color" content="#0A0F2E">
+<link rel="stylesheet" href="../kse/ui.css">
 <link rel="stylesheet" href="style.css">
 <script src="config.js"></script>
 <script src="../kse/gate.js"></script>
@@ -12,12 +13,13 @@
 <script src="common.js"></script>
 </head>
 <body>
-<div class="top"><a class="brand" href="../kse/" style="text-decoration:none;color:inherit">→ الرئيسية · لايف</a><span class="chip" id="who">…</span></div>
+<div class="top"><a class="pill" href="../kse/" id="home"></a><span class="pill" id="who"></span></div>
 <div class="wrap" id="app"><p class="sub">يحمّل…</p></div>
 <div class="off" id="off">انقطع الاتصال… يحاول يرجع</div>
 <script>
 (async () => {
-  const db = await LIVE.db(), E = LIVE.esc, $ = s => document.querySelector(s), app = $('#app');
+  const db = await LIVE.db(), E = LIVE.esc, $ = s => document.querySelector(s), app = $('#app'), IC = (k, x) => LIVE.svg(LIVE.I[k], x);
+  $('#home').innerHTML = IC('back') + 'الرئيسية';
   const qp = new URLSearchParams(location.search).get('pid');
   let pid = qp || localStorage.getItem('live-pid');
   if (!pid) { pid = 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); localStorage.setItem('live-pid', pid); }
@@ -28,17 +30,18 @@
   const WALLS = {
     draw: { t: 'كمّل الرسمة · رسمتك', kind: 'img', d: 'اليوم ١', how: 'كمّل الخط اللي بالورقة قدامك بالقلم، بعدين اضغط + وصوّر ورقتك.' },
     drawai: { t: 'كمّل الرسمة · نسخة Claude', kind: 'img', d: 'اليوم ١', how: 'صوّر ورقة الخط الفاضية وأرفقها بمحادثة Claude، انسخ الأمر تحت واكتب تخصصك مكان الفراغ. بعدين اضغط + وارفع صورة اللي رسمه Claude.', prompt: 'كمّل هذي الرسمة بشي من تخصصي الهندسي: ____. ارسمها كاملة وقل لي شنو رسمت.' },
-    game: { t: 'سوّ لعبة بأمر واحد', kind: 'img', d: 'اليوم ١', how: 'انسخ الأمر تحت والصقه بمحادثة جديدة في Claude، وتطلع لك لعبة تشتغل جنب المحادثة (Artifact). العب جولة، خذ لقطة شاشة (Screenshot) للعبتك ونتيجتك، واضغط + وارفعها.', prompt: 'سوّ لي لعبة متصفح ملونة اسمها "صيّاد الأعطال". شبكة 3×3، وتطلع فيها أعطال هندسية بإيموجي (تسريب 💧، شرارة ⚡، دخان 💨) وتختفي بسرعة. أضغط على العطل قبل ما يختفي وآخذ نقطة. الجولة 30 ثانية، والسرعة تزيد مع الوقت. اعرض النقاط والوقت وأعلى نتيجة، وزر «العب مرة ثانية». ملف HTML واحد بدون مكتبات خارجية، وشغّلها لي هني بالمحادثة.' },
-    exact: { t: 'تحدي التعليمات الدقيقة', kind: 'img', d: 'اليوم ٢', how: 'اكتب تعليماتك على الورقة، بعدين اضغط + وصوّرها.' },
-    battle: { t: 'معركة البرومبت', kind: 'text', d: 'اليوم ٢', how: 'اضغط + واكتب برومبتك.' },
-    vision: { t: 'الكويت 2035 بعين مهندس', kind: 'imgtext', d: 'اليوم ٣', how: 'طلّع صورة بالذكاء الاصطناعي للكويت 2035 من عين تخصصك، بعدين اضغط + وارفعها مع البرومبت اللي استخدمته.' } };
+    game: { t: 'سوّ لعبة بأمر واحد', kind: 'img', noup: 1, d: 'اليوم ١', how: 'انسخ الأمر تحت والصقه بمحادثة جديدة في Claude، وتطلع لك لعبة تشتغل جنب المحادثة (Artifact). العب جولة وشوف نتيجتك. بعدها غيّر سطراً واحداً بالأمر وشوف شلون تتغير اللعبة.', prompt: 'سوّ لي لعبة متصفح ملونة اسمها "صيّاد الأعطال". شبكة 3×3، وتطلع فيها أعطال هندسية بإيموجي (تسريب 💧، شرارة ⚡، دخان 💨) وتختفي بسرعة. أضغط على العطل قبل ما يختفي وآخذ نقطة. الجولة 30 ثانية، والسرعة تزيد مع الوقت. اعرض النقاط والوقت وأعلى نتيجة، وزر «العب مرة ثانية». ملف HTML واحد بدون مكتبات خارجية، وشغّلها لي هني بالمحادثة.' },
+    exact: { t: 'تحدي الأوامر الدقيقة', kind: 'img', d: 'اليوم ١', how: 'اكتب أوامرك على الورقة، بعدين اضغط + وصوّرها.' },
+    battle: { t: 'معركة البرومبت', kind: 'text', d: 'اليوم ١', how: 'اضغط + واكتب برومبتك.' },
+    vision: { t: 'الكويت 2035 بعين مهندس', kind: 'imgtext', d: 'اليوم ١', how: 'طلّع صورة بالذكاء الاصطناعي للكويت 2035 من عين تخصصك، بعدين اضغط + وارفعها مع البرومبت اللي استخدمته.' } };
   const openWall = k => { if (!WALLS[k]) return; S.local = { mode: 'wall', wall: k, wtitle: WALLS[k].t, wkind: WALLS[k].kind, wphase: 'upload', self: 1 }; S.compose = false; resub(); render(); window.scrollTo(0, 0); };
   const cur = () => { const h = S.state || { mode: 'lobby' }; if (S.local && h.mode !== 'quiz' && h.mode !== 'cup') return S.local; return h.mode === 'wall' ? { mode: 'lobby' } : h; };
   let subs = [];
   const watch = (p, k) => subs.push(db.on(p, v => { S[k] = v || {}; render(); }));
   db.on('state', v => { S.state = v || { mode: 'lobby' }; if (!S.linked) { S.linked = 1; const w = new URLSearchParams(location.search).get('w'); if (WALLS[w]) S.local = { mode: 'wall', wall: w, wtitle: WALLS[w].t, wkind: WALLS[w].kind, wphase: 'upload', self: 1 }; } resub(); render(); });
   db.on('teams', v => { S.teams = v || {}; render(); });
-  db.on('players/' + pid, v => { S.me = v; render(); });
+  db.on('players/' + pid, v => { if (S.me && !v) S.autoTried = 0; S.me = v; render(); });
+  if (!qp) db.on('removed/' + pid, v => { if (v) LIVE.signOut(); }); // المدرب حذف المشارك
   db.on('cup', v => { S.cup = v || {}; render(); });
   let subKey = '';
   function resub() {
@@ -63,7 +66,8 @@
 
   function render() {
     const st = cur(); if (!st) return;
-    $('#who').textContent = S.me ? S.me.name : 'ضيف';
+    $('#who').innerHTML = S.me ? LIVE.who(S.me) : 'ضيف';
+    const inW = st.mode === 'wall' && st.self; $('#home').href = inW ? '../engineers-course/' : '../kse/'; $('#home').innerHTML = IC('back') + (inW ? 'الاختبارات والمسابقات' : 'الرئيسية');
     if (!S.me || !S.teams[S.me.team]) return joinView();
     if (st.mode === 'quiz') return quizView();
     if (st.mode === 'wall') return wallView();
@@ -71,59 +75,42 @@
     return waitView();
   }
 
-  const EMOJIS = ['🏗️', '📐', '📏', '🧱', '⚙️', '🔧', '🛠️', '🧭', '🗺️', '🏛️', '🌉', '🏢', '🏭', '⚡', '💡', '🔬', '🧪', '💻', '📊', '📈', '🎯', '🧠', '🚀', '💎'];
   function joinView() {
-    if (document.activeElement && document.activeElement.id === 'nm') return; // don't wipe while typing
-    const hn = localStorage.getItem('live-name'), he = localStorage.getItem('live-emoji');
-    if (hn && he && localStorage.getItem('kse-email') && !S.manualJoin) {
-      app.innerHTML = '<p class="sub">يدخلك باسمك…</p>';
-      if (!S.autoTried) { S.autoTried = 1; const name = he + ' ' + hn;
-        db.update('', { ['teams/' + pid]: { name, emoji: he, ts: db.TS }, ['players/' + pid]: { name, emoji: he, team: pid, ts: db.TS } }); }
-      return;
-    }
-    let emo = localStorage.getItem('live-emoji') || '';
-    app.innerHTML = `<h1>أهلاً بك</h1><p class="sub">١. اكتب اسمك</p>
-      <input class="field" id="nm" placeholder="اسمك" maxlength="20" value="${E(localStorage.getItem('live-name') || '')}">
-      <p class="sub">٢. اختر رمزك</p>
-      <div class="emogrid">${EMOJIS.map(e => `<button class="emo${e === emo ? ' on' : ''}" data-e="${e}">${e}</button>`).join('')}</div>
-      <button class="btn" id="go">ادخل</button>`;
-    app.querySelectorAll('.emo').forEach(b => b.onclick = () => { emo = b.dataset.e; app.querySelectorAll('.emo').forEach(x => x.classList.toggle('on', x === b)); });
-    $('#go').onclick = async () => {
-      const nm = $('#nm').value.trim();
-      if (!nm) return $('#nm').focus();
-      if (!emo) { const g = $('.emogrid'); g.classList.add('need'); setTimeout(() => g.classList.remove('need'), 900); return; }
-      localStorage.setItem('live-name', nm); localStorage.setItem('live-emoji', emo);
-      const name = emo + ' ' + nm;
-      await db.update('', { ['teams/' + pid]: { name, emoji: emo, ts: db.TS }, ['players/' + pid]: { name, emoji: emo, team: pid, ts: db.TS } });
-    };
+    const hn = localStorage.getItem('live-name');
+    if (!hn || !localStorage.getItem('kse-email')) { location.replace('../kse/?next=' + encodeURIComponent(location.pathname + location.search)); return; }
+    app.innerHTML = '<p class="sub">يدخلك باسمك…</p>';
+    if (S.autoTried) return; S.autoTried = 1;
+    (async () => {
+      if (!qp && await LIVE.removed(db, pid)) return LIVE.signOut();
+      const rec = { name: hn, emoji: localStorage.getItem('live-emoji') || '', icon: localStorage.getItem('kse-av') || '', ts: db.TS };
+      db.update('', { ['teams/' + pid]: rec, ['players/' + pid]: Object.assign({ team: pid }, rec) });
+    })();
   }
 
   function teamPts() { const t = LIVE.cupTotals(S.cup, S.teams).find(x => x.tid === S.me.team); return t ? t.pts : 0; }
 
   function waitView() {
-    app.innerHTML = `<div class="center"><h1>أنت داخل ✅</h1><p class="sub">باسم <b>${E(myTeamName())}</b>. اختر مسابقتك من تحت.</p>
-      <div class="big">${teamPts()}</div><p class="sub">نقاطك بالكأس</p>
-      <button class="btn ghost" id="chg">غيّر اسمي</button></div>
-      <h3 style="margin:26px 0 8px">مسابقات الدورة</h3><p class="sub" style="margin-top:0">اضغط على المسابقة: ترفع مشاركتك بزر + وتسوي لايك للي يعجبك.</p>
-      <div class="clist">${Object.entries(WALLS).map(([k, w]) => `<button class="citem" data-w="${k}"><span>${w.t}</span><small>${w.d} · افتح ←</small></button>`).join('')}</div>`;
+    app.innerHTML = `<div class="kick">المسابقات المباشرة</div><h1>أنت داخل</h1><p class="sub">لما المدرب يبدأ سؤال، يطلع لك هني على طول.</p>
+      <div class="card stat"><span class="ic">${IC('check')}</span><span class="tt"><b>${E(LIVE.plain(myTeamName()))}</b><span>مسجل بالمنصة · <a href="../kse/?edit=1" style="color:var(--mut)">غيّر اسمي</a></span></span><span class="v num">${teamPts()}<small>نقاطك</small></span></div>
+      <h3>مسابقات الدورة</h3><p class="sub">افتح المسابقة: ترفع مشاركتك بزر + وتسوي لايك للي يعجبك.</p>
+      <div class="clist">${Object.entries(WALLS).map(([k, w]) => `<button class="citem" data-w="${k}"><span>${w.t}</span><small>${w.d}${IC('go')}</small></button>`).join('')}</div>`;
     app.querySelectorAll('[data-w]').forEach(b => b.onclick = () => openWall(b.dataset.w));
-    $('#chg').onclick = () => { S.manualJoin = 1; db.remove('players/' + pid); };
   }
 
   function quizView() {
     const st = S.state, set = window.LIVE_SETS[st.set]; if (!set) return waitView();
     const q = set.qs[st.qi]; if (!q) return waitView();
     const mine = S.myAns[st.qi], t0 = S.starts[st.qi];
-    const head = `<div class="sub" style="margin:0">${E(set.title)} · سؤال ${st.qi + 1} من ${set.qs.length}</div>`;
+    const head = `<div class="kick">${E(set.title)} · سؤال ${st.qi + 1} من ${set.qs.length}</div>`;
     if (st.phase === 'q') {
       const left = t0 ? LIVE.T - (now() - t0) / 1000 : LIVE.T;
       if (mine || left <= 0) {
-        app.innerHTML = head + `<h2>${E(q.q)}</h2>` + (mine ? `<div class="res none" id="locked"><div class="t">وصل جوابك ✓</div><p class="sub" style="margin:8px 0 0">اخترت ${LIVE.LETTERS[mine.a]}: ${E(q.a[mine.a])}</p></div>`
-          : `<div class="res none" id="locked"><div class="t">خلص الوقت ⏱</div></div>`) + `<p class="sub center" style="margin-top:14px">انتظر النتيجة على الشاشة</p>`;
+        app.innerHTML = head + `<h2>${E(q.q)}</h2>` + (mine ? `<div class="res none" id="locked"><div class="ic">${IC('check')}</div><div class="t">وصل جوابك</div><p class="sub" style="margin:8px 0 0">اخترت ${LIVE.LETTERS[mine.a]}: ${E(q.a[mine.a])}</p></div>`
+          : `<div class="res none" id="locked"><div class="ic">${IC('clock')}</div><div class="t">انتهى الوقت</div></div>`) + `<p class="sub center" style="margin-top:14px">النتيجة تطلع على الشاشة</p>`;
         return;
       }
-      app.innerHTML = head + `<h2>${E(q.q)}</h2><div class="timer"><i id="tbar" style="width:100%"></i></div><div class="sub center" style="margin:0"><span id="tleft">${LIVE.T}</span> ثانية</div>
-        <div class="opts">${q.a.map((a, i) => `<button class="opt" style="background:${LIVE.COLORS[i]}" data-a="${i}"><b>${LIVE.LETTERS[i]}</b><span>${E(a)}</span></button>`).join('')}</div>`;
+      app.innerHTML = head + `<h2>${E(q.q)}</h2><div class="qmeta"><span>الوقت الباقي</span><b><span id="tleft">${LIVE.T}</span> ث</b></div><div class="timer"><i id="tbar" style="width:100%"></i></div>
+        <div class="opts">${q.a.map((a, i) => `<button class="opt" data-a="${i}"><b>${LIVE.LETTERS[i]}</b><span>${E(a)}</span></button>`).join('')}</div>`;
       app.querySelectorAll('[data-a]').forEach(b => b.onclick = async () => {
         if (S.myAns[st.qi]) return;
         const a = +b.dataset.a; S.myAns[st.qi] = { a, t: now() }; render();
@@ -134,39 +121,40 @@
     }
     if (st.phase === 'reveal') {
       const ok = mine && mine.a === q.c, pts = mine && t0 ? LIVE.points(mine.t - t0, ok) : 0;
-      app.innerHTML = head + `<div class="res ${!mine ? 'none' : ok ? 'ok' : 'bad'}"><div class="t">${!mine ? 'ما جاوبت' : ok ? 'صح! 🎉' : 'مو صح'}</div>
-        ${ok ? `<div class="big" style="color:#fff">+${pts}</div>` : ''}</div>
+      app.innerHTML = head + `<div class="res ${!mine ? 'none' : ok ? 'ok' : 'bad'}"><div class="ic">${IC(!mine ? 'clock' : ok ? 'check' : 'x')}</div><div class="t">${!mine ? 'ما جاوبت' : ok ? 'إجابة صحيحة' : 'إجابة غير صحيحة'}</div>
+        ${ok ? `<div class="pts">+${pts}</div>` : ''}</div>
         <div class="expl"><b>الجواب الصح: ${LIVE.LETTERS[q.c]} · ${E(q.a[q.c])}</b><br>${E(q.e)}</div>`;
       return;
     }
     // board / end: my rank
     let total = 0; set.qs.forEach((qq, i) => { const m = S.myAns[i]; if (m && S.starts[i]) total += LIVE.points(m.t - S.starts[i], m.a === qq.c); });
-    app.innerHTML = head + `<div class="center"><h1>${st.phase === 'end' ? 'خلصت اللعبة 🏁' : 'الترتيب على الشاشة'}</h1><div class="big">${total}</div><p class="sub">نقاطك بهاللعبة لين الحين</p></div>`;
+    app.innerHTML = head + `<div class="center"><h1>${st.phase === 'end' ? 'انتهت الأسئلة' : 'الترتيب على الشاشة'}</h1><div class="big">${total}</div><p class="sub">نقاطك لين الحين</p></div>`;
   }
 
   function wallView() {
     const st = cur(), posts = Object.entries(S.wall || {}).sort((a, b) => (b[1].ts || 0) - (a[1].ts || 0)), my = S.wall && S.wall[pid], myVote = S.votes && S.votes[pid];
-    const title = st.wtitle || 'الجدار';
+    const title = st.wtitle || 'المسابقة';
     const counts = {}; Object.values(S.votes || {}).forEach(v => counts[v] = (counts[v] || 0) + 1);
     if (st.wphase === 'closed') {
       const best = posts.map(([k, p]) => [k, p, counts[k] || 0]).sort((a, b) => b[2] - a[2])[0];
-      app.innerHTML = `<div class="center"><h1>انتهى التصويت</h1>${best ? `<p class="sub">الفايز: <b>${E((S.teams[best[1].team] || {}).name || best[1].name || '')}</b> بـ ${best[2]} إعجاب</p>${best[1].img ? `<img class="preview" src="${best[1].img}">` : `<div class="expl" style="white-space:pre-wrap;text-align:right">${E(best[1].text)}</div>`}` : ''}</div>`;
+      app.innerHTML = `<div class="center"><h1>انتهى التصويت</h1>${best ? `<p class="sub">الأعلى: <b>${LIVE.who(S.teams[best[1].team] || best[1])}</b> بـ ${best[2]} إعجاب</p>${best[1].img ? `<img class="preview" src="${best[1].img}">` : `<div class="expl" style="white-space:pre-wrap;text-align:right">${E(best[1].text)}</div>`}` : ''}</div>`;
       return;
     }
     if (S.sending || S.compose) { if (S.compose && !document.getElementById('cmp')) composeView(); return; }
     const allowText = st.wkind === 'text', both = st.wkind === 'imgtext';
-    const HEART = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-9.3-9.3C1.4 7.8 3.6 4.5 7 4.5c2 0 3.3 1.1 5 3 1.7-1.9 3-3 5-3 3.4 0 5.6 3.3 4.3 6.7-1.8 4.7-9.3 9.3-9.3 9.3z"/></svg>';
-        app.innerHTML = `${st.self ? '<button class="btn ghost" id="bk" style="margin-bottom:14px">→ الاختبارات والمسابقات</button>' : ''}<h1>${E(title)}</h1><p class="sub">${my ? 'مشاركتك نازلة. اضغط ♡ على أحلى مشاركة (صوت واحد، وتقدر تغيّره).' : allowText ? 'اضغط + واكتب برومبتك.' : E((WALLS[st.wall] || {}).how || 'اضغط + وارفع صورتك.') + ' تطلع للكل على طول، وكل واحد يقدر يسوي لايك.'}</p>${(WALLS[st.wall] || {}).prompt ? `<div class="pbox"><small>الأمر · انسخه والصقه في Claude</small><div class="ptx" id="ptx">${E(WALLS[st.wall].prompt)}</div><button class="btn" id="cp">انسخ الأمر</button></div>` : ''}
+    const HEART = IC('heart');
+    const CP = () => { if ($('#cp')) $('#cp').onclick = async () => { const t = WALLS[st.wall].prompt; let ok = false; try { await navigator.clipboard.writeText(t); ok = true; } catch (e) { try { const ta = document.createElement('textarea'); ta.value = t; ta.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(ta); ta.select(); ok = document.execCommand('copy'); ta.remove(); } catch (e2) {} } $('#cp').textContent = ok ? 'انتسخ. الصقه في Claude' : 'حدد النص وانسخه بيدك'; }; };
+    if ((WALLS[st.wall] || {}).noup) { const W0 = WALLS[st.wall]; app.innerHTML = `<div class="kick">نشاط · ${E(W0.d || '')}</div><h1>${E(title)}</h1><p class="sub">${E(W0.how)}</p><div class="pbox"><small>الأمر · انسخه والصقه في Claude</small><div class="ptx" id="ptx">${E(W0.prompt)}</div><button class="btn" id="cp">انسخ الأمر</button></div><a class="btn ghost" href="https://claude.ai/new" target="_blank" rel="noopener" style="display:block;text-align:center;margin-top:12px;text-decoration:none">افتح Claude</a>`; CP(); return; }
+        app.innerHTML = `<div class="kick">مسابقة · ${E((WALLS[st.wall] || {}).d || '')}</div><h1>${E(title)}</h1><p class="sub">${my ? 'مشاركتك نازلة. اضغط ♡ على أحلى مشاركة (صوت واحد، وتقدر تغيّره).' : allowText ? 'اضغط + واكتب برومبتك.' : E((WALLS[st.wall] || {}).how || 'اضغط + وارفع صورتك.') + ' تطلع للكل على طول، وكل واحد يقدر يسوي لايك.'}</p>${(WALLS[st.wall] || {}).prompt ? `<div class="pbox"><small>الأمر · انسخه والصقه في Claude</small><div class="ptx" id="ptx">${E(WALLS[st.wall].prompt)}</div><button class="btn" id="cp">انسخ الأمر</button></div>` : ''}
       <div class="feed">${posts.map(([k, p]) => { const own = k === pid || p.team === S.me.team, on = myVote === k; return `<div class="fpost${own ? ' mine' : ''}">
-        <div class="fhead"><b>${E((S.teams[p.team] || {}).name || p.name || '')}</b>${own ? '<span class="tag">أنت</span>' : ''}${p.cap ? `<small>${E(p.cap)}</small>` : ''}</div>
+        <div class="fhead"><b>${LIVE.who(S.teams[p.team] || p)}</b>${own ? '<span class="tag">أنت</span>' : ''}${p.cap ? `<small>${E(p.cap)}</small>` : ''}</div>
         ${p.img ? `<img src="${p.img}" loading="lazy">` : ''}${p.text ? `<div class="tx">${E(p.text)}</div>` : ''}
-        <div class="ffoot"><button class="flike${on ? ' on' : ''}" data-v="${k}" ${own ? 'disabled' : ''}>${HEART}<span>${counts[k] || 0}</span></button>${own ? '<small>ما تقدر تصوّت لنفسك</small>' : on ? '<small>صوتك هني</small>' : ''}</div></div>`; }).join('') || '<p class="sub" style="text-align:center;margin-top:30px">لسه ما أحد رفع. كن أول واحد!</p>'}</div>
+        <div class="ffoot"><button class="flike${on ? ' on' : ''}" data-v="${k}" ${own ? 'disabled' : ''}>${HEART}<span>${counts[k] || 0}</span></button>${own ? '<small>ما تقدر تصوّت لنفسك</small>' : on ? '<small>صوتك هني</small>' : ''}</div></div>`; }).join('') || '<p class="sub" style="text-align:center;margin-top:30px">ما فيه مشاركات لين الحين.</p>'}</div>
       <div style="height:96px"></div>
-      <button class="fab" id="fab" aria-label="${my ? 'استبدل مشاركتي' : 'أضف مشاركة'}"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+      <button class="fab" id="fab" aria-label="${my ? 'استبدل مشاركتي' : 'أضف مشاركة'}">${IC('plus')}</button>
       <input type="file" accept="image/*" id="ph" style="display:none">`;
     app.querySelectorAll('[data-v]').forEach(b => b.onclick = () => db.set('votes/' + st.wall + '/' + pid, myVote === b.dataset.v ? null : b.dataset.v));
-    if ($('#bk')) $('#bk').onclick = () => { location.href = '../engineers-course/'; };
-    if ($('#cp')) $('#cp').onclick = async () => { const t = WALLS[st.wall].prompt; let ok = false; try { await navigator.clipboard.writeText(t); ok = true; } catch (e) { try { const ta = document.createElement('textarea'); ta.value = t; ta.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(ta); ta.select(); ok = document.execCommand('copy'); ta.remove(); } catch (e2) {} } $('#cp').textContent = ok ? '✓ انتسخ. الصقه في Claude' : 'حدد النص وانسخه بيدك'; };
+    CP();
     $('#fab').onclick = () => { if (allowText || both) { S.compose = true; composeView(); } else $('#ph').click(); };
     $('#ph').onchange = e => { const f = e.target.files[0]; if (f) send(f, ''); };
   }
@@ -174,13 +162,13 @@
     const st = cur(), allowText = st.wkind === 'text', my = S.wall && S.wall[pid];
     app.innerHTML = `<h1>${E(st.wtitle || '')}</h1><div id="cmp">
       <textarea class="field" id="tx" rows="${allowText ? 7 : 4}" maxlength="1500" placeholder="${allowText ? 'البرومبت…' : 'البرومبت اللي استخدمته…'}">${E((my && my.text) || '')}</textarea>
-      ${allowText ? '' : `<label class="btn ghost" style="text-align:center"><span id="phl">اختر الصورة</span><input type="file" accept="image/*" id="ph2" style="display:none" onchange="document.getElementById('phl').textContent='✓ '+(this.files[0]?this.files[0].name:'')"></label>`}
+      ${allowText ? '' : `<label class="btn ghost" style="text-align:center"><span id="phl">اختر الصورة</span><input type="file" accept="image/*" id="ph2" style="display:none" onchange="document.getElementById('phl').textContent=(this.files[0]?this.files[0].name:'اختر الصورة')"></label>`}
       <button class="btn" id="send">نزّلها</button><button class="btn ghost" id="cancel">رجوع</button></div>`;
     $('#cancel').onclick = () => { S.compose = false; render(); };
     $('#send').onclick = () => { const t = $('#tx').value.trim(); const f = $('#ph2') && $('#ph2').files[0]; if (allowText && !t) return $('#tx').focus(); if (!allowText && !f) return $('#ph2').click(); send(f, t); };
   }
   async function send(f, text) {
-    const st = cur(), rec = { team: S.me.team, name: S.me.name, ts: db.TS };
+    const st = cur(), rec = { team: S.me.team, name: S.me.name, icon: S.me.icon || '', ts: db.TS };
     if (text) rec.text = text;
     S.sending = true; app.insertAdjacentHTML('beforeend', '<div class="upl">يرفع…</div>');
     try { if (f) rec.img = await LIVE.shrink(f); await db.set('wall/' + st.wall + '/' + pid, rec); } catch (e) {}
@@ -189,7 +177,7 @@
 
   function cupView() {
     const L = LIVE.cupTotals(S.cup, S.teams);
-    app.innerHTML = `<h1>كأس أذكى مشارك 🏆</h1>` + L.map((t, i) => `<div class="rank ${t.tid === S.me.team ? 'me' : ''}"><span class="n">${i + 1}</span>${E(t.name)}<span class="p">${t.pts}</span></div>`).join('');
+    app.innerHTML = `<div class="kick">الترتيب العام</div><h1>كأس أذكى مشارك</h1>` + L.map((t, i) => `<div class="rank ${t.tid === S.me.team ? 'me' : ''}"><span class="n">${i + 1}</span>${LIVE.who(S.teams[t.tid])}<span class="p">${t.pts}</span></div>`).join('');
   }
 })();
 </script>
