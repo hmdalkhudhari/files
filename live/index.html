@@ -25,9 +25,15 @@
   db.conn(c => $('#off').style.display = c ? 'none' : 'block');
   const S = { state: null, teams: {}, me: null, players: {}, cup: {}, starts: {}, myAns: {}, wall: {}, votes: {}, pick: null, sending: false, joinTeam: null, local: null };
   const now = () => Date.now() + off;
-  const WALLS = { draw: { t: 'كمّل الرسمة · رسمتك', kind: 'img', d: 'اليوم ١' }, drawai: { t: 'كمّل الرسمة · نسخة Claude', kind: 'img', d: 'اليوم ١' }, game: { t: 'لعبتي بأمر واحد', kind: 'img', d: 'اليوم ١' }, exact: { t: 'تحدي التعليمات الدقيقة', kind: 'img', d: 'اليوم ٢' }, battle: { t: 'معركة البرومبت', kind: 'text', d: 'اليوم ٢' }, vision: { t: 'الكويت 2035 بعين مهندس', kind: 'imgtext', d: 'اليوم ٣' } };
+  const WALLS = {
+    draw: { t: 'كمّل الرسمة · رسمتك', kind: 'img', d: 'اليوم ١', how: 'كمّل الخط اللي بالورقة قدامك بالقلم، بعدين اضغط + وصوّر ورقتك.' },
+    drawai: { t: 'كمّل الرسمة · نسخة Claude', kind: 'img', d: 'اليوم ١', how: 'صوّر ورقة الخط الفاضية وأرفقها بمحادثة Claude، انسخ الأمر تحت واكتب تخصصك مكان الفراغ. بعدين اضغط + وارفع صورة اللي رسمه Claude.', prompt: 'كمّل هذي الرسمة بشي من تخصصي الهندسي: ____. ارسمها كاملة وقل لي شنو رسمت.' },
+    game: { t: 'سوّ لعبة بأمر واحد', kind: 'img', d: 'اليوم ١', how: 'انسخ الأمر تحت والصقه بمحادثة جديدة في Claude، وتطلع لك لعبة تشتغل جنب المحادثة (Artifact). العب جولة، خذ لقطة شاشة (Screenshot) للعبتك ونتيجتك، واضغط + وارفعها.', prompt: 'سوّ لي لعبة متصفح ملونة اسمها "صيّاد الأعطال". شبكة 3×3، وتطلع فيها أعطال هندسية بإيموجي (تسريب 💧، شرارة ⚡، دخان 💨) وتختفي بسرعة. أضغط على العطل قبل ما يختفي وآخذ نقطة. الجولة 30 ثانية، والسرعة تزيد مع الوقت. اعرض النقاط والوقت وأعلى نتيجة، وزر «العب مرة ثانية». ملف HTML واحد بدون مكتبات خارجية، وشغّلها لي هني بالمحادثة.' },
+    exact: { t: 'تحدي التعليمات الدقيقة', kind: 'img', d: 'اليوم ٢', how: 'اكتب تعليماتك على الورقة، بعدين اضغط + وصوّرها.' },
+    battle: { t: 'معركة البرومبت', kind: 'text', d: 'اليوم ٢', how: 'اضغط + واكتب برومبتك.' },
+    vision: { t: 'الكويت 2035 بعين مهندس', kind: 'imgtext', d: 'اليوم ٣', how: 'طلّع صورة بالذكاء الاصطناعي للكويت 2035 من عين تخصصك، بعدين اضغط + وارفعها مع البرومبت اللي استخدمته.' } };
   const openWall = k => { if (!WALLS[k]) return; S.local = { mode: 'wall', wall: k, wtitle: WALLS[k].t, wkind: WALLS[k].kind, wphase: 'upload', self: 1 }; S.compose = false; resub(); render(); window.scrollTo(0, 0); };
-  const cur = () => { const h = S.state; return (S.local && !(h && (h.mode === 'quiz' || h.mode === 'wall' || h.mode === 'cup'))) ? S.local : h; };
+  const cur = () => { const h = S.state || { mode: 'lobby' }; if (S.local && h.mode !== 'quiz' && h.mode !== 'cup') return S.local; return h.mode === 'wall' ? { mode: 'lobby' } : h; };
   let subs = [];
   const watch = (p, k) => subs.push(db.on(p, v => { S[k] = v || {}; render(); }));
   db.on('state', v => { S.state = v || { mode: 'lobby' }; if (!S.linked) { S.linked = 1; const w = new URLSearchParams(location.search).get('w'); if (WALLS[w]) S.local = { mode: 'wall', wall: w, wtitle: WALLS[w].t, wkind: WALLS[w].kind, wphase: 'upload', self: 1 }; } resub(); render(); });
@@ -150,8 +156,7 @@
     if (S.sending || S.compose) { if (S.compose && !document.getElementById('cmp')) composeView(); return; }
     const allowText = st.wkind === 'text', both = st.wkind === 'imgtext';
     const HEART = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-9.3-9.3C1.4 7.8 3.6 4.5 7 4.5c2 0 3.3 1.1 5 3 1.7-1.9 3-3 5-3 3.4 0 5.6 3.3 4.3 6.7-1.8 4.7-9.3 9.3-9.3 9.3z"/></svg>';
-    const paper = st.wall === 'draw' || st.wall === 'drawai';
-    app.innerHTML = `${st.self ? '<button class="btn ghost" id="bk" style="margin-bottom:14px">→ كل المسابقات</button>' : ''}<h1>${E(title)}</h1><p class="sub">${my ? 'مشاركتك نازلة. اضغط ♡ على أحلى مشاركة (صوت واحد، وتقدر تغيّره).' : allowText ? 'اضغط + واكتب برومبتك.' : paper ? 'ارسم على الورقة، بعدين اضغط + وصوّرها. تطلع للكل على طول.' : 'اضغط + وارفع صورتك. تطلع للكل على طول.'}</p>
+        app.innerHTML = `${st.self ? '<button class="btn ghost" id="bk" style="margin-bottom:14px">→ الاختبارات والمسابقات</button>' : ''}<h1>${E(title)}</h1><p class="sub">${my ? 'مشاركتك نازلة. اضغط ♡ على أحلى مشاركة (صوت واحد، وتقدر تغيّره).' : allowText ? 'اضغط + واكتب برومبتك.' : E((WALLS[st.wall] || {}).how || 'اضغط + وارفع صورتك.') + ' تطلع للكل على طول، وكل واحد يقدر يسوي لايك.'}</p>${(WALLS[st.wall] || {}).prompt ? `<div class="pbox"><small>الأمر · انسخه والصقه في Claude</small><div class="ptx" id="ptx">${E(WALLS[st.wall].prompt)}</div><button class="btn" id="cp">انسخ الأمر</button></div>` : ''}
       <div class="feed">${posts.map(([k, p]) => { const own = k === pid || p.team === S.me.team, on = myVote === k; return `<div class="fpost${own ? ' mine' : ''}">
         <div class="fhead"><b>${E((S.teams[p.team] || {}).name || p.name || '')}</b>${own ? '<span class="tag">أنت</span>' : ''}${p.cap ? `<small>${E(p.cap)}</small>` : ''}</div>
         ${p.img ? `<img src="${p.img}" loading="lazy">` : ''}${p.text ? `<div class="tx">${E(p.text)}</div>` : ''}
@@ -160,7 +165,8 @@
       <button class="fab" id="fab" aria-label="${my ? 'استبدل مشاركتي' : 'أضف مشاركة'}"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
       <input type="file" accept="image/*" id="ph" style="display:none">`;
     app.querySelectorAll('[data-v]').forEach(b => b.onclick = () => db.set('votes/' + st.wall + '/' + pid, myVote === b.dataset.v ? null : b.dataset.v));
-    if ($('#bk')) $('#bk').onclick = () => { S.local = null; history.replaceState(null, '', location.pathname); resub(); render(); };
+    if ($('#bk')) $('#bk').onclick = () => { location.href = '../engineers-course/'; };
+    if ($('#cp')) $('#cp').onclick = async () => { const t = WALLS[st.wall].prompt; let ok = false; try { await navigator.clipboard.writeText(t); ok = true; } catch (e) { try { const ta = document.createElement('textarea'); ta.value = t; ta.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(ta); ta.select(); ok = document.execCommand('copy'); ta.remove(); } catch (e2) {} } $('#cp').textContent = ok ? '✓ انتسخ. الصقه في Claude' : 'حدد النص وانسخه بيدك'; };
     $('#fab').onclick = () => { if (allowText || both) { S.compose = true; composeView(); } else $('#ph').click(); };
     $('#ph').onchange = e => { const f = e.target.files[0]; if (f) send(f, ''); };
   }

@@ -76,3 +76,8 @@ h2{font-size:21px;margin:6px 0 10px;line-height:1.35}
 .ref img{width:100%;max-height:200px;object-fit:contain;display:block}
 .ref small{color:#1E2A66;font-weight:700}
 button.citem{width:100%;font:inherit;color:inherit;cursor:pointer;text-align:right;-webkit-appearance:none;appearance:none}button.citem:active{transform:scale(.98)}button.citem small{color:var(--gold,#F2C230)}
+
+.pbox{background:var(--card);border:1px dashed rgba(242,194,48,.6);border-radius:16px;padding:14px;margin:0 0 16px}
+.pbox small{display:block;color:var(--gold);font-weight:800;font-size:13px;margin-bottom:8px}
+.pbox .ptx{background:rgba(0,0,0,.25);border-radius:12px;padding:12px;font-size:14px;line-height:1.7;color:#E6E8F2;white-space:pre-wrap;max-height:180px;overflow:auto;user-select:all;-webkit-user-select:all}
+.pbox .btn{margin:10px 0 0;padding:13px;font-size:17px}

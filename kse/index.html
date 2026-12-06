@@ -137,7 +137,7 @@ label{display:block;font-size:12.5px;color:var(--mut);margin:0 2px 8px;font-weig
       <ul class="list">
         <li><span class="n">01</span><span><a href="https://claude.ai" target="_blank" rel="noopener">افتح Claude</a> وسجّل بحسابك Pro</span></li>
         <li><span class="n">02</span><span><a href="../agent/">الأمر القوي اللي يبني وكيلك</a></span></li>
-        <li><span class="n">03</span><span><a href="../live/">المسابقات</a>: ترفع رسمتك أو شغلك وتصوّت من نفس الصفحة</span></li>
+        <li><span class="n">03</span><span><a href="../engineers-course/">الاختبارات والمسابقات</a>: تجاوب وترفع شغلك وتسوّي لايك من نفس الصفحة</span></li>
       </ul>
     </div>
   </section>
@@ -170,13 +170,13 @@ const AVM=Object.fromEntries(AV.map(a=>[a[0],a]));
 const ARR=SV('<path d="M19 12H5M11 6l-6 6 6 6"/>');
 const TILES=[
  ['../agent/','البرومبتات','انسخ الأمر والصقه داخل Claude','<path d="M4 6l5 5-5 5"/><path d="M12 18h8"/><rect x="2" y="3" width="20" height="18" rx="3" opacity=".35"/>',1],
- ['../engineers-course/','الاختبارات','أسئلة تجاوبها بروحك من جوالك','<rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8.5l1.5 1.5L12.5 7M8 15l1.5 1.5L12.5 13.5M15 9h2M15 15.5h2"/>',0],
- ['../live/','المسابقات','ارفع صورة شغلك وسوّ لايك','<path d="M3 21h18"/><path d="M5 21v-7h4.5v7M9.5 21V9h5v12M14.5 21v-9H19v9"/><path d="M12 3.5l.9 1.8 2 .3-1.4 1.4.3 2-1.8-.9-1.8.9.3-2-1.4-1.4 2-.3z"/>',0],
+ ['../engineers-course/','الاختبارات والمسابقات','جاوب الأسئلة وارفع شغلك، كلها بترتيب الشرح','<rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8.5l1.5 1.5L12.5 7M8 15l1.5 1.5L12.5 13.5M15 9h2M15 15.5h2"/>',0],
  ['#content','المحتوى','محاور كل يوم والروابط','<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M8.5 7.5h7M8.5 11h5"/>',0],
+ ['../live/host.html','شاشة المدرب','للمدرب فقط · برمز','<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><path d="M12 14.5v2.5"/>',0],
 ];
 const DAYS=[
- {t:'اليوم ١',h:'نفهم المحرك',items:['من الذكاء الاصطناعي لين الـ LLM: خمس طبقات','شلون يكتب النموذج، والـ Context Window، والهلوسة','من التوليدي إلى الوكيل: حلقة الفحص','تطبيق: روتين الصباح · اصطد الهلوسة · كن أنت الوكيل · أتمتة ولا وكيل','مسابقة اليوم الأول + اختبار اليوم الأول (٦ أسئلة)']},
- {t:'اليوم ٢',h:'نكلّمه ونبني الوكيل',items:['مراجعة اليوم الأول','هندسة البرومبت: الدور، المهمة، السياق، الشكل، القيود','تطبيق: وش الناقص؟','بناء وكيلك داخل Claude Project بالأمر القوي','مسابقة الوكيل + اختبار اليوم الثاني (٦ أسئلة)']},
+ {t:'اليوم ١',h:'نفهم المحرك',items:['من الذكاء الاصطناعي لين الـ LLM: خمس طبقات','شلون يكتب النموذج، والـ Context Window، والهلوسة','البرومبت: شنو هو، وعناصره الخمسة','تطبيق: ابنِ برومبتك بالخانات الخمس · شنو الناقص؟','البرومبت واللوب، الأتمتة، وبعدها الوكيل','اختبار اليوم الأول (٨ أسئلة)']},
+ {t:'اليوم ٢',h:'نكلّمه ونبني الوكيل',items:['مراجعة اليوم الأول','البرومبت المتقدم: الأمثلة، مفاتيح التحكم، والتحسين','مسابقة: معركة البرومبت','بناء وكيلك داخل Claude Project بالأمر القوي','اختبار اليوم الثاني (٦ أسئلة)']},
  {t:'اليوم ٣',h:'نربطه ونأمّنه ونطبّق',items:['الـ Connectors: Gmail وDrive وCalendar','الأمان: إشارة المرور، الحذف بموافقتك، الـ Prompt Injection','وكيل الصباح: مهمة مجدولة وداشبورد بالروابط','سبعة أنواع وكلاء: جرّب ثلاثة على وكيلك','ابنِ ملف وكيلك الكامل: يربط الأدوات ويتجدول لحاله','اختبار اليوم الثالث + الاختبار النهائي الشامل (١٢ سؤال)']}
 ];
 const $=s=>document.querySelector(s);
@@ -230,14 +230,14 @@ function content(d){
   $('#days').innerHTML=DAYS.map((x,i)=>`<button class="${i===d?'on':''}" data-d="${i}">${x.t}</button>`).join('');
   $('#days').querySelectorAll('button').forEach(b=>b.onclick=()=>content(+b.dataset.d));
   const x=DAYS[d];
-  $('#dayBody').innerHTML=`<div class="h3">${esc(x.t)}</div><div class="h2">${esc(x.h)}</div><ul class="list">${x.items.map((t,i)=>`<li><span class="n">0${i+1}</span><span>${esc(t)}</span></li>`).join('')}</ul><div class="mats"><a href="material/day${d+1}.pdf" target="_blank" rel="noopener">سلايدات ${esc(x.t)} (PDF)</a><a href="../engineers-course/?q=${['t1','t2','t3'][d]}">اختبار ${esc(x.t)}</a>${d===2?'<a href="../engineers-course/?q=final">الاختبار النهائي</a>':''}</div>`;
+  $('#dayBody').innerHTML=`<div class="h3">${esc(x.t)}</div><div class="h2">${esc(x.h)}</div><ul class="list">${x.items.map((t,i)=>`<li><span class="n">0${i+1}</span><span>${esc(t)}</span></li>`).join('')}</ul><div class="mats"><a href="material/day${d+1}.pdf" target="_blank" rel="noopener">سلايدات ${esc(x.t)} (PDF)</a><a href="../engineers-course/?q=${['t1','t2','t3'][d]}">اختبار ${esc(x.t)}</a>${d===0?'<a href="../prompt-builder/">ابنِ برومبتك</a>':''}${d===2?'<a href="../engineers-course/?q=final">الاختبار النهائي</a>':''}</div>`;
   if($('#content').classList.contains('hide')) show('content');
   history.replaceState(null,'','#content');
 }
 $('#backHome').onclick=()=>{history.replaceState(null,'',location.pathname);show('home');};
 $('#avs').addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){e.preventDefault();$('#avs').scrollLeft-=e.deltaY;}},{passive:false});
 home();
-LIVE.db().then(db=>db.on('state',v=>{const m=v&&v.mode;const on=m==='quiz'||m==='wall'||m==='cup';$('#livebar').classList.toggle('hide',!on);$('#liveT').textContent=m==='wall'?'مسابقة رفع شغالة الحين: '+(v.wtitle||''):m==='cup'?'ترتيب الكأس الحين':'فيه مسابقة شغالة الحين';})).catch(()=>{});
+LIVE.db().then(db=>db.on('state',v=>{const m=v&&v.mode;const on=m==='quiz'||m==='cup';$('#livebar').classList.toggle('hide',!on);$('#liveT').textContent=m==='wall'?'مسابقة رفع شغالة الحين: '+(v.wtitle||''):m==='cup'?'ترتيب الكأس الحين':'فيه مسابقة شغالة الحين';})).catch(()=>{});
 </script>
 </body>
 </html>
