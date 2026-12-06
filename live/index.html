@@ -23,17 +23,20 @@
   if (!pid) { pid = 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); localStorage.setItem('live-pid', pid); }
   let off = 0; db.offset(o => off = o);
   db.conn(c => $('#off').style.display = c ? 'none' : 'block');
-  const S = { state: null, teams: {}, me: null, players: {}, cup: {}, starts: {}, myAns: {}, wall: {}, votes: {}, pick: null, sending: false, joinTeam: null };
+  const S = { state: null, teams: {}, me: null, players: {}, cup: {}, starts: {}, myAns: {}, wall: {}, votes: {}, pick: null, sending: false, joinTeam: null, local: null };
   const now = () => Date.now() + off;
+  const WALLS = { draw: { t: 'كمّل الرسمة · رسمتك', kind: 'img', d: 'اليوم ١' }, drawai: { t: 'كمّل الرسمة · نسخة Claude', kind: 'img', d: 'اليوم ١' }, game: { t: 'لعبتي بأمر واحد', kind: 'img', d: 'اليوم ١' }, exact: { t: 'تحدي التعليمات الدقيقة', kind: 'img', d: 'اليوم ٢' }, battle: { t: 'معركة البرومبت', kind: 'text', d: 'اليوم ٢' }, vision: { t: 'الكويت 2035 بعين مهندس', kind: 'imgtext', d: 'اليوم ٣' } };
+  const openWall = k => { if (!WALLS[k]) return; S.local = { mode: 'wall', wall: k, wtitle: WALLS[k].t, wkind: WALLS[k].kind, wphase: 'upload', self: 1 }; S.compose = false; resub(); render(); window.scrollTo(0, 0); };
+  const cur = () => { const h = S.state; return (S.local && !(h && (h.mode === 'quiz' || h.mode === 'wall' || h.mode === 'cup'))) ? S.local : h; };
   let subs = [];
   const watch = (p, k) => subs.push(db.on(p, v => { S[k] = v || {}; render(); }));
-  db.on('state', v => { S.state = v || { mode: 'lobby' }; resub(); render(); });
+  db.on('state', v => { S.state = v || { mode: 'lobby' }; if (!S.linked) { S.linked = 1; const w = new URLSearchParams(location.search).get('w'); if (WALLS[w]) S.local = { mode: 'wall', wall: w, wtitle: WALLS[w].t, wkind: WALLS[w].kind, wphase: 'upload', self: 1 }; } resub(); render(); });
   db.on('teams', v => { S.teams = v || {}; render(); });
   db.on('players/' + pid, v => { S.me = v; render(); });
   db.on('cup', v => { S.cup = v || {}; render(); });
   let subKey = '';
   function resub() {
-    const st = S.state, key = st.mode + '|' + (st.set || '') + '|' + (st.wall || '');
+    const st = cur(), key = st.mode + '|' + (st.set || '') + '|' + (st.wall || '');
     if (key === subKey) return; subKey = key;
     subs.forEach(u => typeof u === 'function' && u()); subs = [];
     if (st.mode === 'quiz' && st.set) { watch('starts/' + st.set, 'starts'); watch('mine/' + st.set + '/' + pid, 'myAns'); watch('players', 'players'); }
@@ -53,7 +56,7 @@
   function myTeamName() { return S.me && S.teams[S.me.team] ? S.teams[S.me.team].name : ''; }
 
   function render() {
-    const st = S.state; if (!st) return;
+    const st = cur(); if (!st) return;
     $('#who').textContent = S.me ? S.me.name : 'ضيف';
     if (!S.me || !S.teams[S.me.team]) return joinView();
     if (st.mode === 'quiz') return quizView();
@@ -92,11 +95,12 @@
   function teamPts() { const t = LIVE.cupTotals(S.cup, S.teams).find(x => x.tid === S.me.team); return t ? t.pts : 0; }
 
   function waitView() {
-    app.innerHTML = `<div class="center"><h1>أنت داخل ✅</h1><p class="sub">باسم <b>${E(myTeamName())}</b>. خل الصفحة مفتوحة، أول ما يبدأ المدرب اللعبة تطلع لك هني.</p>
+    app.innerHTML = `<div class="center"><h1>أنت داخل ✅</h1><p class="sub">باسم <b>${E(myTeamName())}</b>. اختر مسابقتك من تحت.</p>
       <div class="big">${teamPts()}</div><p class="sub">نقاطك بالكأس</p>
       <button class="btn ghost" id="chg">غيّر اسمي</button></div>
-      <h3 style="margin:26px 0 8px">مسابقات الدورة</h3><p class="sub" style="margin-top:0">كل مسابقة تفتح هني لحالها لما يشغّلها المدرب: ترفع بزر + وتسوي لايك.</p>
-      <div class="clist">${[['كمّل الرسمة','اليوم ١'],['كمّل الرسمة · نسخة Claude','اليوم ١'],['لعبتي بأمر واحد','اليوم ١'],['تحدي التعليمات الدقيقة','اليوم ٢'],['معركة البرومبت','اليوم ٢'],['الكويت ٢٠٣٥ بعين مهندس','اليوم ٣']].map(([t,d]) => `<div class="citem"><span>${t}</span><small>${d}</small></div>`).join('')}</div>`;
+      <h3 style="margin:26px 0 8px">مسابقات الدورة</h3><p class="sub" style="margin-top:0">اضغط على المسابقة: ترفع مشاركتك بزر + وتسوي لايك للي يعجبك.</p>
+      <div class="clist">${Object.entries(WALLS).map(([k, w]) => `<button class="citem" data-w="${k}"><span>${w.t}</span><small>${w.d} · افتح ←</small></button>`).join('')}</div>`;
+    app.querySelectorAll('[data-w]').forEach(b => b.onclick = () => openWall(b.dataset.w));
     $('#chg').onclick = () => { S.manualJoin = 1; db.remove('players/' + pid); };
   }
 
@@ -135,7 +139,7 @@
   }
 
   function wallView() {
-    const st = S.state, posts = Object.entries(S.wall || {}).sort((a, b) => (b[1].ts || 0) - (a[1].ts || 0)), my = S.wall && S.wall[pid], myVote = S.votes && S.votes[pid];
+    const st = cur(), posts = Object.entries(S.wall || {}).sort((a, b) => (b[1].ts || 0) - (a[1].ts || 0)), my = S.wall && S.wall[pid], myVote = S.votes && S.votes[pid];
     const title = st.wtitle || 'الجدار';
     const counts = {}; Object.values(S.votes || {}).forEach(v => counts[v] = (counts[v] || 0) + 1);
     if (st.wphase === 'closed') {
@@ -147,7 +151,7 @@
     const allowText = st.wkind === 'text', both = st.wkind === 'imgtext';
     const HEART = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-9.3-9.3C1.4 7.8 3.6 4.5 7 4.5c2 0 3.3 1.1 5 3 1.7-1.9 3-3 5-3 3.4 0 5.6 3.3 4.3 6.7-1.8 4.7-9.3 9.3-9.3 9.3z"/></svg>';
     const paper = st.wall === 'draw' || st.wall === 'drawai';
-    app.innerHTML = `<h1>${E(title)}</h1><p class="sub">${my ? 'مشاركتك نازلة. اضغط ♡ على أحلى مشاركة (صوت واحد، وتقدر تغيّره).' : allowText ? 'اضغط + واكتب برومبتك.' : paper ? 'ارسم على الورقة، بعدين اضغط + وصوّرها. تطلع للكل على طول.' : 'اضغط + وارفع صورتك. تطلع للكل على طول.'}</p>
+    app.innerHTML = `${st.self ? '<button class="btn ghost" id="bk" style="margin-bottom:14px">→ كل المسابقات</button>' : ''}<h1>${E(title)}</h1><p class="sub">${my ? 'مشاركتك نازلة. اضغط ♡ على أحلى مشاركة (صوت واحد، وتقدر تغيّره).' : allowText ? 'اضغط + واكتب برومبتك.' : paper ? 'ارسم على الورقة، بعدين اضغط + وصوّرها. تطلع للكل على طول.' : 'اضغط + وارفع صورتك. تطلع للكل على طول.'}</p>
       <div class="feed">${posts.map(([k, p]) => { const own = k === pid || p.team === S.me.team, on = myVote === k; return `<div class="fpost${own ? ' mine' : ''}">
         <div class="fhead"><b>${E((S.teams[p.team] || {}).name || p.name || '')}</b>${own ? '<span class="tag">أنت</span>' : ''}${p.cap ? `<small>${E(p.cap)}</small>` : ''}</div>
         ${p.img ? `<img src="${p.img}" loading="lazy">` : ''}${p.text ? `<div class="tx">${E(p.text)}</div>` : ''}
@@ -156,11 +160,12 @@
       <button class="fab" id="fab" aria-label="${my ? 'استبدل مشاركتي' : 'أضف مشاركة'}"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
       <input type="file" accept="image/*" id="ph" style="display:none">`;
     app.querySelectorAll('[data-v]').forEach(b => b.onclick = () => db.set('votes/' + st.wall + '/' + pid, myVote === b.dataset.v ? null : b.dataset.v));
+    if ($('#bk')) $('#bk').onclick = () => { S.local = null; history.replaceState(null, '', location.pathname); resub(); render(); };
     $('#fab').onclick = () => { if (allowText || both) { S.compose = true; composeView(); } else $('#ph').click(); };
     $('#ph').onchange = e => { const f = e.target.files[0]; if (f) send(f, ''); };
   }
   function composeView() {
-    const st = S.state, allowText = st.wkind === 'text', my = S.wall && S.wall[pid];
+    const st = cur(), allowText = st.wkind === 'text', my = S.wall && S.wall[pid];
     app.innerHTML = `<h1>${E(st.wtitle || '')}</h1><div id="cmp">
       <textarea class="field" id="tx" rows="${allowText ? 7 : 4}" maxlength="1500" placeholder="${allowText ? 'البرومبت…' : 'البرومبت اللي استخدمته…'}">${E((my && my.text) || '')}</textarea>
       ${allowText ? '' : `<label class="btn ghost" style="text-align:center"><span id="phl">اختر الصورة</span><input type="file" accept="image/*" id="ph2" style="display:none" onchange="document.getElementById('phl').textContent='✓ '+(this.files[0]?this.files[0].name:'')"></label>`}
@@ -169,7 +174,7 @@
     $('#send').onclick = () => { const t = $('#tx').value.trim(); const f = $('#ph2') && $('#ph2').files[0]; if (allowText && !t) return $('#tx').focus(); if (!allowText && !f) return $('#ph2').click(); send(f, t); };
   }
   async function send(f, text) {
-    const st = S.state, rec = { team: S.me.team, name: S.me.name, ts: db.TS };
+    const st = cur(), rec = { team: S.me.team, name: S.me.name, ts: db.TS };
     if (text) rec.text = text;
     S.sending = true; app.insertAdjacentHTML('beforeend', '<div class="upl">يرفع…</div>');
     try { if (f) rec.img = await LIVE.shrink(f); await db.set('wall/' + st.wall + '/' + pid, rec); } catch (e) {}

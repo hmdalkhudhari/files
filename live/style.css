@@ -75,3 +75,4 @@ h2{font-size:21px;margin:6px 0 10px;line-height:1.35}
 .ref{background:#fff;border-radius:14px;padding:8px;margin:6px 0 10px;text-align:center}
 .ref img{width:100%;max-height:200px;object-fit:contain;display:block}
 .ref small{color:#1E2A66;font-weight:700}
+button.citem{width:100%;font:inherit;color:inherit;cursor:pointer;text-align:right;-webkit-appearance:none;appearance:none}button.citem:active{transform:scale(.98)}button.citem small{color:var(--gold,#F2C230)}
