@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#141C47">
+<title>ابنِ برومبتك · دورة وكيلك الذكي</title>
+<script src="../kse/gate.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;900&family=Poppins:wght@600;700&display=swap">
+<style>
+:root{--bg:#141C47;--navy:#1E2A66;--card:#26327A;--line:rgba(255,255,255,.12);--gold:#F2C230;--w:#fff;--mut:#C9CEE6;--bad:#FF8A8E}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Tajawal',Tahoma,sans-serif;background:radial-gradient(120% 70% at 70% 0%,#26327A 0%,var(--bg) 60%);color:var(--w);min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:18px 16px 60px}
+.top{width:100%;max-width:680px;display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:18px;font-size:13px;font-weight:700;color:var(--mut)}
+.top a{color:var(--mut);text-decoration:none}
+.top b{font-family:'Poppins',sans-serif;color:var(--gold)}
+.wrap{width:100%;max-width:680px;min-width:0}
+.eyebrow{color:var(--gold);font-weight:700;font-size:14px}
+h1{font-size:27px;font-weight:900;line-height:1.35;margin:4px 0 6px}
+.sub{color:var(--mut);font-size:16px;line-height:1.7;margin-bottom:16px}
+.f{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px 16px;margin-bottom:12px}
+.f label{display:flex;align-items:baseline;gap:8px;font-weight:900;font-size:19px;margin-bottom:2px}
+.f label i{font-style:normal;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:9px;background:var(--gold);color:var(--navy);font:700 15px 'Poppins',sans-serif;flex:none;align-self:center}
+.f label em{font-style:normal;font:600 13px 'Poppins',sans-serif;color:var(--gold);direction:ltr}
+.f small{display:block;color:var(--mut);font-size:14px;margin:0 0 8px}
+.f textarea{width:100%;min-height:62px;resize:vertical;background:#0F1640;color:var(--w);border:2px solid var(--line);border-radius:12px;padding:11px 12px;font:500 16px/1.7 'Tajawal',Tahoma,sans-serif;direction:rtl}
+.f textarea:focus{outline:0;border-color:var(--gold)}
+.f textarea::placeholder{color:#8891bd}
+.btn{display:block;width:100%;margin-top:12px;background:var(--gold);color:var(--navy);border:0;border-radius:14px;padding:15px 20px;font:900 18px 'Tajawal',Tahoma,sans-serif;cursor:pointer;text-align:center;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--w);border:2px solid rgba(255,255,255,.28)}
+.row{display:flex;gap:10px}.row .btn{flex:1}
+.miss{display:none;margin-top:12px;border-right:4px solid var(--bad);background:rgba(229,72,77,.14);border-radius:12px;padding:11px 14px;font-size:15px;line-height:1.7}
+.out{display:none;margin-top:18px;border:1.5px dashed var(--gold);border-radius:18px;padding:16px;background:rgba(242,194,48,.06)}
+.out h2{font-size:18px;color:var(--gold);margin-bottom:10px}
+.out pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#0F1640;border-radius:12px;padding:14px;font:500 16px/1.9 'Tajawal',Tahoma,sans-serif}
+.steps{margin-top:14px;color:var(--mut);font-size:15px;line-height:1.9;padding-right:20px}
+.foot{margin-top:26px;font-size:12px;color:var(--mut);opacity:.8;text-align:center}
+</style>
+</head>
+<body>
+<div class="top"><a href="../kse/">→ الرئيسية</a><b>@hmdalkhudhari</b></div>
+<div class="wrap">
+  <div class="eyebrow">نشاط · اليوم الأول</div>
+  <h1>ابنِ برومبتك بالخانات الخمس</h1>
+  <p class="sub">اختر طلب من شغلك أنت. عبّ كل خانة بسطر أو سطرين، واضغط «تم». يطلع لك البرومبت كامل، تنسخه وتلصقه في Claude.</p>
+  <div id="fs"></div>
+  <div class="row"><button class="btn ghost" id="ex">عبّه بمثال</button><button class="btn ghost" id="cl">امسح الخانات</button></div>
+  <button class="btn" id="go">تم · طلّع برومبتي</button>
+  <div class="miss" id="miss"></div>
+  <div class="out" id="out">
+    <h2>برومبتك الكامل</h2>
+    <pre id="pr"></pre>
+    <button class="btn" id="cp">انسخ البرومبت</button>
+    <a class="btn ghost" href="https://claude.ai/new" target="_blank" rel="noopener">افتح Claude بمحادثة جديدة</a>
+    <ol class="steps"><li>الصقه بمحادثة جديدة في Claude.</li><li>قارن الجواب مع جواب طلبك الأول اللي كان بسطر واحد.</li><li>الجواب مو مضبوط؟ ارجع وعدّل الخانة الناقصة وجرّب مرة ثانية.</li></ol>
+  </div>
+  <div class="foot">دورة وكيلك الذكي · جمعية المهندسين الكويتية</div>
+</div>
+<script>
+const F = [
+  ['role', 'الدور', 'Role', 'مين تبيه يتقمص؟', 'مهندس بخبرة 10 سنوات في إدارة المشاريع'],
+  ['task', 'المهمة', 'Task', 'شنو المطلوب بالضبط؟', 'اكتب إيميل متابعة لمورد تأخر عن موعد التسليم'],
+  ['context', 'السياق', 'Context', 'شنو الخلفية والمعطيات اللي لازم يعرفها؟', 'المورد تأخر 6 أيام عن الموعد المتفق عليه، وعندنا تسليم للعميل آخر الشهر'],
+  ['format', 'الشكل', 'Format', 'كيف تبي الناتج؟', 'إيميل قصير بنبرة رسمية ومؤدبة، أقل من 120 كلمة'],
+  ['rules', 'القيود', 'Rules', 'شنو الحدود اللي ما يتعداها؟', 'اكتفِ بالمعلومات اللي عطيتك، وإذا ناقصك شي اسألني قبل ما تكتب']
+];
+const $ = s => document.querySelector(s), LS = 'kse-prompt-builder';
+let saved = {}; try { saved = JSON.parse(localStorage.getItem(LS) || '{}'); } catch (e) {}
+$('#fs').innerHTML = F.map(([k, ar, en, hint, ph], i) => `<div class="f"><label for="${k}"><i>${i + 1}</i>${ar}<em>${en}</em></label><small>${hint}</small><textarea id="${k}" placeholder="مثال: ${ph}"></textarea></div>`).join('');
+F.forEach(([k]) => { const t = $('#' + k); t.value = saved[k] || ''; t.oninput = save; });
+function vals() { const v = {}; F.forEach(([k]) => v[k] = $('#' + k).value.trim()); return v; }
+function save() { try { localStorage.setItem(LS, JSON.stringify(vals())); } catch (e) {} }
+function build(v) {
+  const p = [];
+  if (v.role) p.push(/^(أنت|انت|إنت)\s/.test(v.role) ? v.role : 'أنت ' + v.role);
+  if (v.task) p.push('المهمة: ' + v.task);
+  if (v.context) p.push('السياق: ' + v.context);
+  if (v.format) p.push('الشكل المطلوب: ' + v.format);
+  if (v.rules) p.push('القيود: ' + v.rules);
+  return p.map(x => /[.!؟?:]$/.test(x) ? x : x + '.').join('\n\n');
+}
+$('#ex').onclick = () => { F.forEach(([k, , , , ph]) => $('#' + k).value = ph); save(); };
+$('#cl').onclick = () => { F.forEach(([k]) => $('#' + k).value = ''); save(); $('#out').style.display = 'none'; $('#miss').style.display = 'none'; };
+$('#go').onclick = () => {
+  const v = vals(), miss = F.filter(([k]) => !v[k]).map(f => f[1]), m = $('#miss');
+  if (!v.task) { m.style.display = 'block'; m.textContent = 'اكتب «المهمة» أول شي. بدونها ما في برومبت.'; $('#out').style.display = 'none'; $('#task').focus(); return; }
+  if (miss.length) { m.style.display = 'block'; m.textContent = 'ناقصك: ' + miss.join('، ') + '. أي خانة فاضية النموذج بيخمّنها من عنده. تقدر تكمل، بس الأحسن تعبّيها.'; } else m.style.display = 'none';
+  $('#pr').textContent = build(v); $('#out').style.display = 'block'; $('#cp').textContent = 'انسخ البرومبت';
+  $('#out').scrollIntoView({ behavior: 'smooth', block: 'start' });
+};
+$('#cp').onclick = async () => {
+  const t = $('#pr').textContent;
+  try { await navigator.clipboard.writeText(t); } catch (e) { const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); } catch (e2) {} a.remove(); }
+  $('#cp').textContent = '✓ انتسخ. الصقه في Claude';
+};
+</script>
+</body>
+</html>
