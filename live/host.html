@@ -41,6 +41,8 @@ select.sel{padding:11px;border-radius:10px;font-size:17px;border:0}
 .board .rank .n{width:44px;height:44px;font-size:22px}
 .hwall{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
 .hwall .post .meta{font-size:16px}
+.hwall .post{position:relative}
+.pdel{position:absolute;top:8px;left:8px;width:36px;height:36px;border-radius:50%;background:rgba(229,72,77,.95);color:#fff;font-size:18px;font-weight:900;display:grid;place-items:center;cursor:pointer;border:2px solid #fff}
 .hwall .post .tx{font-size:16px;max-height:220px}
 .cnt-like{background:var(--bad);color:#fff;border-radius:999px;padding:5px 12px;font-weight:800}
 .bars .rowb{display:flex;align-items:center;gap:14px;margin:10px 0;font-size:22px;font-weight:800}
@@ -198,34 +200,34 @@ select.sel{padding:11px;border-radius:10px;font-size:17px;border:0}
     await db.update('', upd);
   }
 
-  // ---------- WALL ----------
-  const WALLS = { draw: { t: 'كمّل الرسمة · رسمتك', kind: 'img' }, drawai: { t: 'كمّل الرسمة · نسخة Claude', kind: 'img' }, exact: { t: 'تحدي التعليمات الدقيقة', kind: 'img' }, battle: { t: 'معركة البرومبت', kind: 'text' }, vision: { t: 'الكويت 2035 بعين مهندس', kind: 'imgtext' }, game: { t: 'لعبتي بأمر واحد', kind: 'img' } };
+  // ---------- WALL ---------- (viewer + moderation; trainees open walls themselves from the QR)
+  const WALLS = { draw: { t: 'كمّل الرسمة · رسمتك', kind: 'img' }, drawai: { t: 'كمّل الرسمة · نسخة Claude', kind: 'img' }, game: { t: 'سوّ لعبة بأمر واحد', kind: 'img' }, exact: { t: 'تحدي التعليمات الدقيقة', kind: 'img' }, battle: { t: 'معركة البرومبت', kind: 'text' }, vision: { t: 'الكويت 2035 بعين مهندس', kind: 'imgtext' } };
+  let HW = null, HSORT = false;
   function wall() {
-    const st = S.state;
-    if (!st.wall) {
-      stage.innerHTML = `<h1 style="font-size:40px">اختر الجدار</h1><div class="tgrid">${Object.entries(WALLS).map(([k, w]) => `<button class="tcard" style="text-align:right;color:#fff" data-w="${k}">${w.t}<small>${w.kind === 'text' ? 'نص' : w.kind === 'imgtext' ? 'صورة + برومبت' : 'صور'}</small></button>`).join('')}</div>`;
-      stage.querySelectorAll('[data-w]').forEach(b => b.onclick = () => setState({ wall: b.dataset.w, wtitle: WALLS[b.dataset.w].t, wkind: WALLS[b.dataset.w].kind, wphase: 'upload' }));
+    if (!HW) {
+      stage.innerHTML = `<h1 style="font-size:40px">اختر الجدار</h1><p class="meta" style="margin:-6px 0 18px">المتدرب يدخل من الـQR بالشريحة. هني تشوف المشاركات، تمسح، وترفع.</p><div class="tgrid">${Object.entries(WALLS).map(([k, w]) => `<button class="tcard" style="text-align:right;color:#fff" data-w="${k}">${w.t}<small>${Object.keys((S.wallAll || {})[k] || {}).length} مشاركة</small></button>`).join('')}</div>`;
+      stage.querySelectorAll('[data-w]').forEach(b => b.onclick = () => { HW = b.dataset.w; HSORT = false; render(); });
       return;
     }
-    const posts = Object.entries((S.wallAll || {})[st.wall] || {}), votes = (S.votesAll || {})[st.wall] || {};
+    const W = WALLS[HW], posts = Object.entries((S.wallAll || {})[HW] || {}), votes = (S.votesAll || {})[HW] || {};
     const counts = {}; Object.values(votes).forEach(v => counts[v] = (counts[v] || 0) + 1);
     const sorted = posts.map(([k, p]) => [k, p, counts[k] || 0]);
-    if (st.wphase !== 'upload') sorted.sort((a, b) => b[2] - a[2]);
-    const ph = st.wphase;
-    stage.innerHTML = `<div style="display:flex;align-items:baseline;gap:16px"><h1 style="font-size:38px;margin:0">${E(st.wtitle)}</h1><span class="meta">${ph === 'upload' ? 'استقبال المشاركات' : ph === 'vote' ? 'التصويت شغّال' : 'سكّر التصويت'} · ${posts.length} مشاركة · ${Object.keys(votes).length} صوت</span></div>
-      <div class="hwall" style="margin-top:16px">${sorted.map(([k, p, c], i) => `<div class="post" ${ph === 'closed' && i === 0 ? 'style="outline:5px solid var(--gold)"' : ''}>${p.img ? `<img src="${p.img}">${p.text ? `<div class="tx" style="font-size:14px">${E(p.text)}</div>` : ''}` : `<div class="tx">${E(p.text)}</div>`}
-        <div class="meta"><span>${E(tname(p.team))}${p.cap ? ` <small style="color:var(--muted)">· ${E(p.cap)}</small>` : ''}</span><span class="cnt-like">♥ ${c}</span></div></div>`).join('')}</div>
+    if (HSORT) sorted.sort((a, b) => b[2] - a[2]); else sorted.sort((a, b) => (b[1].ts || 0) - (a[1].ts || 0));
+    const who = p => (S.teams[p.team] || {}).name || p.name || '—';
+    stage.innerHTML = `<div style="display:flex;align-items:baseline;gap:16px"><h1 style="font-size:38px;margin:0">${E(W.t)}</h1><span class="meta">${posts.length} مشاركة · ${Object.keys(votes).length} لايك</span></div>
+      <div class="hwall" style="margin-top:16px">${sorted.map(([k, p, c], i) => `<div class="post" ${HSORT && i === 0 && c ? 'style="outline:5px solid var(--gold)"' : ''}>${p.img ? `<img src="${p.img}">${p.text ? `<div class="tx" style="font-size:14px">${E(p.text)}</div>` : ''}` : `<div class="tx">${E(p.text)}</div>`}
+        <div class="meta"><span>${E(who(p))}${p.cap ? ` <small style="color:var(--muted)">· ${E(p.cap)}</small>` : ''}</span><span class="cnt-like">♥ ${c}</span></div><button class="pdel" data-del="${E(k)}" title="حذف المشاركة">✕</button></div>`).join('') || '<p class="meta" style="grid-column:1/-1;font-size:20px">لسه ما أحد رفع.</p>'}</div>
       <div class="ctrl"><span style="flex:1"></span>
-        ${ph === 'upload' ? `<button class="cbtn" id="next">افتح التصويت ←</button>` : ph === 'vote' ? `<button class="cbtn" id="next">سكّر وأعلن الفايز</button>` : `<button class="cbtn" id="cupit">اعتمد نقاط الكأس (3·2·1)</button>`}
+        <button class="cbtn" id="srt">${HSORT ? 'رتّب بالأحدث' : 'رتّب باللايكات وأعلن الفايز'}</button>
+        ${W.kind === 'text' ? '' : '<button class="cbtn g" id="up">ارفع صورة</button><input type="file" accept="image/*" id="upf" style="display:none">'}
         <button class="cbtn g" id="clr">مسح الجدار</button><button class="cbtn g" id="back">جدار ثاني</button></div>`;
-    if ($('#next')) $('#next').onclick = () => setState({ wphase: ph === 'upload' ? 'vote' : 'closed' });
-    if ($('#cupit')) $('#cupit').onclick = async () => {
-      const best = []; sorted.forEach(([, p]) => { if (!best.includes(p.team)) best.push(p.team); });
-      await award(st.wall, best.slice(0, 3)); toast('انضافت نقاط الكأس'); setState({ mode: 'cup' });
-    };
-    $('#back').onclick = () => setState({ wall: null });
-    $('#clr').onclick = () => modal(`<h2 style="margin-top:0">مسح الجدار؟</h2><p>تنمسح كل المشاركات والأصوات بهذا الجدار.</p><button class="cbtn r" id="y">امسح</button> <button class="cbtn g" id="n">إلغاء</button>`, () => {
-      $('#n').onclick = closeModal; $('#y').onclick = async () => { await db.update('', { ['wall/' + st.wall]: null, ['votes/' + st.wall]: null, 'state/wphase': 'upload' }); closeModal(); };
+    $('#srt').onclick = () => { HSORT = !HSORT; render(); };
+    $('#back').onclick = () => { HW = null; render(); };
+    if ($('#up')) { $('#up').onclick = () => $('#upf').click(); $('#upf').onchange = async e => { const f = e.target.files[0]; if (!f) return; toast('يرفع…'); try { await db.set('wall/' + HW + '/host' + Date.now().toString(36), { team: 'host', name: 'المدرب', ts: db.TS, img: await LIVE.shrink(f) }); toast('انرفعت'); } catch (err) { toast('ما انرفعت، جرّب مرة ثانية'); } }; }
+    stage.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { const k = b.dataset.del; modal(`<h2 style="margin-top:0">حذف هالمشاركة؟</h2><p>تنحذف الصورة ولايكاتها من عند الكل.</p><button class="cbtn r" id="y">احذف</button> <button class="cbtn g" id="n">إلغاء</button>`, () => {
+      $('#n').onclick = closeModal; $('#y').onclick = async () => { const u = { ['wall/' + HW + '/' + k]: null }; Object.entries(votes).forEach(([v, t]) => { if (t === k) u['votes/' + HW + '/' + v] = null; }); await db.update('', u); closeModal(); toast('انحذفت'); }; }); });
+    $('#clr').onclick = () => modal(`<h2 style="margin-top:0">مسح الجدار؟</h2><p>تنمسح كل المشاركات واللايكات بهذا الجدار.</p><button class="cbtn r" id="y">امسح</button> <button class="cbtn g" id="n">إلغاء</button>`, () => {
+      $('#n').onclick = closeModal; $('#y').onclick = async () => { await db.update('', { ['wall/' + HW]: null, ['votes/' + HW]: null }); closeModal(); };
     });
   }
 
