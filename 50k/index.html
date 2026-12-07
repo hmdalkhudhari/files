@@ -9,6 +9,7 @@
 <style>
 :root{--navy:#1E2A66;--gold:#F2C230;--ink:#12183f;--mut:#5b6390;--line:#dfe3f3}
 *{box-sizing:border-box}
+html,body{overflow-x:hidden}
 body{margin:0;font-family:"Tajawal",system-ui,sans-serif;background:#f6f7fc;color:var(--ink);line-height:1.7}
 .hero{background:var(--navy);color:#fff;padding:44px 22px 70px;text-align:center;position:relative;overflow:hidden}
 .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(520px 300px at 100% 0,rgba(242,194,48,.22),transparent 70%)}
@@ -31,7 +32,7 @@ button{width:100%;margin-top:22px;padding:15px;border:0;border-radius:14px;backg
 button:disabled{opacity:.6}
 .err{color:#c22;font-weight:700;margin-top:12px;text-align:center}
 .note{color:var(--mut);font-size:14px;text-align:center;margin-top:14px}
-.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.hp{position:absolute;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;clip-path:inset(50%)}
 .done{text-align:center;padding:30px 6px}
 .done .ok{width:72px;height:72px;border-radius:50%;background:var(--gold);color:var(--navy);font-size:40px;font-weight:900;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
 .done h2{margin:0 0 6px;font-size:26px;color:var(--navy)}
@@ -49,36 +50,14 @@ button:disabled{opacity:.6}
   <label for="project">اسم المشروع</label>
   <input id="project" name="project" required maxlength="80">
 
-  <label for="owner">اسمك</label>
-  <input id="owner" name="owner" required maxlength="80" autocomplete="name">
-
   <label for="instagram">حساب المشروع بانستقرام <small>(مثال: @name)</small></label>
   <input id="instagram" name="instagram" class="ltr" required maxlength="60" placeholder="@" autocapitalize="none" inputmode="url">
 
-  <div class="row">
-    <div><label for="whatsapp">رقم الواتساب</label>
-    <input id="whatsapp" name="whatsapp" class="ltr" required maxlength="20" inputmode="tel" autocomplete="tel" placeholder="+965"></div>
-    <div><label for="email">الإيميل <small>(اختياري)</small></label>
-    <input id="email" name="email" class="ltr" type="email" maxlength="80" autocomplete="email"></div>
-  </div>
-
-  <div class="row">
-    <div><label for="field">مجال المشروع</label>
-    <select id="field" name="field" required>
-      <option value="">اختار…</option><option>مطاعم وكافيهات</option><option>أزياء وموضة</option><option>جمال وعناية</option><option>تقنية وبرمجة</option><option>خدمات وشركات</option><option>تعليم وتدريب</option><option>تجارة إلكترونية</option><option>صحة ورياضة</option><option>عقارات</option><option>مجال ثاني</option>
-    </select></div>
-    <div><label for="city">المدينة / الدولة</label>
-    <input id="city" name="city" maxlength="60" placeholder="الكويت"></div>
-  </div>
-
-  <label for="about">شنو مشروعك؟ <small>(سطرين)</small></label>
-  <textarea id="about" name="about" required maxlength="600"></textarea>
+  <label for="whatsapp">رقم الواتساب</label>
+  <input id="whatsapp" name="whatsapp" class="ltr" required maxlength="20" inputmode="tel" autocomplete="tel" placeholder="+965">
 
   <label for="why">ليش مشروعك يستاهل الدعاية؟</label>
   <textarea id="why" name="why" required maxlength="800"></textarea>
-
-  <label for="link">رابط موقع أو منتجات <small>(اختياري)</small></label>
-  <input id="link" name="link" class="ltr" maxlength="200" inputmode="url" autocapitalize="none">
 
   <div class="err" id="err" hidden></div>
   <button type="submit" id="go">سجّل مشروعي</button>
@@ -99,7 +78,6 @@ button:disabled{opacity:.6}
   e.preventDefault();err.hidden=true;var first=null;
   f.querySelectorAll('[required]').forEach(function(x){var ok=x.value.trim().length>0;x.setAttribute('aria-invalid',ok?'false':'true');if(!ok&&!first)first=x;});
   if(first){bad('كمّل البيانات المطلوبة');first.focus();return;}
-  var em=f.email.value.trim();if(em&&!/\S+@\S+\.\S+/.test(em)){bad('الإيميل مو صحيح');f.email.focus();return;}
   if(!/^[+\d][\d\s\-]{6,}$/.test(f.whatsapp.value.trim())){bad('رقم الواتساب مو صحيح');f.whatsapp.focus();return;}
   go.disabled=true;go.textContent='جاري الإرسال…';
   fetch(ENDPOINT,{method:'POST',mode:'no-cors',body:(function(){var p=new URLSearchParams(new FormData(f));p.set('whatsapp',"'"+p.get('whatsapp'));return p;})()}).then(function(){
