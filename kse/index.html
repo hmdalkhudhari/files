@@ -239,7 +239,7 @@ $('#avs').addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX))
 if(new URLSearchParams(location.search).get('edit')){history.replaceState(null,'',location.pathname);login();}else home();
 // المدرب حذف المشارك: نرجعه للتسجيل
 LIVE.db().then(async db=>{const pid=localStorage.getItem('live-pid');if(pid&&await LIVE.removed(db,pid)){LIVE.signOut(false);av='';login();}}).catch(()=>{});
-LIVE.db().then(db=>db.on('state',v=>{const m=v&&v.mode;const on=m==='quiz'||m==='cup';$('#livebar').classList.toggle('hide',!on);$('#liveT').textContent=m==='wall'?'مسابقة رفع شغالة الحين: '+(v.wtitle||''):m==='cup'?'ترتيب الكأس الحين':'فيه مسابقة شغالة الحين';})).catch(()=>{});
+LIVE.db().then(db=>db.on('state',v=>{const m=v&&v.mode;const on=(m==='quiz'&&!!v.set&&!!v.phase)||m==='cup';$('#livebar').classList.toggle('hide',!on);$('#liveT').textContent=m==='wall'?'مسابقة رفع شغالة الحين: '+(v.wtitle||''):m==='cup'?'ترتيب الكأس الحين':'فيه مسابقة شغالة الحين';})).catch(()=>{});
 </script>
 </body>
 </html>
