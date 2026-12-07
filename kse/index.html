@@ -230,7 +230,7 @@ function content(d){
   $('#days').innerHTML=DAYS.map((x,i)=>`<button class="${i===d?'on':''}" data-d="${i}">${x.t}</button>`).join('');
   $('#days').querySelectorAll('button').forEach(b=>b.onclick=()=>content(+b.dataset.d));
   const x=DAYS[d];
-  $('#dayBody').innerHTML=`<div class="h3">${esc(x.t)}</div><div class="h2">${esc(x.h)}</div><ul class="list">${x.items.map((t,i)=>`<li><span class="n">0${i+1}</span><span>${esc(t)}</span></li>`).join('')}</ul><div class="mats"><a href="material/day${d+1}.pdf" target="_blank" rel="noopener">سلايدات ${esc(x.t)} (PDF)</a><a href="../engineers-course/?q=${['t1','t2','t3'][d]}">اختبار ${esc(x.t)}</a>${d===0?'<a href="../prompt-builder/">ابنِ برومبتك</a>':''}${d===2?'<a href="../engineers-course/?q=final">الاختبار النهائي</a>':''}</div>`;
+  $('#dayBody').innerHTML=`<div class="h3">${esc(x.t)}</div><div class="h2">${esc(x.h)}</div><ul class="list">${x.items.map((t,i)=>`<li><span class="n">0${i+1}</span><span>${esc(t)}</span></li>`).join('')}</ul><div class="mats"><a href="material/day${d+1}.pdf" target="_blank" rel="noopener">سلايدات ${esc(x.t)} (PDF)</a><a href="../engineers-course/?q=${['t1','t2','t3'][d]}">اختبار ${esc(x.t)}</a>${d===0?'<a href="../prompt-builder/">ابنِ برومبتك</a><a href="https://www.youtube.com/watch?v=KF6sLCeBj0s" target="_blank" rel="noopener">فيديو: Deep Blue يهزم بطل العالم بالشطرنج (1997)</a>':''}${d===2?'<a href="../engineers-course/?q=final">الاختبار النهائي</a>':''}</div>`;
   if($('#content').classList.contains('hide')) show('content');
   history.replaceState(null,'','#content');
 }
