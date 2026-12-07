@@ -50,36 +50,14 @@ button:disabled{opacity:.6}
   <label for="project">اسم المشروع</label>
   <input id="project" name="project" required maxlength="80">
 
-  <label for="owner">اسمك</label>
-  <input id="owner" name="owner" required maxlength="80" autocomplete="name">
-
   <label for="instagram">حساب المشروع بانستقرام <small>(مثال: @name)</small></label>
   <input id="instagram" name="instagram" class="ltr" required maxlength="60" placeholder="@" autocapitalize="none" inputmode="url">
 
-  <div class="row">
-    <div><label for="whatsapp">رقم الواتساب</label>
-    <input id="whatsapp" name="whatsapp" class="ltr" required maxlength="20" inputmode="tel" autocomplete="tel" placeholder="+965"></div>
-    <div><label for="email">الإيميل <small>(اختياري)</small></label>
-    <input id="email" name="email" class="ltr" type="email" maxlength="80" autocomplete="email"></div>
-  </div>
-
-  <div class="row">
-    <div><label for="field">مجال المشروع</label>
-    <select id="field" name="field" required>
-      <option value="">اختار…</option><option>مطاعم وكافيهات</option><option>أزياء وموضة</option><option>جمال وعناية</option><option>تقنية وبرمجة</option><option>خدمات وشركات</option><option>تعليم وتدريب</option><option>تجارة إلكترونية</option><option>صحة ورياضة</option><option>عقارات</option><option>مجال ثاني</option>
-    </select></div>
-    <div><label for="city">المدينة / الدولة</label>
-    <input id="city" name="city" maxlength="60" placeholder="الكويت"></div>
-  </div>
-
-  <label for="about">شنو مشروعك؟ <small>(سطرين)</small></label>
-  <textarea id="about" name="about" required maxlength="600"></textarea>
+  <label for="whatsapp">رقم الواتساب</label>
+  <input id="whatsapp" name="whatsapp" class="ltr" required maxlength="20" inputmode="tel" autocomplete="tel" placeholder="+965">
 
   <label for="why">ليش مشروعك يستاهل الدعاية؟</label>
   <textarea id="why" name="why" required maxlength="800"></textarea>
-
-  <label for="link">رابط موقع أو منتجات <small>(اختياري)</small></label>
-  <input id="link" name="link" class="ltr" maxlength="200" inputmode="url" autocapitalize="none">
 
   <div class="err" id="err" hidden></div>
   <button type="submit" id="go">سجّل مشروعي</button>
@@ -100,7 +78,6 @@ button:disabled{opacity:.6}
   e.preventDefault();err.hidden=true;var first=null;
   f.querySelectorAll('[required]').forEach(function(x){var ok=x.value.trim().length>0;x.setAttribute('aria-invalid',ok?'false':'true');if(!ok&&!first)first=x;});
   if(first){bad('كمّل البيانات المطلوبة');first.focus();return;}
-  var em=f.email.value.trim();if(em&&!/\S+@\S+\.\S+/.test(em)){bad('الإيميل مو صحيح');f.email.focus();return;}
   if(!/^[+\d][\d\s\-]{6,}$/.test(f.whatsapp.value.trim())){bad('رقم الواتساب مو صحيح');f.whatsapp.focus();return;}
   go.disabled=true;go.textContent='جاري الإرسال…';
   fetch(ENDPOINT,{method:'POST',mode:'no-cors',body:(function(){var p=new URLSearchParams(new FormData(f));p.set('whatsapp',"'"+p.get('whatsapp'));return p;})()}).then(function(){
