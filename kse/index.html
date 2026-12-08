@@ -133,11 +133,31 @@ label{display:block;font-size:12.5px;color:var(--mut);margin:0 2px 8px;font-weig
     <div class="card fade" id="dayBody"></div>
     <div class="gap"></div>
     <div class="card">
+      <div class="h3">الدورة كاملة</div>
+      <div class="h2">الأيام الثلاثة بملف واحد</div>
+      <div class="mats"><a href="material/KSE-Agent-Course.pptx" download>العرض كامل (PowerPoint)</a><a href="material/KSE-Agent-Course.pdf" target="_blank" rel="noopener">العرض كامل (PDF)</a></div>
+    </div>
+    <div class="gap"></div>
+    <div class="card">
+      <div class="h3">مهارات جاهزة Skills</div>
+      <div class="h2">نزّل الملف وأضفه لحسابك</div>
+      <div class="mats"><a href="skills/internal-comms.zip" download>مهارة رسايل الشغل (internal-comms)</a><a href="skills/floor-plan-dxf.zip" download>مهارة المخططات والواجهات 3D (floor-plan-dxf)</a><a href="skills/find-skills.zip" download>مهارة البحث عن مهارات (find-skills)</a></div>
+      <ul class="list">
+        <li><span class="n">01</span><span>Settings ثم Capabilities وشغّل <span dir="ltr">Code execution and file creation</span></span></li>
+        <li><span class="n">02</span><span>Customize ثم Skills ثم علامة + ثم <span dir="ltr">Create skill</span></span></li>
+        <li><span class="n">03</span><span>اختر <span dir="ltr">Upload a skill</span> وارفع الملف المضغوط مثل ما هو، بدون ما تفكه</span></li>
+        <li><span class="n">04</span><span>افتح محادثة جديدة واطلب شغل المهارة، مثلاً «ارسم لي مخطط فيلا دورين 15 في 12 متر وطلّع واجهتها 3D» أو «دور لي مهارة تراجع العقود»</span></li>
+      </ul>
+    </div>
+    <div class="gap"></div>
+    <div class="card">
       <div class="h3">تحتاجها كل يوم</div>
       <ul class="list">
         <li><span class="n">01</span><span><a href="https://claude.ai" target="_blank" rel="noopener">افتح Claude</a> وسجّل بحسابك Pro</span></li>
-        <li><span class="n">02</span><span><a href="../agent/">الأمر القوي اللي يبني وكيلك</a></span></li>
-        <li><span class="n">03</span><span><a href="../engineers-course/">الاختبارات والمسابقات</a>: تجاوب وترفع شغلك وتسوّي لايك من نفس الصفحة</span></li>
+        <li><span class="n">02</span><span><a href="../prompt-builder/">ابنِ برومبتك</a> بالخانات الخمس</span></li>
+        <li><span class="n">03</span><span><a href="../agent-builder/">ابنِ ملف وكيلك</a> بالخانات السبع</span></li>
+        <li><span class="n">04</span><span><a href="../agent/">الأمر القوي اللي يبني وكيلك</a></span></li>
+        <li><span class="n">05</span><span><a href="../engineers-course/">الاختبارات والمسابقات</a>: تجاوب وترفع شغلك وتسوّي لايك من نفس الصفحة</span></li>
       </ul>
     </div>
   </section>
@@ -169,7 +189,8 @@ const AV=[
 const AVM=Object.fromEntries(AV.map(a=>[a[0],a]));
 const ARR=SV('<path d="M19 12H5M11 6l-6 6 6 6"/>');
 const TILES=[
- ['../agent/','البرومبتات','انسخ الأمر والصقه داخل Claude','<path d="M4 6l5 5-5 5"/><path d="M12 18h8"/><rect x="2" y="3" width="20" height="18" rx="3" opacity=".35"/>',1],
+ ['../day3/','محتوى اليوم الثالث','فيديو محمد علي والنصوص الجاهزة للنسخ','<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.2v5.6l4.8-2.8z"/>',1],
+ ['../agent/','البرومبتات','انسخ الأمر والصقه داخل Claude','<path d="M4 6l5 5-5 5"/><path d="M12 18h8"/><rect x="2" y="3" width="20" height="18" rx="3" opacity=".35"/>',0],
  ['../engineers-course/','الاختبارات والمسابقات','جاوب الأسئلة وارفع شغلك، كلها بترتيب الشرح','<rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8.5l1.5 1.5L12.5 7M8 15l1.5 1.5L12.5 13.5M15 9h2M15 15.5h2"/>',0],
  ['#content','المحتوى','محاور كل يوم والروابط','<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M8.5 7.5h7M8.5 11h5"/>',0],
  ['../live/host.html','شاشة المدرب','للمدرب فقط · برمز','<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><path d="M12 14.5v2.5"/>',0],
@@ -177,7 +198,7 @@ const TILES=[
 const DAYS=[
  {t:'اليوم ١',h:'نفهمه ونكلّمه صح',items:['من الذكاء الاصطناعي لين الـ LLM: خمس طبقات','شلون يكتب النموذج، والـ Context Window، والهلوسة','البرومبت: شنو هو، وعناصره الخمسة','تطبيق: ابنِ برومبتك بالخانات الخمس · شنو الناقص؟','البرومبت المتقدم: الأمثلة، مفاتيح التحكم، والتحسين','مسابقة: معركة البرومبت']},
  {t:'اليوم ٢',h:'من البرومبت إلى وكيلك',items:['جولة على Claude، ونكمّل صياغة الأوامر','اختبار اليوم الأول (١٠ أسئلة)','البرومبت واللوب: نفس المهمة بطريقتين','الأتمتة، وبعدها الوكيل: شلون يفكر','سبعة أنواع وكلاء واحد واحد، والنوعين اللي نبنيهم','اختر وكيلك وجهّز ملفه من القالب الجاهز','بناء وكيلك داخل Claude Project بالأمر القوي','اختبار اليوم الثاني (٦ أسئلة)']},
- {t:'اليوم ٣',h:'نربطه ونأمّنه ونطبّق',items:['الـ Connectors: Gmail وDrive وCalendar','الأمان: شنو تعطيه وشنو لا، الحذف بموافقتك، الـ Prompt Injection','وكيل الصباح: مهمة مجدولة وداشبورد بالروابط','جرّب خمسة أنواع وكلاء، كل نوع بجملة','ابنِ ملف وكيلك الكامل: يربط الأدوات ويتجدول لحاله','اختبار اليوم الثالث + الاختبار النهائي الشامل (١٢ سؤال)']}
+ {t:'اليوم ٣',h:'نبني وكيلك ونشغّله',items:['سبعة أنواع وكلاء واحد واحد','ملف الوكيل وبناؤه داخل Claude Project','الـ Connectors والـ MCP والمهارات Skills','الأمان: إيميل فيه فخ وقسم الأمان','المهمة المجدولة: وكيلك يشتغل بروحه بموعد','اختبار اليوم الثالث + الاختبار النهائي الشامل (١٢ سؤال)']}
 ];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -230,7 +251,7 @@ function content(d){
   $('#days').innerHTML=DAYS.map((x,i)=>`<button class="${i===d?'on':''}" data-d="${i}">${x.t}</button>`).join('');
   $('#days').querySelectorAll('button').forEach(b=>b.onclick=()=>content(+b.dataset.d));
   const x=DAYS[d];
-  $('#dayBody').innerHTML=`<div class="h3">${esc(x.t)}</div><div class="h2">${esc(x.h)}</div><ul class="list">${x.items.map((t,i)=>`<li><span class="n">0${i+1}</span><span>${esc(t)}</span></li>`).join('')}</ul><div class="mats"><a href="material/day${d+1}.pdf" target="_blank" rel="noopener">سلايدات ${esc(x.t)} (PDF)</a><a href="../engineers-course/?q=${['t1','t2','t3'][d]}">اختبار ${esc(x.t)}</a>${d===0?'<a href="../prompt-builder/">ابنِ برومبتك</a><a href="https://www.youtube.com/watch?v=KF6sLCeBj0s" target="_blank" rel="noopener">فيديو: Deep Blue يهزم بطل العالم بالشطرنج (1997)</a>':''}${d===2?'<a href="../engineers-course/?q=final">الاختبار النهائي</a>':''}</div>`;
+  $('#dayBody').innerHTML=`<div class="h3">${esc(x.t)}</div><div class="h2">${esc(x.h)}</div><ul class="list">${x.items.map((t,i)=>`<li><span class="n">0${i+1}</span><span>${esc(t)}</span></li>`).join('')}</ul><div class="mats"><a href="material/day${d+1}.pdf" target="_blank" rel="noopener">سلايدات ${esc(x.t)} (PDF)</a><a href="../engineers-course/?q=${['t1','t2','t3'][d]}">اختبار ${esc(x.t)}</a>${d===0?'<a href="../prompt-builder/">ابنِ برومبتك</a><a href="https://www.youtube.com/watch?v=KF6sLCeBj0s" target="_blank" rel="noopener">فيديو: Deep Blue يهزم بطل العالم بالشطرنج (1997)</a>':''}${d===1?'<a href="../agent-builder/">ابنِ ملف وكيلك</a><a href="../agent/">قالب الوكيل والأوامر</a><a href="https://www.youtube.com/watch?v=FN2RM-CHkuI" target="_blank" rel="noopener">فيديو: الآلة تنفّذ اللي كتبته بالضبط</a>':''}${d===2?'<a href="../engineers-course/?q=final">الاختبار النهائي</a><a href="../agent/">أوامر اليوم الثالث</a><a href="../day3/">محتوى اليوم الثالث: الفيديو والنصوص الجاهزة</a>':''}</div>`;
   if($('#content').classList.contains('hide')) show('content');
   history.replaceState(null,'','#content');
 }
