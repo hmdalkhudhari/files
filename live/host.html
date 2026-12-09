@@ -135,6 +135,7 @@ body{height:auto;min-height:100vh;overflow:auto}
     <button class="tab" data-m="wall">صور المشاركين</button>
     <button class="tab" data-m="cup">الكأس</button>
     <button class="tab" id="regs">المسجلين</button>
+    <button class="tab" id="surv">الاستبيان</button>
   </div>
   <button class="tab more" id="reset" aria-label="إعدادات">⋯</button>
 </div>
@@ -222,6 +223,25 @@ async function trainerGate(db){
         const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
         const csv = '\ufeff' + [['الاسم', 'الإيميل', 'الإيموجي', ...TK.map(([, t]) => 'اختبار ' + t), 'الوقت'], ...rows.map(r => [r.name, r.email, r.emoji, ...TK.map(([k]) => sc(r.pid, k)), r.ts ? new Date(r.ts).toISOString() : ''])].map(r => r.map(q).join(',')).join('\n');
         const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); a.download = 'المسجلين-KSE.csv'; a.click();
+      };
+    });
+  };
+  $('#surv').onclick = () => {
+    const QS = ['التقييم العام', 'يفيد بالشغل', 'ينصح فيها'];
+    const rows = Object.entries((S.wallAll || {}).survey || {}).map(([pid, r]) => Object.assign({ pid }, r)).sort((a, b) => (a.ts || 0) - (b.ts || 0));
+    const avg = k => { const v = rows.map(r => +r[k]).filter(Boolean); return v.length ? (v.reduce((a, b) => a + b, 0) / v.length).toFixed(1) : '—'; };
+    $('#mbox').style.width = 'min(980px,94vw)';
+    modal(`<h2>الاستبيان <span class="num" style="color:var(--mut)">(${rows.length})</span></h2>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px">${QS.map((q, i) => `<div style="border:1px solid var(--line);border-radius:14px;padding:10px 14px"><div style="font-size:13px;color:var(--mut)">${q}</div><div class="num" style="font-size:26px;color:var(--gold)">${avg('r' + (i + 1))}<span style="font-size:14px;color:var(--mut)"> / 5</span></div></div>`).join('')}</div>
+      <div style="max-height:52vh;overflow:auto"><table class="rtab"><tr><th>#</th><th>الاسم</th>${QS.map(q => `<th>${q}</th>`).join('')}<th>التعليق</th></tr>
+      ${rows.map((r, i) => `<tr><td class="num">${i + 1}</td><td>${E(LIVE.plain(r.name || ''))}</td>${[1, 2, 3, 4].map(n => `<td class="num">${r['r' + n] || '—'}</td>`).join('')}<td style="white-space:pre-wrap;min-width:260px">${E(r.text || '')}</td></tr>`).join('') || '<tr><td colspan="7">ما فيه ردود للحين</td></tr>'}
+      </table></div>
+      <div style="margin-top:16px"><button class="cbtn" id="scsv">نزّل Excel (CSV)</button> <button class="cbtn g" id="cl">سكّر</button></div>`, () => {
+      $('#cl').onclick = closeModal;
+      $('#scsv').onclick = () => {
+        const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+        const csv = '\ufeff' + [['الاسم', ...QS, 'التعليق'], ...rows.map(r => [LIVE.plain(r.name || ''), r.r1, r.r2, r.r3, r.text])].map(r => r.map(q).join(',')).join('\n');
+        const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); a.download = 'استبيان-KSE.csv'; a.click();
       };
     });
   };
