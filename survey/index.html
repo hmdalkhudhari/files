@@ -63,7 +63,7 @@ textarea:focus{outline:0;border-color:rgba(242,194,48,.6)}
 <div class="wrap">
   <div class="eyebrow">بعد الدورة · دقيقتين</div>
   <h1>استبيان الدورة</h1>
-  <p class="sub">رأيك يهمنا ويساعدنا نطوّر الدورة الجاية. 4 أسئلة وتعليق.</p>
+  <p class="sub">رأيك يهمنا ويساعدنا نطوّر الدورة الجاية. 3 أسئلة وتعليق.</p>
   <div id="form"></div>
   <div class="err" id="err"></div>
   <button class="btn" id="go">أرسل رأيي</button>
@@ -75,14 +75,13 @@ textarea:focus{outline:0;border-color:rgba(242,194,48,.6)}
 const Q=[
  ['r1','شنو تقييمك للدورة بشكل عام؟','ضعيفة','ممتازة',5],
  ['r2','المحتوى بيفيدك بشغلك؟','ما يفيدني','وايد يفيدني',5],
- ['r3','طريقة الشرح كانت واضحة؟','مو واضحة','واضحة جداً',5],
- ['r4','تنصح زميلك ياخذ الدورة؟','لا','أكيد',5]
+ ['r3','تنصح زميلك ياخذ الدورة؟','لا','أكيد',5]
 ];
 const $=s=>document.querySelector(s),LS='kse-survey';
 let A={};try{A=JSON.parse(localStorage.getItem(LS)||'{}');}catch(e){}
 function draw(){
   $('#form').innerHTML=Q.map(([k,q,lo,hi,n],i)=>`<div class="q"><h3><i>${i+1}</i>${q}</h3><div class="sc">${Array.from({length:n},(_,j)=>`<button data-k="${k}" data-v="${j+1}" class="${A[k]==j+1?'on':''}">${j+1}</button>`).join('')}</div><div class="lbl"><span>${lo}</span><span>${hi}</span></div></div>`).join('')+
-  `<div class="q"><h3><i>5</i>اكتب رأيك: شنو عجبك، وشنو نحسّن؟ <span style="color:var(--gold)">*</span></h3><textarea id="cm" placeholder="لازم تكتب تعليق قبل الإرسال"></textarea></div>`;
+  `<div class="q"><h3><i>4</i>اكتب رأيك: شنو عجبك، وشنو نحسّن؟ <span style="color:var(--gold)">*</span></h3><textarea id="cm" placeholder="لازم تكتب تعليق قبل الإرسال"></textarea></div>`;
   $('#cm').value=A.comment||'';$('#cm').oninput=()=>{A.comment=$('#cm').value;save();};
   document.querySelectorAll('.sc button').forEach(b=>b.onclick=()=>{A[b.dataset.k]=+b.dataset.v;save();draw();});
 }
@@ -91,15 +90,15 @@ draw();
 $('#go').onclick=async()=>{
   const miss=Q.filter(([k])=>!A[k]).map((_,i)=>i);const cm=(A.comment||'').trim();
   const e=$('#err');
-  if(Q.some(([k])=>!A[k])){e.textContent='جاوب الأسئلة الأربعة كلها.';e.style.display='block';return;}
+  if(Q.some(([k])=>!A[k])){e.textContent='جاوب الأسئلة الثلاثة كلها.';e.style.display='block';return;}
   if(cm.length<5){e.textContent='التعليق لازم، اكتب رأيك بسطر على الأقل.';e.style.display='block';$('#cm').focus();return;}
   e.style.display='none';const b=$('#go');b.disabled=true;b.textContent='يرسل…';
   const pid=localStorage.getItem('live-pid'),nm=localStorage.getItem('live-name')||'';
   try{
     const db=await LIVE.db();
-    const rec={team:pid,name:nm,icon:localStorage.getItem('kse-av')||'',ts:db.TS,text:cm,r1:A.r1,r2:A.r2,r3:A.r3,r4:A.r4};
+    const rec={team:pid,name:nm,icon:localStorage.getItem('kse-av')||'',ts:db.TS,text:cm,r1:A.r1,r2:A.r2,r3:A.r3};
     const put=v=>Promise.race([db.set('wall/survey/'+pid,v),new Promise((_,r)=>setTimeout(()=>r(new Error('t')),10000))]);
-    try{await put(rec);}catch(y){if(y&&y.message==='t')throw y;await put({team:pid,name:nm,icon:rec.icon,ts:db.TS,text:'التقييم: '+[A.r1,A.r2,A.r3,A.r4].join(' / ')+'\n'+cm});}
+    try{await put(rec);}catch(y){if(y&&y.message==='t')throw y;await put({team:pid,name:nm,icon:rec.icon,ts:db.TS,text:'التقييم: '+[A.r1,A.r2,A.r3].join(' / ')+'\n'+cm});}
     $('#form').style.display='none';b.style.display='none';$('#done').style.display='block';
   }catch(x){b.disabled=false;b.textContent='أرسل رأيي';e.textContent='ما وصل، تأكد من النت وجرّب مرة ثانية.';e.style.display='block';}
 };

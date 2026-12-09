@@ -227,7 +227,7 @@ async function trainerGate(db){
     });
   };
   $('#surv').onclick = () => {
-    const QS = ['التقييم العام', 'يفيد بالشغل', 'وضوح الشرح', 'ينصح فيها'];
+    const QS = ['التقييم العام', 'يفيد بالشغل', 'ينصح فيها'];
     const rows = Object.entries((S.wallAll || {}).survey || {}).map(([pid, r]) => Object.assign({ pid }, r)).sort((a, b) => (a.ts || 0) - (b.ts || 0));
     const avg = k => { const v = rows.map(r => +r[k]).filter(Boolean); return v.length ? (v.reduce((a, b) => a + b, 0) / v.length).toFixed(1) : '—'; };
     $('#mbox').style.width = 'min(980px,94vw)';
@@ -240,7 +240,7 @@ async function trainerGate(db){
       $('#cl').onclick = closeModal;
       $('#scsv').onclick = () => {
         const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
-        const csv = '\ufeff' + [['الاسم', ...QS, 'التعليق'], ...rows.map(r => [LIVE.plain(r.name || ''), r.r1, r.r2, r.r3, r.r4, r.text])].map(r => r.map(q).join(',')).join('\n');
+        const csv = '\ufeff' + [['الاسم', ...QS, 'التعليق'], ...rows.map(r => [LIVE.plain(r.name || ''), r.r1, r.r2, r.r3, r.text])].map(r => r.map(q).join(',')).join('\n');
         const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); a.download = 'استبيان-KSE.csv'; a.click();
       };
     });
