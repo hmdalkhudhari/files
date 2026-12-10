@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A0F2E">
+<title>ابنِ برومبتك · دورة وكيلك الذكي</title>
+<script src="../kse/gate.js"></script>
+<script src="../live/config.js"></script>
+<script src="../live/common.js"></script>
+<link rel="stylesheet" href="../kse/ui.css">
+<style>
+body{padding:20px 20px 60px}
+.top{width:100%;max-width:680px;display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 auto 30px}
+.wrap{width:100%;max-width:680px;min-width:0;margin:0 auto}
+.eyebrow{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);margin-bottom:12px}
+.eyebrow::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(242,194,48,.15)}
+h1{font-weight:700;font-size:clamp(26px,6.6vw,38px);line-height:1.25;margin:0 0 18px;overflow-wrap:anywhere}
+.btn{display:block;width:100%;margin-top:12px;background:var(--ink);color:var(--bg);border:1px solid transparent;border-radius:999px;padding:14px 20px;font:600 16px var(--f);cursor:pointer;text-align:center;text-decoration:none;transition:transform .15s}
+.btn:active{transform:scale(.985)}
+.btn.ghost{background:var(--glass);color:var(--ink);border-color:var(--line2)}
+.foot{margin-top:30px;font-size:12px;color:var(--dim);text-align:center}
+h1{margin-bottom:10px}
+.sub{color:var(--mut);font-size:15px;line-height:1.8;margin:0 0 20px}
+.f{border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.025));-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-radius:20px;padding:16px 16px 18px;margin-bottom:10px}
+.f label{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px;margin-bottom:4px}
+.f label i{font-style:normal;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#060A24;border:1px solid var(--line);color:var(--gold);font:600 13px var(--n);flex:none}
+.f label em{font-style:normal;font:500 12.5px var(--n);color:var(--mut);direction:ltr;margin-inline-start:auto}
+.f small{display:block;color:var(--mut);font-size:13.5px;margin:0 0 10px}
+.f textarea{width:100%;min-height:64px;resize:vertical;background:var(--deep);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font:500 15.5px/1.75 var(--f);direction:rtl;transition:border-color .2s,box-shadow .2s}
+.f textarea:focus{outline:0;border-color:rgba(242,194,48,.6);box-shadow:0 0 0 4px rgba(242,194,48,.1)}
+.f textarea::placeholder{color:var(--dim)}
+.row{display:flex;gap:10px}.row .btn{flex:1}
+.miss{display:none;margin-top:12px;border:1px solid rgba(255,107,114,.45);border-inline-start:3px solid var(--bad);background:rgba(255,107,114,.08);border-radius:14px;padding:12px 14px;font-size:14.5px;line-height:1.75}
+.out{display:none;margin-top:20px;border:1px solid rgba(242,194,48,.3);border-radius:22px;padding:18px;background:linear-gradient(160deg,rgba(242,194,48,.10),rgba(255,255,255,.02) 60%)}
+.out h2{font-size:13px;font-weight:500;color:var(--gold);margin:0 0 12px}
+.out pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--deep);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font:500 15.5px/1.95 var(--f);margin:0}
+.steps{margin-top:16px;color:var(--mut);font-size:14.5px;line-height:1.95;padding-right:20px}
+</style>
+</head>
+<body>
+<div class="top"><a class="pill" href="../kse/" id="home"></a><span class="pill" id="who"></span></div>
+<div class="wrap">
+  <div class="eyebrow">نشاط · اليوم الأول</div>
+  <h1>ابنِ برومبتك بالخانات الخمس</h1>
+  <p class="sub">اختر طلب من شغلك أنت. عبّ كل خانة بسطر أو سطرين، واضغط «تم». يطلع لك البرومبت كامل، تنسخه وتلصقه في Claude.</p>
+  <div id="fs"></div>
+  <div class="row"><button class="btn ghost" id="ex">عبّه بمثال</button><button class="btn ghost" id="cl">امسح الخانات</button></div>
+  <button class="btn" id="go">تم · طلّع برومبتي</button>
+  <div class="miss" id="miss"></div>
+  <div class="out" id="out">
+    <h2>برومبتك الكامل</h2>
+    <pre id="pr"></pre>
+    <button class="btn" id="cp">انسخ البرومبت</button>
+    <a class="btn ghost" href="https://claude.ai/new" target="_blank" rel="noopener">افتح Claude بمحادثة جديدة</a>
+    <ol class="steps"><li>الصقه بمحادثة جديدة في Claude.</li><li>قارن الجواب مع جواب طلبك الأول اللي كان بسطر واحد.</li><li>الجواب مو مضبوط؟ ارجع وعدّل الخانة الناقصة وجرّب مرة ثانية.</li></ol>
+  </div>
+  <div class="foot">دورة وكيلك الذكي · جمعية المهندسين الكويتية</div>
+</div>
+<script>(function(){var I=window.LIVE;document.getElementById('home').innerHTML=I.svg(I.I.back)+'الرئيسية';var n=localStorage.getItem('live-name');var w=document.getElementById('who');if(n)w.innerHTML=I.who({name:n,icon:localStorage.getItem('kse-av')});else w.style.display='none';var p=localStorage.getItem('live-pid');if(p&&I.db)I.db().then(function(d){return I.removed(d,p)}).then(function(x){if(x)I.signOut()}).catch(function(){});})();</script>
+<script>
+const F = [
+  ['role', 'الدور', 'Role', 'من تبيه يتقمص؟', 'مهندس بخبرة 10 سنوات في إدارة المشاريع'],
+  ['task', 'المهمة', 'Task', 'شنو المطلوب بالضبط؟', 'اكتب إيميل متابعة لمورد تأخر عن موعد التسليم'],
+  ['context', 'السياق', 'Context', 'شنو الخلفية والمعطيات اللي لازم يعرفها؟', 'المورد تأخر 6 أيام عن الموعد المتفق عليه، وعندنا تسليم للعميل آخر الشهر'],
+  ['format', 'الشكل', 'Format', 'كيف تبي الناتج؟', 'إيميل قصير بنبرة رسمية ومؤدبة، أقل من 120 كلمة'],
+  ['rules', 'القيود', 'Rules', 'شنو الحدود اللي ما يتعداها؟', 'اكتفِ بالمعلومات اللي عطيتك، وإذا ناقصك شي اسألني قبل ما تكتب']
+];
+const $ = s => document.querySelector(s), LS = 'kse-prompt-builder';
+let saved = {}; try { saved = JSON.parse(localStorage.getItem(LS) || '{}'); } catch (e) {}
+$('#fs').innerHTML = F.map(([k, ar, en, hint, ph], i) => `<div class="f"><label for="${k}"><i>${i + 1}</i>${ar}<em>${en}</em></label><small>${hint}</small><textarea id="${k}" placeholder="مثال: ${ph}"></textarea></div>`).join('');
+F.forEach(([k]) => { const t = $('#' + k); t.value = saved[k] || ''; t.oninput = save; });
+function vals() { const v = {}; F.forEach(([k]) => v[k] = $('#' + k).value.trim()); return v; }
+function save() { try { localStorage.setItem(LS, JSON.stringify(vals())); } catch (e) {} }
+function build(v) {
+  const p = [];
+  if (v.role) p.push(/^(أنت|انت|إنت)\s/.test(v.role) ? v.role : 'أنت ' + v.role);
+  if (v.task) p.push('المهمة: ' + v.task);
+  if (v.context) p.push('السياق: ' + v.context);
+  if (v.format) p.push('الشكل المطلوب: ' + v.format);
+  if (v.rules) p.push('القيود: ' + v.rules);
+  return p.map(x => /[.!؟?:]$/.test(x) ? x : x + '.').join('\n\n');
+}
+$('#ex').onclick = () => { F.forEach(([k, , , , ph]) => $('#' + k).value = ph); save(); };
+$('#cl').onclick = () => { F.forEach(([k]) => $('#' + k).value = ''); save(); $('#out').style.display = 'none'; $('#miss').style.display = 'none'; };
+$('#go').onclick = () => {
+  const v = vals(), miss = F.filter(([k]) => !v[k]).map(f => f[1]), m = $('#miss');
+  if (!v.task) { m.style.display = 'block'; m.textContent = 'اكتب «المهمة» أول شي. بدونها ما في برومبت.'; $('#out').style.display = 'none'; $('#task').focus(); return; }
+  if (miss.length) { m.style.display = 'block'; m.textContent = 'ناقصك: ' + miss.join('، ') + '. أي خانة فاضية النموذج بيخمّنها من عنده. تقدر تكمل، بس الأحسن تعبّيها.'; } else m.style.display = 'none';
+  $('#pr').textContent = build(v); $('#out').style.display = 'block'; $('#cp').textContent = 'انسخ البرومبت';
+  $('#out').scrollIntoView({ behavior: 'smooth', block: 'start' });
+};
+$('#cp').onclick = async () => {
+  const t = $('#pr').textContent;
+  try { await navigator.clipboard.writeText(t); } catch (e) { const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); } catch (e2) {} a.remove(); }
+  $('#cp').textContent = '✓ انتسخ. الصقه في Claude';
+};
+</script>
+</body>
+</html>

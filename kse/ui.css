@@ -1,0 +1,22 @@
+/* تصميم منصة الدورة: نفس ألوان وعمق الصفحة الرئيسية، تستخدمه كل الصفحات */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@500;600;700&display=swap');
+:root{--bg:#0A0F2E;--ink:#F4F5FA;--mut:#9AA1C3;--dim:#646B91;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.18);--glass:rgba(255,255,255,.045);--panel:#0F1540;--deep:rgba(5,8,28,.55);--gold:#F2C230;--gold2:#D9A91C;--ok:#3CCB8E;--bad:#FF6B72;--f:'IBM Plex Sans Arabic',Tahoma,sans-serif;--n:'Inter','IBM Plex Sans Arabic',sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+body{margin:0;min-height:100vh;font-family:var(--f);background:transparent;color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(560px 360px at 0% -8%,rgba(242,194,48,.20),transparent 70%),radial-gradient(680px 500px at 108% 108%,rgba(43,58,158,.55),transparent 70%)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse at 50% 28%,#000 10%,transparent 72%);mask-image:radial-gradient(ellipse at 50% 28%,#000 10%,transparent 72%);opacity:.5}
+button,input,textarea,select{font-family:inherit}
+button{cursor:pointer}
+a{color:inherit}
+/* شريط علوي: رجوع + اسم المشارك */
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:999px;padding:8px 14px;font:500 13px var(--f);color:var(--ink);text-decoration:none;white-space:nowrap;max-width:60vw;overflow:hidden}
+.pill svg{width:15px;height:15px;stroke:currentColor;fill:none;flex:none}
+.pill .nmx{overflow:hidden;text-overflow:ellipsis}
+/* رمز المشارك (خطوط، بدون إيموجي) */
+.avi{display:inline-grid;place-items:center;flex:none;width:1.5em;height:1.5em;border-radius:.45em;background:#060A24;border:1px solid var(--line);vertical-align:-.32em;margin-inline-end:.45em}
+.avi svg{width:68%;height:68%;stroke:var(--gold);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.kick{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);margin-bottom:12px}
+.kick::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(242,194,48,.15)}
+.num{font-family:var(--n);font-feature-settings:"tnum"}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
