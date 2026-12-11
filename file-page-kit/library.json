@@ -7,6 +7,13 @@
   "new": true
  },
  {
+  "slug": "team-meeting",
+  "title": "اجتماعي مع موظفيني الـAI",
+  "desc": "برومبت فيديو الاجتماع + طريقة بناء موظفينك",
+  "cat": "Claude",
+  "new": true
+ },
+ {
   "slug": "free-ai-certificates",
   "title": "٥ شهادات AI مجانية تحطها بالـCV",
   "desc": "IBM وAnthropic وجامعة هلسنكي وGoogle بروابطها الرسمية وشلون تسجل",
