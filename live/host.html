@@ -3,81 +3,183 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>شاشة المدرب · ابنِ وكيلك الذكي</title>
+<title>شاشة المدرب · وكيلك الذكي</title>
+<meta name="theme-color" content="#0A0F2E">
+<link rel="stylesheet" href="../kse/ui.css">
 <link rel="stylesheet" href="style.css">
 <script src="config.js"></script>
 <script src="data.js"></script>
 <script src="common.js"></script>
 <style>
-body{overflow:hidden}
-.bar{display:flex;gap:8px;align-items:center;padding:10px 18px;background:var(--navyD);border-bottom:3px solid var(--gold);flex-wrap:wrap}
-.bar .brand{margin-inline-end:auto;font-size:20px}
-.tab{background:var(--card);color:#fff;padding:9px 16px;border-radius:10px;font-size:16px;font-weight:700}
-.tab.on{background:var(--gold);color:var(--navy)}
-.stage{height:calc(100vh - 62px);padding:26px 40px;display:flex;flex-direction:column;overflow:auto}
-.ctrl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:auto;padding-top:16px}
-.cbtn{background:var(--gold);color:var(--navy);padding:12px 22px;border-radius:12px;font-size:18px;font-weight:800}
-.cbtn.g{background:var(--card);color:#fff}
-.cbtn.r{background:var(--bad);color:#fff}
-select.sel{padding:11px;border-radius:10px;font-size:17px;border:0}
-.qq{font-size:40px;font-weight:800;line-height:1.35;margin:8px 0 22px}
-.hopts{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.hopt{display:flex;align-items:center;gap:16px;padding:20px 22px;border-radius:16px;font-size:26px;font-weight:800;min-height:100px;position:relative;overflow:hidden}
-.hopt b{flex:none;width:56px;height:56px;border-radius:12px;background:rgba(255,255,255,.25);display:grid;place-items:center;font-size:28px}
-.hopt .cnt{margin-inline-start:auto;font-size:30px}
-.hopt.dim{opacity:.28}
-.hopt .fill{position:absolute;inset-block:0;inset-inline-start:0;background:rgba(255,255,255,.18)}
+body{display:flex;flex-direction:column;height:100vh;overflow:hidden}
+.bar{flex:none;display:flex;gap:10px;align-items:center;padding:12px 28px;border-bottom:1px solid var(--line);background:rgba(10,15,46,.55);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);flex-wrap:wrap}
+.bar .brand{margin-inline-end:auto;display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600}
+.bar .brand svg{width:18px;height:18px}
+.tabs{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px;background:var(--glass)}
+.tab{background:none;border:0;color:var(--mut);padding:8px 18px;border-radius:999px;font:600 14px var(--f);white-space:nowrap}
+.tab.on{background:var(--ink);color:var(--bg)}
+.tab.more{border:1px solid var(--line);background:var(--glass);width:40px;height:40px;padding:0;display:grid;place-items:center;color:var(--ink)}
+.stage{flex:1;min-height:0;padding:34px 48px 26px;display:flex;flex-direction:column;overflow:auto}
+.stage h1{font-size:40px;font-weight:700;margin:0 0 8px;line-height:1.2}
+.ctrl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:auto;padding-top:20px}
+.cbtn{background:var(--ink);color:var(--bg);border:1px solid transparent;padding:12px 24px;border-radius:999px;font:600 16px var(--f)}
+.cbtn.g{background:var(--glass);color:var(--ink);border-color:var(--line2)}
+.cbtn.r{background:rgba(255,107,114,.12);color:var(--bad);border-color:var(--bad)}
+select.sel{padding:11px 14px;border-radius:12px;font-size:15px;border:1px solid var(--line2);background:var(--panel);color:var(--ink)}
+.qq{font-size:38px;font-weight:600;line-height:1.45;margin:4px 0 26px}
+.hopts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.hopt{display:flex;align-items:center;gap:18px;padding:20px 22px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));font-size:24px;font-weight:500;line-height:1.5;min-height:104px;position:relative;overflow:hidden}
+.hopt b{flex:none;width:54px;height:54px;border-radius:14px;background:#060A24;border:1px solid var(--line);display:grid;place-items:center;font:600 22px var(--n);color:var(--gold)}
+.hopt .cnt{margin-inline-start:auto;font:600 28px var(--n);color:var(--mut)}
+.hopt.dim{opacity:.38}
+.hopt.ok{border-color:rgba(60,203,142,.6)}
+.hopt.ok b{background:var(--ok);border-color:var(--ok);color:#06231A}
+.hopt.ok .cnt{color:var(--ok)}
+.hopt .fill{position:absolute;inset-block:0;inset-inline-start:0;background:rgba(255,255,255,.06)}
+.hopt.ok .fill{background:rgba(60,203,142,.14)}
 .hopt>*{position:relative}
-.meta{display:flex;gap:18px;align-items:center;font-size:20px;color:#C9CEE6}
-.clock{width:84px;height:84px;border-radius:50%;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-size:38px;font-weight:800}
-.lobby{display:grid;grid-template-columns:380px 1fr;gap:40px;align-items:start}
-.qr{background:#fff;padding:18px;border-radius:18px}
+.meta{display:flex;gap:18px;align-items:center;font-size:15px;color:var(--mut)}
+.clock{flex:none;width:86px;height:86px;border-radius:50%;border:2px solid var(--gold);box-shadow:0 0 0 6px rgba(242,194,48,.10);color:var(--gold);display:grid;place-items:center;font:600 34px var(--n)}
+.lobby{display:grid;grid-template-columns:360px 1fr;gap:48px;align-items:start}
+.qr{background:#fff;padding:18px;border-radius:24px;box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
 .qr img{width:100%;display:block}
-.url{font-size:22px;font-weight:800;color:var(--gold);direction:ltr;text-align:center;margin-top:12px;word-break:break-all}
+.url{font:600 18px var(--n);color:var(--gold);direction:ltr;text-align:center;margin-top:14px;word-break:break-all}
 .tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.tcard{background:var(--card);border-radius:14px;padding:16px;font-size:22px;font-weight:800}
-.tcard small{display:block;font-size:15px;color:#C9CEE6;font-weight:500;margin-top:6px}
-.board .rank{font-size:26px;padding:16px 20px}
-.board .rank .n{width:44px;height:44px;font-size:22px}
+.dayh{margin:30px 0 14px;padding-bottom:10px;font-size:17px;color:var(--ink);font-weight:600;border-bottom:1px solid var(--line2);position:relative;text-align:right}
+.dayh::after{content:"";position:absolute;right:0;bottom:-1px;width:56px;height:2px;background:var(--gold)}
+.tcard{border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border-radius:18px;padding:16px 18px;font-size:18px;font-weight:600;color:var(--ink);display:flex;align-items:center;min-width:0}
+.tcard small{display:block;font-size:13px;color:var(--mut);font-weight:500;margin-top:6px}
+button.tcard{display:block;text-align:right;font-family:inherit;transition:border-color .2s,transform .2s}
+button.tcard:hover{border-color:rgba(242,194,48,.45);transform:translateY(-2px)}
+.board .rank{font-size:22px;padding:16px 20px;border-radius:18px}
+.board .rank .n{width:42px;height:42px;font-size:17px;border-radius:12px}
+.board .rank .p{font-size:22px}
 .hwall{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
-.hwall .post .meta{font-size:16px}
-.hwall .post .tx{font-size:16px;max-height:220px}
-.cnt-like{background:var(--bad);color:#fff;border-radius:999px;padding:5px 12px;font-weight:800}
-.bars .rowb{display:flex;align-items:center;gap:14px;margin:10px 0;font-size:22px;font-weight:800}
-.bars .nm{width:220px}
-.bars .bb{flex:1;background:var(--card);border-radius:10px;height:44px;overflow:hidden}
-.bars .bb i{display:block;height:100%;background:var(--gold);border-radius:10px}
-.bars .pp{width:70px;color:var(--gold);text-align:left}
-.award{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:14px}
-.award .tcard{display:flex;align-items:center;gap:6px;font-size:18px;padding:10px 12px}
-.award .tcard span{margin-inline-end:auto}
-.award button{background:var(--gold);color:var(--navy);border-radius:8px;padding:6px 10px;font-weight:800;font-size:15px}
-.award button.m{background:#3A4580;color:#fff}
-.modal{position:fixed;inset:0;background:rgba(10,14,40,.75);display:none;place-items:center}
-.rtab th,.rtab td{padding:8px 10px;white-space:nowrap}
-.modal .box{background:#fff;color:var(--ink);border-radius:16px;padding:24px;width:420px}
-.toast{position:fixed;bottom:20px;inset-inline-start:20px;background:var(--ok);color:#fff;padding:12px 18px;border-radius:10px;font-weight:700;display:none}
-.mode-local{position:fixed;bottom:8px;inset-inline-end:10px;font-size:12px;color:#8F96BF}
-.hwall .post .meta>span:first-child{color:#1E2A66}
+.hwall .post .meta{font-size:14px;color:var(--ink)}
+.hwall .post .meta>span:first-child{display:inline-flex;align-items:center;min-width:0}
+.hwall .post .tx{font-size:15px;max-height:220px}
+.pdel{position:absolute;top:8px;left:8px;width:36px;height:36px;border-radius:50%;background:rgba(10,15,46,.85);border:1px solid var(--bad);color:var(--bad);display:grid;place-items:center;cursor:pointer}
+.pdel svg{width:17px;height:17px}
+.cnt-like{flex:none;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);border-radius:999px;padding:4px 11px;font:600 13px var(--n);color:var(--ink)}
+.cnt-like svg{width:14px;height:14px;stroke:var(--bad)}
+.bars .rowb{display:flex;align-items:center;gap:16px;margin:12px 0;font-size:20px;font-weight:500}
+.bars .rk{flex:none;width:36px;height:36px;border-radius:10px;background:#060A24;border:1px solid var(--line);display:grid;place-items:center;font:600 15px var(--n);color:var(--gold)}
+.bars .nm{width:260px;display:flex;align-items:center;min-width:0}
+.bars .nm .nmx{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bars .bb{flex:1;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:999px;height:16px;overflow:hidden}
+.bars .bb i{display:block;height:100%;background:linear-gradient(90deg,var(--gold2),var(--gold));border-radius:999px}
+.bars .pp{width:60px;color:var(--gold);text-align:left;font:600 22px var(--n)}
+.award{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px;margin-top:14px}
+.award .tcard{display:flex;align-items:center;gap:6px;font-size:15px;padding:10px 12px}
+.award .tcard>span{margin-inline-end:auto;display:inline-flex;align-items:center;min-width:0}
+.award button{background:var(--glass);border:1px solid var(--line2);color:var(--ink);border-radius:9px;padding:6px 10px;font:600 13px var(--n)}
+.award button.m{color:var(--mut)}
+.modal{position:fixed;inset:0;background:rgba(5,8,28,.78);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:none;place-items:center;z-index:30}
+.modal .box{background:var(--panel);border:1px solid var(--line2);color:var(--ink);border-radius:24px;padding:26px;width:440px;box-shadow:0 40px 80px -30px rgba(0,0,0,.8)}
+.modal h2{margin:0 0 10px;font-size:22px;font-weight:600}
+.modal p{color:var(--mut);line-height:1.75;font-size:15px}
+.modal p b{color:var(--ink)}
+.rtab{width:100%;border-collapse:collapse;font-size:15px}
+.rtab th{color:var(--mut);font-weight:500;font-size:12.5px;text-align:right}
+.rtab th,.rtab td{padding:10px 10px;white-space:nowrap}
+.rtab tr+tr{border-top:1px solid var(--line)}
+.rtab td.nmc{display:flex;align-items:center}
+.rtab .num{font-family:var(--n);color:var(--mut)}
+.toast{position:fixed;bottom:22px;inset-inline-start:22px;background:var(--panel);border:1px solid rgba(60,203,142,.6);color:var(--ink);padding:12px 18px;border-radius:14px;font-weight:500;display:none;z-index:40}
+.mode-local{position:fixed;bottom:8px;inset-inline-end:10px;font-size:12px;color:var(--dim)}
+.rdel{background:none;border:1px solid var(--bad);color:var(--bad);border-radius:999px;padding:5px 12px;font:600 12.5px var(--f)}
+.rdel.sure{background:var(--bad);color:#2A0508}
+.tgate{position:fixed;inset:0;z-index:99;background:var(--bg);display:grid;place-items:center;padding:20px}
+.tgate form{width:min(400px,100%);border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.025));border-radius:24px;padding:28px;text-align:center;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.tgate h2{margin:0 0 8px;font-size:24px;font-weight:700}
+.tgate p{margin:0 0 18px;color:var(--mut);font-size:14.5px;line-height:1.75}
+.tgate input{display:block;width:100%;font:500 16px var(--f);padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--deep);color:var(--ink);margin-bottom:10px;text-align:center}
+.tgate input:focus{outline:none;border-color:rgba(242,194,48,.6);box-shadow:0 0 0 4px rgba(242,194,48,.1)}
+.tgate button{width:100%;font:600 16px var(--f);padding:14px;border-radius:999px;border:0;background:var(--ink);color:var(--bg)}
+.tgate .err{color:var(--bad);min-height:1.4em;margin:12px 0 0;font-weight:500}
+details summary{cursor:pointer;color:var(--mut);font-size:14px}
+@media (max-width:700px){
+body{height:auto;min-height:100vh;overflow:auto}
+.bar{padding:10px 12px;gap:8px}
+.bar .brand{flex-basis:100%;font-size:14px}
+.tabs{flex:1;overflow-x:auto;scrollbar-width:none}
+.tab{padding:8px 12px;font-size:13px}
+.stage{padding:20px 16px 0;overflow:visible}
+.stage h1{font-size:26px}
+.tgrid{grid-template-columns:1fr}
+.tcard{font-size:16px}
+.lobby{grid-template-columns:1fr;gap:20px}
+.hwall{grid-template-columns:1fr 1fr;gap:10px}
+.ctrl{position:sticky;bottom:0;background:rgba(10,15,46,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--line);margin:18px -16px 0;padding:10px 16px;gap:8px}
+.ctrl>span{display:none}
+.cbtn{padding:10px 15px;font-size:14px}
+.qq{font-size:23px}
+.hopts{grid-template-columns:1fr}
+.hopt{font-size:17px;min-height:64px;padding:12px 14px;border-radius:18px}
+.hopt b{width:40px;height:40px;font-size:16px}
+.meta{font-size:13px;flex-wrap:wrap;gap:8px}
+.modal .box{width:94vw!important;max-height:88vh;overflow:auto;padding:18px}
+.rtab{font-size:13.5px}
+.bars .nm{width:130px}
+.bars .rowb{font-size:15px;gap:10px}
+.board .rank{font-size:17px}
+}
 </style>
 </head>
 <body>
 <div class="bar">
-  <span class="brand">ابنِ وكيلك الذكي · شاشة المدرب</span>
-  <button class="tab" data-m="lobby">الدخول</button>
-  <button class="tab" data-m="quiz">الأسئلة</button>
-  <button class="tab" data-m="wall">الجدار</button>
-  <button class="tab" data-m="cup">الكأس</button>
-  <button class="tab" id="regs">المسجلين</button>
-  <button class="tab" id="reset" style="background:#3A4580">⋯</button>
+  <span class="brand"><svg viewBox="0 0 24 24"><path d="M12 1.5c.6 5.6 4.9 9.9 10.5 10.5-5.6.6-9.9 4.9-10.5 10.5C11.4 16.9 7.1 12.6 1.5 12 7.1 11.4 11.4 7.1 12 1.5z" fill="#F2C230"/></svg><span id="brand">شاشة المدرب</span></span>
+  <div class="tabs">
+    <button class="tab" data-m="lobby">الدخول</button>
+    <button class="tab" data-m="quiz">الأسئلة</button>
+    <button class="tab" data-m="wall">صور المشاركين</button>
+    <button class="tab" data-m="cup">الكأس</button>
+    <button class="tab" id="regs">المسجلين</button>
+    <button class="tab" id="surv">الاستبيان</button>
+  </div>
+  <button class="tab more" id="reset" aria-label="إعدادات">⋯</button>
 </div>
 <div class="stage" id="stage"></div>
 <div class="modal" id="modal"><div class="box" id="mbox"></div></div>
 <div class="toast" id="toast"></div>
 <div class="mode-local" id="ml"></div>
 <script>
+// قفل شاشة المدرب: اسم + رمز. أول دخول يحدد الرمز، وينحفظ مشفّر (hash) بقاعدة الدورة
+async function trainerGate(db){
+  const sha = async t => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('kse-trainer:' + t)))].map(b => b.toString(16).padStart(2, '0')).join('');
+  const NONE = {}, load = () => Promise.race([db.get('trainer').then(v => v || null), new Promise(r => setTimeout(() => r(NONE), 7000))]);
+  let rec = await load();
+  if (rec !== NONE && rec && rec.hash && localStorage.getItem('kse-trainer') === rec.hash) return rec.name || '';
+  const o = document.createElement('div'); o.className = 'tgate'; document.body.appendChild(o);
+  return new Promise(done => {
+    const draw = msg => {
+      const first = rec !== NONE && !(rec && rec.hash);
+      o.innerHTML = rec === NONE ? `<form><h2>شاشة المدرب</h2><p>ما قدرنا نتصل. تأكد من النت.</p><button>جرّب مرة ثانية</button></form>`
+        : `<form><h2>شاشة المدرب</h2><p>${first ? 'أول دخول: اكتب اسمك واختر رمز المدرب (٤ خانات أو أكثر) واحفظه عندك.' : 'للمدرب فقط. اكتب اسمك ورمز المدرب.'}</p>
+        <input id="tn" placeholder="اسمك" maxlength="30" autocomplete="off" value="${(localStorage.getItem('kse-trainer-name') || '').replace(/"/g, '')}">
+        <input id="tc" type="password" placeholder="رمز المدرب" autocomplete="off">${first ? '<input id="tc2" type="password" placeholder="أعد الرمز" autocomplete="off">' : ''}
+        <button>${first ? 'احفظ وادخل' : 'دخول'}</button><p class="err">${msg || ''}</p></form>`;
+      o.querySelector('form').onsubmit = async e => {
+        e.preventDefault();
+        if (rec === NONE) { rec = await load(); return draw(); }
+        const name = o.querySelector('#tn').value.trim(), code = o.querySelector('#tc').value.trim();
+        if (!name) return draw('اكتب اسمك'); if (code.length < 4) return draw('الرمز ٤ خانات أو أكثر');
+        const h = await sha(code);
+        if (first) {
+          if (o.querySelector('#tc2').value.trim() !== code) return draw('الرمزين مو نفس الشي');
+          const now = await load(); if (now === NONE) return draw('ما قدرنا نتصل. جرّب مرة ثانية'); if (now && now.hash) { rec = now; return draw('الرمز انحدد من قبل. اكتب رمز المدرب.'); }
+          await db.set('trainer', { hash: h, name, ts: db.TS }); rec = { hash: h, name };
+        } else if (h !== rec.hash) return draw('الرمز غلط');
+        localStorage.setItem('kse-trainer', h); localStorage.setItem('kse-trainer-name', name); o.remove(); done(name);
+      };
+    };
+    draw();
+  });
+}
 (async () => {
-  const db = await LIVE.db(), E = LIVE.esc, $ = s => document.querySelector(s), stage = $('#stage');
+  const db = await LIVE.db(), E = LIVE.esc, $ = s => document.querySelector(s), stage = $('#stage'), IC = (k, x) => LIVE.svg(LIVE.I[k], x), W = pid => LIVE.who(S.teams[pid]);
+  const TRAINER = await trainerGate(db);
+  $('#brand').textContent = 'شاشة المدرب' + (TRAINER ? ' · ' + TRAINER : '');
   const CFG = window.LIVE_CONFIG || {};
   $('#ml').textContent = db.mode === 'local' ? 'وضع التجربة (بدون نت)' : '';
   let off = 0; db.offset(o => off = o); const now = () => Date.now() + off;
@@ -89,25 +191,34 @@ select.sel{padding:11px;border-radius:10px;font-size:17px;border:0}
   const setState = p => db.update('state', p);
   const toast = t => { const el = $('#toast'); el.textContent = t; el.style.display = 'block'; clearTimeout(toast.h); toast.h = setTimeout(() => el.style.display = 'none', 2200); };
   document.querySelectorAll('[data-m]').forEach(b => b.onclick = () => setState({ mode: b.dataset.m }));
-  $('#reset').onclick = () => modal(`<h2 style="margin-top:0">إعدادات</h2>
+  $('#reset').onclick = () => modal(`<h2>إعدادات</h2>
     <p>مسح كل شي (المشاركين، الأجوبة، الصور، الكأس) قبل بداية الدورة. قائمة المسجلين تبقى. اكتب <b>مسح</b> للتأكيد.</p>
-    <input class="field" id="cf" placeholder="مسح"><button class="cbtn r" id="doit">امسح الكل</button> <button class="cbtn g" id="cl">إلغاء</button>`, () => {
+    <input class="field" id="cf" placeholder="مسح"><button class="cbtn r" id="doit">امسح الكل</button> <button class="cbtn g" id="cl">إلغاء</button>
+    <hr style="margin:18px 0;border:0;border-top:1px solid var(--line)"><button class="cbtn g" id="lock">اقفل شاشة المدرب على هالجهاز</button>`, () => {
       $('#cl').onclick = closeModal;
-      $('#doit').onclick = async () => { if ($('#cf').value.trim() !== 'مسح') return; await db.set('', { state: { mode: 'lobby' }, signups: S.signups || null, results: S.results || null }); closeModal(); toast('انمسح كل شي'); };
+      $('#lock').onclick = () => { localStorage.removeItem('kse-trainer'); location.reload(); };
+      $('#doit').onclick = async () => { if ($('#cf').value.trim() !== 'مسح') return; await db.set('', { state: { mode: 'lobby' }, signups: S.signups || null, results: S.results || null, trainer: (await db.get('trainer')) || null, removed: (await db.get('removed')) || null }); closeModal(); toast('انمسح كل شي'); };
     });
   sub('signups', 'signups'); sub('results', 'results');
   $('#regs').onclick = () => {
     const TK = [['t1','ي١'],['t2','ي٢'],['t3','ي٣'],['final','النهائي']], sc = (pid, k) => { const r = ((S.results || {})[pid] || {})[k]; return r ? r.first + '/' + r.total : '—'; };
-    const rows = Object.entries(S.signups || {}).map(([pid, r]) => Object.assign({ pid }, r)).sort((a, b) => (a.ts || 0) - (b.ts || 0));
-    const fmt = t => t ? new Date(t).toLocaleString('ar-KW', { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
-    $('#mbox').style.width = 'min(960px,94vw)';
-    modal(`<h2 style="margin-top:0">المسجلين (${rows.length})</h2>
-      <div style="max-height:60vh;overflow:auto"><table style="width:100%;border-collapse:collapse;font-size:18px" class="rtab">
-      <tr style="color:#F2C230;text-align:right"><th>#</th><th></th><th>الاسم</th><th>الإيميل</th>${TK.map(([, t]) => `<th>${t}</th>`).join('')}<th>الوقت</th></tr>
-      ${rows.map((r, i) => `<tr style="border-top:1px solid rgba(255,255,255,.12)"><td>${i + 1}</td><td>${E(r.emoji)}</td><td>${E(r.name)}</td><td dir="ltr" style="text-align:right">${E(r.email)}</td>${TK.map(([k]) => `<td>${sc(r.pid, k)}</td>`).join('')}<td>${fmt(r.ts)}</td></tr>`).join('')}
+    const rows = Object.entries(S.signups || {}).map(([pid, r]) => Object.assign({ pid }, r));
+    // اللي دخل المسابقات وما له تسجيل (أو انحذف تسجيله قبل) يطلع بالقائمة بعد، عشان ينحذف من هني
+    Object.entries(S.teams || {}).forEach(([pid, t]) => { if (!(S.signups || {})[pid]) rows.push({ pid, name: LIVE.plain(t.name), icon: t.icon, emoji: t.emoji, email: '', ts: t.ts }); });
+    rows.sort((a, b) => (a.ts || 0) - (b.ts || 0));
+    const fmt = t => t ? new Date(t).toLocaleString('en-GB', { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kuwait' }) : '';
+    $('#mbox').style.width = 'min(980px,94vw)';
+    modal(`<h2>المسجلين <span class="num" style="color:var(--mut)">(${rows.length})</span></h2><p style="margin:0 0 12px">الحذف يشيل المشارك وكل ما يخصه: صوره، لايكاته، أجوبته، نتايجه ونقاطه بالكأس.</p>
+      <div style="max-height:58vh;overflow:auto"><table class="rtab">
+      <tr><th></th><th>#</th><th>الاسم</th><th>الإيميل</th>${TK.map(([, t]) => `<th>${t}</th>`).join('')}<th>الوقت</th></tr>
+      ${rows.map((r, i) => `<tr><td><button class="rdel" data-rm="${E(r.pid)}">حذف</button></td><td class="num">${i + 1}</td><td><span style="display:inline-flex;align-items:center">${LIVE.who(r)}</span></td><td dir="ltr" style="text-align:right" class="num">${E(r.email)}</td>${TK.map(([k]) => `<td class="num">${sc(r.pid, k)}</td>`).join('')}<td class="num">${fmt(r.ts)}</td></tr>`).join('') || '<tr><td colspan="9" style="color:var(--mut);padding:18px 10px">ما فيه مسجلين.</td></tr>'}
       </table></div>
-      <div style="margin-top:14px"><button class="cbtn" id="csv">نزّل Excel (CSV)</button> <button class="cbtn g" id="cl">سكّر</button></div>`, () => {
+      <div style="margin-top:16px"><button class="cbtn" id="csv">نزّل Excel (CSV)</button> <button class="cbtn g" id="cl">سكّر</button></div>`, () => {
       $('#cl').onclick = closeModal;
+      document.querySelectorAll('#mbox [data-rm]').forEach(b => b.onclick = async () => {
+        if (!b.classList.contains('sure')) { b.classList.add('sure'); b.textContent = 'متأكد؟ اضغط مرة ثانية'; return; }
+        const id = b.dataset.rm; b.disabled = true; await purge(id); delete (S.signups || {})[id]; delete (S.teams || {})[id]; toast('انحذف المشارك وكل ما يخصه'); $('#regs').onclick();
+      });
       $('#csv').onclick = () => {
         const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
         const csv = '\ufeff' + [['الاسم', 'الإيميل', 'الإيموجي', ...TK.map(([, t]) => 'اختبار ' + t), 'الوقت'], ...rows.map(r => [r.name, r.email, r.emoji, ...TK.map(([k]) => sc(r.pid, k)), r.ts ? new Date(r.ts).toISOString() : ''])].map(r => r.map(q).join(',')).join('\n');
@@ -115,6 +226,34 @@ select.sel{padding:11px;border-radius:10px;font-size:17px;border:0}
       };
     });
   };
+  $('#surv').onclick = () => {
+    const QS = ['التقييم العام', 'يفيد بالشغل', 'ينصح فيها'];
+    const rows = Object.entries((S.wallAll || {}).survey || {}).map(([pid, r]) => Object.assign({ pid }, r)).sort((a, b) => (a.ts || 0) - (b.ts || 0));
+    const avg = k => { const v = rows.map(r => +r[k]).filter(Boolean); return v.length ? (v.reduce((a, b) => a + b, 0) / v.length).toFixed(1) : '—'; };
+    $('#mbox').style.width = 'min(980px,94vw)';
+    modal(`<h2>الاستبيان <span class="num" style="color:var(--mut)">(${rows.length})</span></h2>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px">${QS.map((q, i) => `<div style="border:1px solid var(--line);border-radius:14px;padding:10px 14px"><div style="font-size:13px;color:var(--mut)">${q}</div><div class="num" style="font-size:26px;color:var(--gold)">${avg('r' + (i + 1))}<span style="font-size:14px;color:var(--mut)"> / 5</span></div></div>`).join('')}</div>
+      <div style="max-height:52vh;overflow:auto"><table class="rtab"><tr><th>#</th><th>الاسم</th>${QS.map(q => `<th>${q}</th>`).join('')}<th>التعليق</th></tr>
+      ${rows.map((r, i) => `<tr><td class="num">${i + 1}</td><td>${E(LIVE.plain(r.name || ''))}</td>${[1, 2, 3, 4].map(n => `<td class="num">${r['r' + n] || '—'}</td>`).join('')}<td style="white-space:pre-wrap;min-width:260px">${E(r.text || '')}</td></tr>`).join('') || '<tr><td colspan="7">ما فيه ردود للحين</td></tr>'}
+      </table></div>
+      <div style="margin-top:16px"><button class="cbtn" id="scsv">نزّل Excel (CSV)</button> <button class="cbtn g" id="cl">سكّر</button></div>`, () => {
+      $('#cl').onclick = closeModal;
+      $('#scsv').onclick = () => {
+        const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+        const csv = '\ufeff' + [['الاسم', ...QS, 'التعليق'], ...rows.map(r => [LIVE.plain(r.name || ''), r.r1, r.r2, r.r3, r.text])].map(r => r.map(q).join(',')).join('\n');
+        const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); a.download = 'استبيان-KSE.csv'; a.click();
+      };
+    });
+  };
+  // حذف مشارك = كل أثره: التسجيل، الاسم بالكأس ونقاطه، صوره، لايكاته واللايكات على صوره، أجوبته ونتايجه
+  async function purge(id) {
+    const u = { ['signups/' + id]: null, ['players/' + id]: null, ['teams/' + id]: null, ['results/' + id]: null, ['cup/' + id]: null, ['removed/' + id]: true };
+    Object.entries(S.wallAll || {}).forEach(([w, ps]) => { if (ps && ps[id]) u['wall/' + w + '/' + id] = null; });
+    Object.entries(S.votesAll || {}).forEach(([w, vs]) => Object.entries(vs || {}).forEach(([voter, target]) => { if (voter === id || target === id) u['votes/' + w + '/' + voter] = null; }));
+    Object.entries(S.allAns || {}).forEach(([set, qs]) => Object.entries(qs || {}).forEach(([qi, a]) => { if (a && a[id]) u['ans/' + set + '/' + qi + '/' + id] = null; }));
+    Object.keys(window.LIVE_SETS).forEach(set => { u['mine/' + set + '/' + id] = null; });
+    await db.update('', u);
+  }
   function modal(html, wire) { if (!/المسجلين/.test(html)) $('#mbox').style.width = ''; $('#mbox').innerHTML = html; $('#modal').style.display = 'grid'; wire && wire(); }
   function closeModal() { $('#modal').style.display = 'none'; }
 
@@ -145,8 +284,8 @@ select.sel{padding:11px;border-radius:10px;font-size:17px;border:0}
     const counts = {}; Object.values(S.players).forEach(p => counts[p.team] = (counts[p.team] || 0) + 1);
     const url = CFG.joinUrl || location.href.replace(/host\.html.*$/, '');
     stage.innerHTML = `<div class="lobby"><div><div class="qr"><img src="qr.png" alt=""></div><div class="url">${E(url.replace(/^https?:\/\//, ''))}</div></div>
-      <div><h1 style="font-size:44px;margin:0 0 6px">امسح وادخل باسمك</h1><p class="sub" style="font-size:22px">${Object.keys(S.players).length} مشارك</p>
-      <div class="tgrid">${Object.entries(S.teams).map(([id, t]) => `<div class="tcard">${E(t.name)}</div>`).join('')}</div></div></div>`;
+      <div><div class="kick">منصة الدورة</div><h1>امسح الرمز وسجّل دخولك</h1><p class="sub" style="font-size:18px"><span class="num" style="color:var(--gold);font-weight:600">${Object.keys(S.players).length}</span> مشارك داخل الحين</p>
+      <div class="tgrid">${Object.keys(S.teams).map(id => `<div class="tcard">${W(id)}</div>`).join('')}</div></div></div>`;
   }
 
   // ---------- QUIZ ----------
@@ -154,27 +293,28 @@ select.sel{padding:11px;border-radius:10px;font-size:17px;border:0}
     const st = S.state;
     if (!st.set || !window.LIVE_SETS[st.set] || !st.phase) return quizPick();
     const set = window.LIVE_SETS[st.set], q = set.qs[st.qi], starts = S.allStarts[st.set] || {}, ans = S.allAns[st.set] || {};
-    const head = `<div class="meta"><span>${E(set.title)} · سؤال ${st.qi + 1} من ${set.qs.length}</span></div>`;
+    const head = `<div class="kick">${E(set.title)} · سؤال ${st.qi + 1} من ${set.qs.length}</div>`;
     if (st.phase === 'q' || st.phase === 'reveal') {
       const a = ans[st.qi] || {}, cnt = [0, 0, 0, 0]; Object.values(a).forEach(r => cnt[r.a]++);
       const total = Object.keys(a).length, rev = st.phase === 'reveal';
       stage.innerHTML = head + `<div style="display:flex;gap:20px;align-items:flex-start"><div class="qq" style="flex:1">${E(q.q)}</div>${rev ? '' : `<div class="clock" id="clk">${LIVE.T}</div>`}</div>
-        <div class="hopts">${q.a.map((x, i) => `<div class="hopt ${rev && i !== q.c ? 'dim' : ''}" style="background:${LIVE.COLORS[i]}">${rev ? `<span class="fill" style="width:${total ? cnt[i] / total * 100 : 0}%"></span>` : ''}<b>${LIVE.LETTERS[i]}</b><span>${E(x)}</span>${rev ? `<span class="cnt">${cnt[i]}</span>` : ''}</div>`).join('')}</div>
-        ${rev && q.e ? `<div class="expl" style="font-size:22px">${E(q.e)}</div>` : ''}
+        <div class="hopts">${q.a.map((x, i) => `<div class="hopt ${rev ? (i === q.c ? 'ok' : 'dim') : ''}">${rev ? `<span class="fill" style="width:${total ? cnt[i] / total * 100 : 0}%"></span>` : ''}<b>${LIVE.LETTERS[i]}</b><span>${E(x)}</span>${rev ? `<span class="cnt">${cnt[i]}</span>` : ''}</div>`).join('')}</div>
+        ${rev && q.e ? `<div class="expl" style="font-size:20px">${E(q.e)}</div>` : ''}
         <div class="ctrl"><span class="meta">${total} من ${Object.keys(S.players).length} جاوبوا</span><span style="flex:1"></span>
-        ${rev ? `<button class="cbtn" id="next">الترتيب ←</button>` : `<button class="cbtn g" id="next">اكشف الجواب</button>`}<button class="cbtn g" id="quit">إنهاء</button></div>`;
+        ${rev ? `<button class="cbtn" id="next">الترتيب</button>` : `<button class="cbtn" id="next">اكشف الجواب</button>`}<button class="cbtn g" id="quit">إنهاء</button></div>`;
       $('#next').onclick = () => setState({ phase: rev ? 'board' : 'reveal' });
       $('#quit').onclick = () => setState({ phase: null, set: null });
       return;
     }
     const sc = LIVE.score(st.set, ans, starts, S.players, S.teams), last = st.qi + 1 >= set.qs.length;
     const tops = Object.entries(sc.players).sort((a, b) => b[1] - a[1]).slice(0, 5);
-    stage.innerHTML = head + `<h1 style="font-size:40px;margin:6px 0 14px">${last ? 'النتيجة النهائية 🏁' : 'الترتيب'}</h1>
-      <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:30px" class="board">
-        <div><div class="sub" style="font-size:20px">أعلى 5</div>${sc.teams.slice(0, 5).map((t, i) => `<div class="rank"><span class="n">${i + 1}</span>${E(t.name)}<span class="p">${t.avg}</span></div>`).join('')}</div>
-        <div><div class="sub" style="font-size:20px">بعدهم</div>${sc.teams.slice(5, 10).map((t, i) => `<div class="rank"><span class="n">${i + 6}</span>${E(t.name)}<span class="p">${t.avg}</span></div>`).join('')}${[].map(([pid, p], i) => `<div class="rank" style="font-size:20px"><span class="n">${i + 1}</span>${E((S.players[pid] || {}).name || '؟')}<small style="color:#C9CEE6">&nbsp;${E(tname(teamOf(pid)))}</small><span class="p">${p}</span></div>`).join('')}</div>
+    const row = (t, i) => `<div class="rank"><span class="n">${i}</span>${W(t.tid)}<span class="p">${t.avg}</span></div>`;
+    stage.innerHTML = head + `<h1 style="margin-bottom:18px">${last ? 'النتيجة النهائية' : 'الترتيب'}</h1>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:26px" class="board">
+        <div>${sc.teams.slice(0, 5).map((t, i) => row(t, i + 1)).join('') || '<p class="sub">ما أحد جاوب.</p>'}</div>
+        <div>${sc.teams.slice(5, 10).map((t, i) => row(t, i + 6)).join('')}</div>
       </div>
-      <div class="ctrl"><span style="flex:1"></span>${last ? `<button class="cbtn" id="cupit">اعتمد نقاط الكأس (3·2·1)</button><button class="cbtn g" id="done">رجوع</button>` : `<button class="cbtn" id="next">السؤال الجاي ←</button>`}</div>`;
+      <div class="ctrl"><span style="flex:1"></span>${last ? `<button class="cbtn" id="cupit">اعتمد نقاط الكأس (3·2·1)</button><button class="cbtn g" id="done">رجوع</button>` : `<button class="cbtn" id="next">السؤال التالي</button>`}</div>`;
     if (!last) $('#next').onclick = () => nextQ(st.set, st.qi + 1);
     else {
       $('#done').onclick = () => setState({ phase: null, set: null });
@@ -185,7 +325,7 @@ select.sel{padding:11px;border-radius:10px;font-size:17px;border:0}
     await db.update('', { ['starts/' + set + '/' + qi]: db.TS, 'state/set': set, 'state/qi': qi, 'state/phase': 'q', 'state/mode': 'quiz' });
   }
   function quizPick() {
-    stage.innerHTML = `<h1 style="font-size:40px">اختر اللعبة</h1><div class="tgrid">${window.LIVE_ORDER.map(k => `<button class="tcard" style="text-align:right;color:#fff" data-s="${k}">${E(window.LIVE_SETS[k].title)}<small>${window.LIVE_SETS[k].qs.length} أسئلة${(S.allAns[k] ? ' · انلعبت قبل' : '')}</small></button>`).join('')}</div>`;
+    stage.innerHTML = `<div class="kick">أسئلة مباشرة · الكل يجاوب بنفس الوقت</div><h1 style="margin-bottom:22px">اختر مجموعة الأسئلة</h1>${window.LIVE_DAYS.map(([d, ks]) => `<h3 class="dayh">اختبارات اليوم ${['', 'الأول', 'الثاني', 'الثالث'][d]}</h3><div class="tgrid">${ks.map(k => `<button class="tcard" data-s="${k}">${E(window.LIVE_SETS[k].title)}<small>${window.LIVE_SETS[k].qs.length} أسئلة${(S.allAns[k] ? ' · انعرضت قبل' : '')}</small></button>`).join('')}</div>`).join('')}`;
     stage.querySelectorAll('[data-s]').forEach(b => b.onclick = async () => {
       const k = b.dataset.s;
       await db.update('', { ['ans/' + k]: null, ['starts/' + k]: null, ['mine/' + k]: null });
@@ -198,47 +338,47 @@ select.sel{padding:11px;border-radius:10px;font-size:17px;border:0}
     await db.update('', upd);
   }
 
-  // ---------- WALL ----------
-  const WALLS = { draw: { t: 'كمّل الرسمة · رسمتك', kind: 'img' }, drawai: { t: 'كمّل الرسمة · نسخة Claude', kind: 'img' }, exact: { t: 'تحدي التعليمات الدقيقة', kind: 'img' }, battle: { t: 'معركة البرومبت', kind: 'text' }, vision: { t: 'الكويت 2035 بعين مهندس', kind: 'imgtext' }, game: { t: 'لعبتي بأمر واحد', kind: 'img' } };
+  // ---------- WALL ---------- (viewer + moderation; trainees open walls themselves from the QR)
+  const WALLS = { draw: { t: 'كمّل الرسمة · رسمتك', kind: 'img' }, drawai: { t: 'كمّل الرسمة · نسخة Claude', kind: 'img' }, exact: { t: 'تحدي الأوامر الدقيقة', kind: 'img' }, battle: { t: 'معركة البرومبت', kind: 'text' }, vision: { t: 'الكويت 2035 بعين مهندس', kind: 'imgtext' } };
+  let HW = null, HSORT = false;
   function wall() {
-    const st = S.state;
-    if (!st.wall) {
-      stage.innerHTML = `<h1 style="font-size:40px">اختر الجدار</h1><div class="tgrid">${Object.entries(WALLS).map(([k, w]) => `<button class="tcard" style="text-align:right;color:#fff" data-w="${k}">${w.t}<small>${w.kind === 'text' ? 'نص' : w.kind === 'imgtext' ? 'صورة + برومبت' : 'صور'}</small></button>`).join('')}</div>`;
-      stage.querySelectorAll('[data-w]').forEach(b => b.onclick = () => setState({ wall: b.dataset.w, wtitle: WALLS[b.dataset.w].t, wkind: WALLS[b.dataset.w].kind, wphase: 'upload' }));
+    if (!HW) {
+      stage.innerHTML = `<div class="kick">مسابقات الرفع والتصويت</div><h1>صور المشاركين</h1><p class="meta" style="margin:0 0 22px">اختر المسابقة. المتدرب يرفع من الـ QR بالشريحة، وأنت هني تشوف الصور وتمسح وترفع.</p><div class="tgrid">${Object.entries(WALLS).map(([k, w]) => `<button class="tcard" data-w="${k}">${w.t}<small>${Object.keys((S.wallAll || {})[k] || {}).length} مشاركة</small></button>`).join('')}</div>`;
+      stage.querySelectorAll('[data-w]').forEach(b => b.onclick = () => { HW = b.dataset.w; HSORT = false; render(); });
       return;
     }
-    const posts = Object.entries((S.wallAll || {})[st.wall] || {}), votes = (S.votesAll || {})[st.wall] || {};
+    const WL = WALLS[HW], posts = Object.entries((S.wallAll || {})[HW] || {}), votes = (S.votesAll || {})[HW] || {};
     const counts = {}; Object.values(votes).forEach(v => counts[v] = (counts[v] || 0) + 1);
     const sorted = posts.map(([k, p]) => [k, p, counts[k] || 0]);
-    if (st.wphase !== 'upload') sorted.sort((a, b) => b[2] - a[2]);
-    const ph = st.wphase;
-    stage.innerHTML = `<div style="display:flex;align-items:baseline;gap:16px"><h1 style="font-size:38px;margin:0">${E(st.wtitle)}</h1><span class="meta">${ph === 'upload' ? 'استقبال المشاركات' : ph === 'vote' ? 'التصويت شغّال' : 'سكّر التصويت'} · ${posts.length} مشاركة · ${Object.keys(votes).length} صوت</span></div>
-      <div class="hwall" style="margin-top:16px">${sorted.map(([k, p, c], i) => `<div class="post" ${ph === 'closed' && i === 0 ? 'style="outline:5px solid var(--gold)"' : ''}>${p.img ? `<img src="${p.img}">${p.text ? `<div class="tx" style="font-size:14px">${E(p.text)}</div>` : ''}` : `<div class="tx">${E(p.text)}</div>`}
-        <div class="meta"><span>${E(tname(p.team))}${p.cap ? ` <small style="color:var(--muted)">· ${E(p.cap)}</small>` : ''}</span><span class="cnt-like">♥ ${c}</span></div></div>`).join('')}</div>
+    if (HSORT) sorted.sort((a, b) => b[2] - a[2]); else sorted.sort((a, b) => (b[1].ts || 0) - (a[1].ts || 0));
+    const who = p => LIVE.who(S.teams[p.team] || p);
+    stage.innerHTML = `<div style="display:flex;align-items:baseline;gap:16px;flex-wrap:wrap"><h1 style="margin:0">${E(WL.t)}</h1><span class="meta">${posts.length} مشاركة · ${Object.keys(votes).length} لايك</span></div>
+      <div class="hwall" style="margin-top:16px">${sorted.map(([k, p, c], i) => `<div class="post" ${HSORT && i === 0 && c ? 'style="border-color:var(--gold);box-shadow:0 0 0 3px rgba(242,194,48,.35)"' : ''}>${p.img ? `<img src="${p.img}">${p.text ? `<div class="tx" style="font-size:14px">${E(p.text)}</div>` : ''}` : `<div class="tx">${E(p.text)}</div>`}
+        <div class="meta"><span>${who(p)}</span><span class="cnt-like">${IC('heart')}${c}</span></div><button class="pdel" data-del="${E(k)}" title="حذف المشاركة" aria-label="حذف المشاركة">${IC('trash')}</button></div>`).join('') || '<p class="meta" style="grid-column:1/-1;font-size:17px">ما فيه مشاركات لين الحين.</p>'}</div>
       <div class="ctrl"><span style="flex:1"></span>
-        ${ph === 'upload' ? `<button class="cbtn" id="next">افتح التصويت ←</button>` : ph === 'vote' ? `<button class="cbtn" id="next">سكّر وأعلن الفايز</button>` : `<button class="cbtn" id="cupit">اعتمد نقاط الكأس (3·2·1)</button>`}
-        <button class="cbtn g" id="clr">مسح الجدار</button><button class="cbtn g" id="back">جدار ثاني</button></div>`;
-    if ($('#next')) $('#next').onclick = () => setState({ wphase: ph === 'upload' ? 'vote' : 'closed' });
-    if ($('#cupit')) $('#cupit').onclick = async () => {
-      const best = []; sorted.forEach(([, p]) => { if (!best.includes(p.team)) best.push(p.team); });
-      await award(st.wall, best.slice(0, 3)); toast('انضافت نقاط الكأس'); setState({ mode: 'cup' });
-    };
-    $('#back').onclick = () => setState({ wall: null });
-    $('#clr').onclick = () => modal(`<h2 style="margin-top:0">مسح الجدار؟</h2><p>تنمسح كل المشاركات والأصوات بهذا الجدار.</p><button class="cbtn r" id="y">امسح</button> <button class="cbtn g" id="n">إلغاء</button>`, () => {
-      $('#n').onclick = closeModal; $('#y').onclick = async () => { await db.update('', { ['wall/' + st.wall]: null, ['votes/' + st.wall]: null, 'state/wphase': 'upload' }); closeModal(); };
+        <button class="cbtn" id="srt">${HSORT ? 'رتّب بالأحدث' : 'رتّب بالأعلى لايكات'}</button>
+        ${WL.kind === 'text' ? '' : '<button class="cbtn g" id="up">ارفع صورة</button><input type="file" accept="image/*" id="upf" style="display:none">'}
+        <button class="cbtn g" id="clr">امسح كل الصور</button><button class="cbtn g" id="back">مسابقة ثانية</button></div>`;
+    $('#srt').onclick = () => { HSORT = !HSORT; render(); };
+    $('#back').onclick = () => { HW = null; render(); };
+    if ($('#up')) { $('#up').onclick = () => $('#upf').click(); $('#upf').onchange = async e => { const f = e.target.files[0]; if (!f) return; toast('يرفع…'); try { await db.set('wall/' + HW + '/host' + Date.now().toString(36), { team: 'host', name: 'المدرب', ts: db.TS, img: await LIVE.shrink(f) }); toast('انرفعت'); } catch (err) { toast('ما انرفعت، جرّب مرة ثانية'); } }; }
+    stage.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { const k = b.dataset.del; modal(`<h2>حذف هالمشاركة؟</h2><p>تنحذف الصورة ولايكاتها من عند الكل.</p><button class="cbtn r" id="y">احذف</button> <button class="cbtn g" id="n">إلغاء</button>`, () => {
+      $('#n').onclick = closeModal; $('#y').onclick = async () => { const u = { ['wall/' + HW + '/' + k]: null }; Object.entries(votes).forEach(([v, t]) => { if (t === k) u['votes/' + HW + '/' + v] = null; }); await db.update('', u); closeModal(); toast('انحذفت'); }; }); });
+    $('#clr').onclick = () => modal(`<h2>مسح كل الصور؟</h2><p>تنمسح كل المشاركات واللايكات بهذي المسابقة.</p><button class="cbtn r" id="y">امسح</button> <button class="cbtn g" id="n">إلغاء</button>`, () => {
+      $('#n').onclick = closeModal; $('#y').onclick = async () => { await db.update('', { ['wall/' + HW]: null, ['votes/' + HW]: null }); closeModal(); };
     });
   }
 
   // ---------- CUP ----------
-  const EVENTS = [['draw', 'كمّل الرسمة'], ['drawai', 'رسمة Claude'], ['day1', 'مسابقة اليوم الأول'], ['exact', 'التعليمات الدقيقة'], ['battle', 'معركة البرومبت'], ['vision', 'الكويت 2035'], ['game', 'لعبة بأمر واحد'], ['agent', 'مسابقة الوكيل'], ['redteam', 'تحدي الحصن'], ['final', 'مسابقة النهائي']];
+  const EVENTS = [['draw', 'كمّل الرسمة'], ['drawai', 'رسمة Claude'], ['day1', 'اختبار اليوم الأول'], ['exact', 'الأوامر الدقيقة'], ['battle', 'معركة البرومبت'], ['vision', 'الكويت 2035'], ['agent', 'اختبار اليوم الثاني'], ['redteam', 'تحدي الحصن'], ['final', 'الأسئلة النهائية']];
   let evSel = 'redteam';
   function cup() {
     const L = LIVE.cupTotals(S.cup, S.teams), max = Math.max(1, ...L.map(t => t.pts));
-    stage.innerHTML = `<h1 style="font-size:44px;margin:0 0 10px">كأس أذكى مشارك 🏆</h1>
-      <div class="bars">${L.map((t, i) => `<div class="rowb"><span class="nm">${i + 1}. ${E(t.name)}</span><span class="bb"><i style="width:${t.pts / max * 100}%"></i></span><span class="pp">${t.pts}</span></div>`).join('')}</div>
-      <details style="margin-top:18px"><summary class="sub" style="cursor:pointer;font-size:18px">نقاط يدوية (للمسابقات اللي بدون جوال)</summary>
+    stage.innerHTML = `<div class="kick">الترتيب العام</div><h1 style="margin-bottom:16px">كأس أذكى مشارك</h1>
+      <div class="bars">${L.map((t, i) => `<div class="rowb"><span class="rk">${i + 1}</span><span class="nm">${W(t.tid)}</span><span class="bb"><i style="width:${t.pts / max * 100}%"></i></span><span class="pp">${t.pts}</span></div>`).join('')}</div>
+      ${L.length ? '' : '<p class="sub">ما فيه مشاركين لين الحين.</p>'}<details style="margin-top:22px"><summary>نقاط يدوية (للمسابقات اللي بدون جوال)</summary>
         <div style="margin-top:10px"><select class="sel" id="ev">${EVENTS.map(([k, t]) => `<option value="${k}" ${k === evSel ? 'selected' : ''}>${t}</option>`).join('')}</select></div>
-        <div class="award">${L.map(t => `<div class="tcard"><span>${E(t.name)} <small style="display:inline;color:#C9CEE6">(${(t.ev[evSel] || 0)})</small></span>${[3, 2, 1].map(n => `<button data-t="${t.tid}" data-n="${n}">${n}+</button>`).join('')}<button class="m" data-t="${t.tid}" data-n="0">0</button></div>`).join('')}</div>
+        <div class="award">${L.map(t => `<div class="tcard"><span>${W(t.tid)}<small class="num" style="display:inline;margin:0 6px">(${(t.ev[evSel] || 0)})</small></span>${[3, 2, 1].map(n => `<button data-t="${t.tid}" data-n="${n}">${n}+</button>`).join('')}<button class="m" data-t="${t.tid}" data-n="0">0</button></div>`).join('')}</div>
       </details>`;
     $('#ev').onchange = e => { evSel = e.target.value; const d = stage.querySelector('details'); render(); stage.querySelector('details').open = true; };
     stage.querySelectorAll('[data-n]').forEach(b => b.onclick = async () => {
