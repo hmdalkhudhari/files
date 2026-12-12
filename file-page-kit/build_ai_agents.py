@@ -16,8 +16,8 @@ def lab(t): return f'<div class="lab">{E_(t)}</div>'
 # ---------- comparison ----------
 CMP = [
  ('ميوز Muse (ميتا)', 'Muse (Meta)',
-  'وكيل شخصي: تكلمه بتطبيقه أو muse.ai أو واتساب. أقوى شي له إنستغرام وحساباتك بميتا. مجاني للبداية، أسعار الخليج ما أعلنت.',
-  'Personal agent in its app, muse.ai or WhatsApp. Strongest with Instagram and Meta accounts. Free to start; Gulf prices not announced.'),
+  'وكيل شخصي: تكلمه بتطبيقه أو muse.ai أو واتساب. يربط إنستغرام وحساباتك بميتا. مجاني للبداية، أسعار الخليج ما أعلنت.',
+  'Personal agent in its app, muse.ai or WhatsApp. Connects with Instagram and Meta accounts. Free to start; Gulf prices not announced.'),
  ('قروك بوت Grok Bot (xAI)', 'Grok Bot (xAI)',
   'فريق «بوتات» شغالة ٢٤/٧ على كمبيوترها الخاص، تدخل أدواتك وتشتغل بالمتصفح، وتشتغل بروتين مجدول. تطبيق مكتب وجوال. اشتراك Premium بـ٣٠$ شهرياً.',
   'A team of bots working 24/7 on their own computer: they sign into your tools, use the browser and run scheduled routines. Desktop and mobile app. Premium is $30/month.'),
@@ -50,7 +50,7 @@ GROK_P = [('من التوثيق الرسمي', [
   ('كل صباح الساعة ٨ لخّص لي إيميلاتي الجديدة بثلاث نقاط وعاجل أول، ولا ترسل شي بدون موافقتي. كررها كل يوم.', 'Every morning at 8, summarise my new email in three points with urgent first, and send nothing without my approval. Repeat it daily.'),
   ('راقب ذكر اسمي ومشروعي بالأخبار وX وReddit، وأرسل لي ملخص قصير بأيام العمل لما يكون فيه شي يستاهل. لا تنشر بالنيابة عني.', 'Watch for mentions of my name and business on news sites, X and Reddit, and send a short weekday digest when something is worth it. Never post on my behalf.')])]
 GROK_TOP = [('أهم شي: بوت له وظيفة ثابتة (مثل ترتيب الإيميل أو متابعة المنافسين) يشتغل بجدول ٢٤/٧ ويرجع لك بس لما يحتاج موافقتك.', 'Top use: a Bot with one steady job (inbox sorting, competitor watch) that runs on a schedule 24/7 and only comes back for your approval.'),
-            ('فرقه: يشتغل بفريق بوتات، ويدخل Slack وTeams ومكالمات الفيديو (على خطط الفرق).', 'What sets it apart: a team of Bots, and they join Slack, Teams and video calls (team plans).')]
+            ('فرقه: يشتغل بفريق بوتات، ويدخل Slack وTeams (خطط Team وEnterprise) ومكالمات الفيديو (Team وEnterprise وUltra).', 'What sets it apart: a team of Bots, and they join Slack, Teams (Team/Enterprise plans) and video calls (Team, Enterprise, Ultra).')]
 # ---------- dots ----------
 DOTS_S = [('افتح chatgpt.com/dots من متصفح الكمبيوتر، أو من تطبيق ChatGPT للمكتب، أو من تبويب Dot بتطبيق الجوال (مو من متصفح الجوال).', 'Open chatgpt.com/dots in a desktop browser, the ChatGPT desktop app, or the Dot tab in the mobile app (not mobile web).'),
           ('لازم ChatGPT Plus أو Pro أو Business Standard/Premium، وعمرك ١٨ فوق.', 'You need ChatGPT Plus, Pro or Business Standard/Premium, and be 18+.'),
@@ -66,7 +66,7 @@ DOTS_P = [('من أمثلة OpenAI الرسمية', [
   ('راجع تقويمي لهالأسبوع وانبهني على أي تعارض، واقترح لي أوقات أفضل. لا تغيّر شي بدون موافقتي.', 'Review my calendar for this week, flag any conflicts and suggest better times. Do not change anything without my approval.'),
   ('تابع العملاء اللي وعدتهم برد: اكتب لي قائمة بمين ينتظرني، ومسودة متابعة لكل واحد، وأنا أراجعها وأرسل.', 'Track the customers I promised a reply: list who is waiting on me with a follow-up draft for each, and I will review and send.')])]
 DOTS_TOP = [('أهم شي: مشروع طويل يكمله بين المحادثات (عرض، محتوى، متابعة عملاء) ويرجع لك بتحديثات، بذاكرة ChatGPT اللي تعرفك.', 'Top use: a longer project it carries between chats (a deck, content, customer follow-up), reporting back, with ChatGPT memory that already knows you.'),
-            ('فرقه: داخل ChatGPT نفسه، فيه حفظ تسجيل الدخول والشراء بموافقتك (حسب السوق)، والرسائل النصية للمستخدمين الأميركان بس.', 'What sets it apart: it lives inside ChatGPT; saved logins and checkout need your approval (market-dependent); texting is beta for US/Canada/Mexico Pro users only.')]
+            ('فرقه: داخل ChatGPT نفسه، يستخدم تسجيل دخول محفوظ بـ1Password أو مدير كلمات ChatGPT، والشراء بمحفظة ChatGPT Wallet بموافقتك (Plus وPro بأميركا بس). الرسائل النصية بيتا لعدد محدود من مستخدمي Pro بأميركا وكندا والمكسيك.', 'What sets it apart: it lives inside ChatGPT; it can use saved logins (1Password or ChatGPT Password Manager) and check out with ChatGPT Wallet with your approval (Plus/Pro in the US only); texting is beta for a limited number of Pro users in the US, Canada and Mexico.')]
 # ---------- Duet ----------
 DUET_S = [('تحتاج خطة Claude مدفوعة: Pro أو Max أو Ultra أو Team (مو المجانية). وإذا Team لازم المالك يشغله.', 'You need a paid Claude plan: Pro, Max, Ultra or Team (not Free). On Team an owner must turn it on.'),
           ('حمّل التطبيق من claude.com/product/claude-duet (آيفون أو أندرويد أو ماك) أو افتح claude.ai/duet.', 'Get the app from claude.com/product/claude-duet (iPhone, Android or Mac) or open claude.ai/duet.'),
@@ -80,7 +80,7 @@ DUET_P = [('من أمثلة Anthropic الرسمية', [
   ('جهز لي ملخص عن هالشركة قبل اجتماعي الساعة ٢.', 'Pull together a brief on this company before my 2 pm meeting.')]),
  ('صيغناها لك', [
   ('كل صباح أرسل لي بريف بأهم ٣ أولويات اليوم، وابدأ بمسودات الردود اللي تنتظرني. لا ترسل شي بدون موافقتي.', 'Every morning send me a brief with my top 3 priorities and start on the reply drafts waiting for me. Send nothing without my approval.'),
-  ('اقرأ تعليقات ورسائل عملائي وصنفها: استفسار، شكوى، فرصة بيع. جهز رد مقترح لكل نوع وأنا أراجعه.', 'Read my customers\' comments and messages and sort them: question, complaint, sales opportunity. Draft a suggested reply for each type for my review.')])]
+  ('اقرأ إيميلات عملائي وصنفها: استفسار، شكوى، فرصة بيع. جهز رد مقترح لكل نوع وأنا أراجعه.', 'Read my customers\' emails and sort them: question, complaint, sales opportunity. Draft a suggested reply for each type for my review.')])]
 DUET_TOP = [('أهم شي: بريف الصباح ومتابعة تطبيقاتك كل كم ساعة، والشغل الكبير يطلع ملف جاهز تعدله.', 'Top use: the morning brief and checking your apps every few hours, with bigger jobs delivered as editable files.'),
             ('فرقه: يستعمل ذاكرتك وسكيلاتك وكونكترزك وبلوجنزك من Claude. ما يشوف ملفات جهازك إلا اللي تحطه له، وما يتصل أو يرسل رسائل نصية.', 'What sets it apart: it uses your Claude memory, skills, connectors and plugins. It can\'t see your computer\'s files unless you attach them, and it doesn\'t call or text people.')]
 
