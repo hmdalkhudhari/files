@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>ट्रैफिक संकेत टेस्ट – कुवैत</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;background:#1E2A66;color:#1b1f33;min-height:100vh}
+.wrap{max-width:480px;margin:0 auto;padding:14px 14px 40px}
+.card{background:#fff;border-radius:18px;padding:16px;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+h1{font-size:22px;margin:0 0 6px;color:#1E2A66}
+.sub{color:#555;font-size:14px;margin:0 0 14px}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:15px;font-size:18px;font-weight:700;background:#F2C230;color:#1E2A66;margin-top:12px;font-family:inherit}
+.btn.alt{background:#e9ecf7;color:#1E2A66}
+.btn.dis{opacity:.4}
+.top{display:flex;justify-content:space-between;color:#fff;font-size:14px;margin-bottom:8px}
+.bar{height:8px;background:rgba(255,255,255,.25);border-radius:6px;overflow:hidden;margin-bottom:12px}
+.bar i{display:block;height:100%;background:#F2C230;width:0;transition:width .3s}
+.sign{display:flex;justify-content:center;margin:4px 0 10px}
+.sign svg{width:170px;height:170px}
+.q{text-align:center;font-weight:700;font-size:17px;margin-bottom:2px}
+.qe{text-align:center;color:#666;font-size:13px;margin-bottom:12px}
+.opt{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:2px solid #d6dbee;background:#fff;border-radius:14px;padding:11px 12px;margin-top:9px;font-family:inherit;font-size:16px;color:#1b1f33}
+.opt b.l{flex:0 0 30px;height:30px;border-radius:50%;background:#1E2A66;color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px}
+.opt span.t{display:block;line-height:1.25}
+.opt small{display:block;color:#666;font-size:13px;margin-top:2px}
+.opt.ok{border-color:#1a9c4a;background:#e4f7ea}.opt.ok b.l{background:#1a9c4a}
+.opt.no{border-color:#d62b2b;background:#fde7e7}.opt.no b.l{background:#d62b2b}
+.opt:disabled{opacity:1}
+.msg{text-align:center;font-weight:700;margin-top:12px;font-size:17px}
+.msg.g{color:#1a9c4a}.msg.r{color:#d62b2b}
+.score{font-size:54px;font-weight:800;text-align:center;color:#1E2A66;margin:4px 0}
+.pass{text-align:center;font-weight:700;font-size:17px;margin-bottom:6px}
+.rev{border-top:1px solid #e3e6f2;padding:12px 0;display:flex;gap:12px;align-items:center}
+.rev svg{width:84px;height:84px;flex:0 0 84px}
+.rev p{margin:2px 0;font-size:14px}
+.rev .w{color:#d62b2b}.rev .c{color:#1a9c4a;font-weight:700}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div id="start" class="card">
+  <h1>ट्रैफिक संकेत टेस्ट</h1>
+  <p class="sub">Traffic Signs Practice Test – Kuwait Driving Licence (Written)</p>
+  <p style="font-size:16px;line-height:1.5">कुल <b id="n"></b> सवाल। हर सवाल में एक सही जवाब चुनें (A / B / C)। जवाब चुनते ही सही/गलत दिख जाएगा। आखिर में आपकी गलतियाँ सही जवाब के साथ दिखेंगी और आप दोबारा टेस्ट दे सकते हैं।</p>
+  <button class="btn" id="go">टेस्ट शुरू करें · Start</button>
+ </div>
+
+ <div id="quiz" class="hide">
+  <div class="top"><span id="pos"></span><span id="sc"></span></div>
+  <div class="bar"><i id="bar"></i></div>
+  <div class="card">
+   <div class="sign" id="sign"></div>
+   <div class="q" id="qh"></div><div class="qe" id="qe"></div>
+   <div id="opts"></div>
+   <div class="msg" id="msg"></div>
+   <button class="btn hide" id="next">अगला · Next</button>
+  </div>
+ </div>
+
+ <div id="res" class="hide">
+  <div class="card">
+   <div class="score" id="rs"></div>
+   <div class="pass" id="rp"></div>
+   <button class="btn" id="again">पूरा टेस्ट दोबारा · Retake all</button>
+   <button class="btn alt hide" id="retryw">सिर्फ गलतियाँ दोबारा · Retry mistakes</button>
+  </div>
+  <div class="card hide" id="wrongs" style="margin-top:14px"><h1 style="font-size:19px">आपकी गलतियाँ · Your mistakes</h1><div id="wl"></div></div>
+ </div>
+</div>
+
+<script>
+/* ---------- SIGN DRAWINGS (SVG, viewBox 0 0 100 100) ---------- */
+const R='#d42a2a', K='#111';
+const svg=(b)=>`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">${b}</svg>`;
+const tri=(i)=>`<polygon points="50,9 94,87 6,87" fill="#fff" stroke="${R}" stroke-width="9" stroke-linejoin="round"/>${i}`;
+const ring=(i,f='#fff')=>`<circle cx="50" cy="50" r="42" fill="${f}" stroke="${R}" stroke-width="9"/>${i}`;
+const slash=`<line x1="22" y1="78" x2="78" y2="22" stroke="${R}" stroke-width="8"/>`;
+const car=(x,c)=>`<g transform="translate(${x},52) scale(.78)" fill="${c}"><path d="M-14,8 v-8 l5,-1 l4,-8 h10 l4,8 l5,1 v8z"/><circle cx="-8" cy="8" r="3"/><circle cx="8" cy="8" r="3"/></g>`;
+const arrowUp=(x,y1,y2,c=K)=>`<g stroke="${c}" stroke-width="5" fill="${c}"><line x1="${x}" y1="${y1}" x2="${x}" y2="${y2+6}"/><polygon points="${x-8},${y2+8} ${x+8},${y2+8} ${x},${y2-4}" stroke="none"/></g>`;
+const person=(x,y,s=1,c=K)=>`<g transform="translate(${x},${y}) scale(${s})" stroke="${c}" fill="${c}"><circle cx="0" cy="-12" r="4" stroke="none"/><line x1="0" y1="-7" x2="0" y2="6" stroke-width="3.5"/><line x1="0" y1="-3" x2="-7" y2="3" stroke-width="3"/><line x1="0" y1="-3" x2="7" y2="2" stroke-width="3"/><line x1="0" y1="6" x2="-5" y2="16" stroke-width="3"/><line x1="0" y1="6" x2="6" y2="16" stroke-width="3"/></g>`;
+const kerb=(a,b)=>{let s='';for(let i=0;i<7;i++){s+=`<polygon points="${i*15-6},60 ${i*15+9},60 ${i*15+21},34 ${i*15+6},34" fill="${i%2?b:a}"/>`}
+ return `<rect width="100" height="100" fill="#fff"/><rect x="0" y="20" width="100" height="54" fill="#e6e9f0"/><rect x="0" y="34" width="100" height="26" fill="none" stroke="#555" stroke-width="1.5"/>${s}<line x1="0" y1="68" x2="100" y2="68" stroke="#888" stroke-width="2" stroke-dasharray="7 5"/>`};
+const green=(i)=>`<rect x="14" y="8" width="72" height="84" rx="4" fill="#1a8a47" stroke="#fff" stroke-width="3"/>${i}`;
+const S={
+ noPassing: ()=>svg(ring(car(34,R)+car(68,K))),
+ noTrucks: ()=>svg(ring(`<g fill="${K}"><rect x="26" y="38" width="30" height="20"/><path d="M58,44 h10 l6,8 v6 h-16z"/><circle cx="35" cy="60" r="4"/><circle cx="66" cy="60" r="4"/></g>`+slash)),
+ noLeft: ()=>svg(ring(`<path d="M60,76 V50 H38" fill="none" stroke="${K}" stroke-width="9"/><polygon points="40,36 40,64 24,50" fill="${K}"/>`+slash)),
+ noRight: ()=>svg(ring(`<path d="M40,76 V50 H62" fill="none" stroke="${K}" stroke-width="9"/><polygon points="60,36 60,64 76,50" fill="${K}"/>`+slash)),
+ children: ()=>svg(tri(person(40,60,1.05)+person(58,62,.8))),
+ fromRight: ()=>svg(tri(`<line x1="44" y1="80" x2="44" y2="30" stroke="${K}" stroke-width="9"/><line x1="46" y1="62" x2="64" y2="44" stroke="${K}" stroke-width="6"/>`)),
+ fromLeft: ()=>svg(tri(`<line x1="56" y1="80" x2="56" y2="30" stroke="${K}" stroke-width="9"/><line x1="54" y1="62" x2="36" y2="44" stroke="${K}" stroke-width="6"/>`)),
+ rightClosed: ()=>svg(`<rect x="6" y="14" width="88" height="72" fill="#fff" stroke="${K}" stroke-width="3"/>${arrowUp(30,78,28)}${arrowUp(50,78,28)}<rect x="70" y="40" width="6" height="40" fill="${K}"/><rect x="70" y="30" width="6" height="8" fill="${R}"/>`),
+ noStopping: ()=>svg(`<circle cx="50" cy="50" r="42" fill="#1c5fc4" stroke="${R}" stroke-width="9"/><line x1="26" y1="26" x2="74" y2="74" stroke="${R}" stroke-width="9"/><line x1="74" y1="26" x2="26" y2="74" stroke="${R}" stroke-width="9"/>`),
+ dashed: ()=>svg(`<rect x="28" y="6" width="44" height="88" fill="${K}"/><line x1="50" y1="8" x2="50" y2="92" stroke="#fff" stroke-width="3" stroke-dasharray="9 7"/><line x1="33" y1="8" x2="33" y2="92" stroke="#fff" stroke-width="2"/><line x1="67" y1="8" x2="67" y2="92" stroke="#fff" stroke-width="2"/>`),
+ motorway: ()=>svg(green(`<polygon points="44,16 56,16 74,84 26,84" fill="none" stroke="#fff" stroke-width="3"/><line x1="50" y1="18" x2="50" y2="84" stroke="#fff" stroke-width="3" stroke-dasharray="8 6"/>`)),
+ endMotorway: ()=>svg(green(`<polygon points="44,16 56,16 74,84 26,84" fill="none" stroke="#fff" stroke-width="3"/><line x1="50" y1="18" x2="50" y2="84" stroke="#fff" stroke-width="3" stroke-dasharray="8 6"/><line x1="20" y1="86" x2="80" y2="14" stroke="${R}" stroke-width="7"/>`)),
+ exitRamp: ()=>svg(green(`<g fill="#fff"><polygon points="28,36 66,24 66,34 28,48"/><polygon points="28,54 66,42 66,52 28,66"/><polygon points="28,72 66,60 66,70 28,84"/></g>`)),
+ twoWay: ()=>svg(tri(`<g transform="translate(-9,0)">${arrowUp(50,76,38)}</g><g transform="rotate(180 59 57)">${arrowUp(59,76,38)}</g>`)),
+ yb: ()=>svg(kerb('#f3d21a','#111')),
+ triangle: ()=>svg(tri('')),
+ circle: ()=>svg(`<circle cx="50" cy="50" r="42" fill="#fff" stroke="${R}" stroke-width="9"/>`),
+ stop: ()=>svg(`<polygon points="31,6 69,6 94,31 94,69 69,94 31,94 6,69 6,31" fill="${R}" stroke="#fff" stroke-width="4"/><text x="50" y="60" font-size="26" font-weight="800" fill="#fff" text-anchor="middle" font-family="Arial">STOP</text>`),
+ width: ()=>svg(ring(`<polygon points="14,50 38,38 38,62" fill="${K}"/><polygon points="86,50 62,38 62,62" fill="${K}"/>`.replace(/14,50 38,38 38,62/,'24,50 44,38 44,62').replace(/86,50 62,38 62,62/,'76,50 56,38 56,62'))),
+ height: ()=>svg(ring(`<polygon points="50,22 38,42 62,42" fill="${K}"/><polygon points="50,78 38,58 62,58" fill="${K}"/>`)),
+ giveWay: ()=>svg(`<polygon points="6,12 94,12 50,90" fill="#f7d11a" stroke="${R}" stroke-width="9" stroke-linejoin="round"/>`),
+ endNarrow: ()=>svg(tri(`<path d="M42,78 V60 Q42,52 33,44 V36" fill="none" stroke="${K}" stroke-width="6"/><path d="M58,78 V60 Q58,52 67,44 V36" fill="none" stroke="${K}" stroke-width="6"/>`)),
+ narrows: ()=>svg(tri(`<path d="M34,78 Q46,54 34,32" fill="none" stroke="${K}" stroke-width="6"/><path d="M66,78 Q54,54 66,32" fill="none" stroke="${K}" stroke-width="6"/>`)),
+ curveLeft: ()=>svg(tri(`<path d="M58,80 V62 Q58,44 40,40" fill="none" stroke="${K}" stroke-width="8"/><polygon points="44,28 44,52 28,40" fill="${K}"/>`)),
+ curveRight: ()=>svg(tri(`<path d="M42,80 V62 Q42,44 60,40" fill="none" stroke="${K}" stroke-width="8"/><polygon points="56,28 56,52 72,40" fill="${K}"/>`)),
+ round: ()=>svg(tri(`<circle cx="50" cy="58" r="13" fill="none" stroke="${K}" stroke-width="5"/><polygon points="50,40 44,50 56,50" fill="${K}"/><polygon points="64,66 56,62 62,54" fill="${K}"/><polygon points="36,66 44,62 38,54" fill="${K}"/>`)),
+ winding: ()=>svg(tri(`<path d="M40,78 L60,60 L40,50 L56,36" fill="none" stroke="${K}" stroke-width="7" stroke-linejoin="round"/><polygon points="50,28 66,32 58,46" fill="${K}"/>`)),
+ excl: ()=>svg(tri(`<rect x="46" y="36" width="8" height="26" rx="2" fill="${K}"/><circle cx="50" cy="72" r="4.5" fill="${K}"/>`)),
+ noUturn: ()=>svg(ring(`<path d="M38,74 V44 a12,12 0 0 1 24,0 V58" fill="none" stroke="${K}" stroke-width="8"/><polygon points="52,56 72,56 62,72" fill="${K}"/>`+slash)),
+ noParkingP: ()=>svg(ring(`<text x="50" y="68" font-size="52" font-weight="800" text-anchor="middle" fill="${K}" font-family="Arial">P</text>`+slash)),
+ bumpy: ()=>svg(tri(`<path d="M24,76 H34 Q42,52 50,60 Q56,48 64,64 H76" fill="none" stroke="${K}" stroke-width="5"/><line x1="26" y1="80" x2="76" y2="80" stroke="${K}" stroke-width="4"/>`)),
+ pedAhead: ()=>svg(tri(`<g stroke="${K}" stroke-width="3"><line x1="30" y1="78" x2="36" y2="62"/><line x1="40" y1="78" x2="46" y2="62"/><line x1="50" y1="78" x2="56" y2="62"/><line x1="60" y1="78" x2="66" y2="62"/></g>`+person(50,48,.95))),
+ pedSignal: ()=>svg(`<rect x="22" y="6" width="56" height="88" rx="5" fill="#111" stroke="#555" stroke-width="2"/><rect x="28" y="12" width="44" height="34" fill="#1a1a1a"/>${person(50,72,1.5,'#26d65c')}`),
+ noEntry: ()=>svg(`<circle cx="50" cy="50" r="44" fill="${R}"/><rect x="24" y="42" width="52" height="16" fill="#fff"/>`),
+ noThrough: ()=>svg(`<rect x="12" y="8" width="76" height="84" rx="10" fill="#1c4aa8" stroke="#fff" stroke-width="3"/><rect x="28" y="22" width="44" height="10" fill="${R}"/><rect x="45" y="32" width="10" height="48" fill="#fff"/>`),
+ kTaxi: ()=>svg(kerb('#f3d21a','#fff')),
+ kPark: ()=>svg(kerb('#111','#fff')),
+ kFire: ()=>svg(kerb('#d42a2a','#fff')),
+ kAmb: ()=>svg(kerb('#1a9c4a','#fff')),
+ kBus: ()=>svg(kerb('#2a8de0','#fff')),
+ none: ()=>''
+};
+
+/* ---------- QUESTIONS ---------- */
+// o: [hindi, english]; a: correct index
+const W='यह संकेत क्या दर्शाता है?', WE='What does this sign mean?';
+const o=(h,e)=>[h,e];
+const NL=o('बाएं मुड़ना मना है','No Left Turn'), NT=o('ट्रक प्रतिबंधित','No Trucks'), NP=o('ओवरटेक करना मना है','No Passing'), NR=o('दाएं मुड़ना मना है','No Right Turn');
+const Q=[
+ {s:'noPassing',o:[NL,NT,NP],a:2},
+ {s:'noTrucks',o:[NL,NT,NP],a:1},
+ {s:'noLeft',o:[NL,o('बाईं ओर से यातायात','Traffic from Left'),o('पहले बाएं फिर दाएं मोड़','Left then Right Curve')],a:0},
+ {s:'noRight',o:[NR,o('पहले बाएं फिर दाएं मोड़','Left then Right Curve'),o('बाईं ओर से यातायात','Traffic from Left')],a:0},
+ {s:'children',o:[o('पैदल यात्री','Pedestrians'),o('ओवरटेक की अनुमति नहीं','Passing Not Permitted'),o('बच्चे खेल रहे हैं','Children Playing')],a:2},
+ {s:'fromRight',o:[o('दाईं ओर से यातायात','Traffic from Right'),o('यू-टर्न','U-Turn'),o('पहले बाएं फिर दाएं मोड़','Left then Right Curve')],a:0},
+ {s:'fromLeft',o:[o('बाईं ओर से यातायात','Traffic from Left'),o('तीखी ढलान','Steep Downgrade'),o('यू-टर्न','U-Turn')],a:0},
+ {s:'rightClosed',o:[o('बिजली का खतरा','Electrical Danger'),o('आगे चौराहा','Intersection Ahead'),o('दाईं लेन बंद','Right Lane Closed')],a:2},
+ {s:'noStopping',o:[o('विश्राम क्षेत्र','Rest Area'),o('ओवरटेक की अनुमति नहीं','Passing Not Permitted'),o('रुकना या पार्क करना मना है','No Stopping or Parking')],a:2},
+ {s:'dashed',o:[o('ओवरटेक की अनुमति नहीं','No Passing Permitted'),o('दोनों तरफ ओवरटेक की अनुमति','Passing Both Side'),o('जिस तरफ टूटी (dashed) रेखा हो, उसी तरफ ओवरटेक की अनुमति','Passing permitted for the side with the broken line')],a:2},
+ {s:'motorway',o:[o('ओवरटेक की अनुमति नहीं','Passing Not Permitted'),o('रुकना / पार्किंग मना','Not Stopping / Parking'),o('मोटरवे','Motor Way')],a:2},
+ {s:'endMotorway',o:[o('गति धीमी करें, सावधानी से चलें','Slow Down – Proceed with Care'),o('मोटरवे समाप्त','End of Motorway'),o('विश्राम क्षेत्र','Rest Area')],a:1},
+ {s:'exitRamp',o:[o('निकास रैंप 300 मीटर आगे','300 M to Exit Ramp'),o('निकास रैंप 200 मीटर आगे','200 M to Exit Ramp'),o('निकास रैंप 100 मीटर आगे','100 M to Exit Ramp')],a:0},
+ {s:'twoWay',o:[o('फिसलन भरी सड़क','Slippery Road'),o('दोनों तरफ का यातायात','Two-way Traffic'),o('हवाई अड्डे का रनवे','Airport Runway')],a:1},
+ {s:'yb',o:[o('बस रुकना मना','No Bus Stopping'),o('पार्किंग मना','No Parking'),o('टैक्सी स्टैंड','Taxi Stop')],a:1,q:['किनारे (kerb) के इस रंग का क्या अर्थ है?','What does this kerb colour mean?']},
+ {s:'triangle',o:[o('त्रिकोण का संकेत सावधानी की चेतावनी है और आगे खतरे की सूचना देता है','A triangle warns us to take caution and advises of the hazard ahead'),o('उल्टा त्रिकोण = रास्ता दें (दूसरों के यातायात को जाने दें)','The inverted triangle means yield – give way to traffic')],a:0,q:['इस संकेत के बारे में सही कथन कौन सा है?','Which statement about this sign is correct?']},
+ {s:'circle',o:[o('सभी लाल घेरे (खाली या ठोस) का अर्थ है "निषेध / मना है"','All red circles and solid red circles mean prohibited'),o('उल्टा त्रिकोण = रास्ता दें','The inverted triangle means yield – give way to traffic')],a:0,q:['लाल घेरे वाले संकेत के बारे में सही कथन कौन सा है?','Which statement about red-circle signs is correct?']},
+ {s:'stop',o:[o('अष्टकोण (8 भुजा) वाला संकेत = रुकें (STOP)','The octagonal (eight-sided) sign means STOP'),o('यह संकेत निषेध की समाप्ति दर्शाता है','This sign means end of prohibition')],a:0,q:['इस अष्टकोण संकेत के बारे में सही कथन कौन सा है?','Which statement about this octagon sign is correct?']},
+ {s:'width',o:[o('सावधानी से आगे बढ़ें','Proceed with care'),o('चौड़ाई सीमा','Width Limit'),o('ऊंचाई सीमा','Height Limit')],a:1},
+ {s:'height',o:[o('ऊंचाई सीमा','Height Limit'),o('सावधानी से आगे बढ़ें','Proceed with care'),o('चौड़ाई सीमा','Width Limit')],a:0},
+ {s:'noPassing',o:[o('ओवरटेक करना मना है','No Passing'),o('पुलिस','Police'),o('सभी वाहन प्रतिबंधित','No Vehicles Allowed')],a:0,dup:1},
+ {s:'giveWay',o:[o('रास्ता दें','Give a Way'),o('आगे गोल चक्कर','Circle Ahead'),o('गति कम करें','Decrease Speed')],a:0},
+ {s:'endNarrow',o:[o('रास्ता दें','Give a Way'),o('डिवाइडेड रोड समाप्त','End of Divided Road'),o('संकरी सड़क समाप्त','End of Narrow Road')],a:2},
+ {s:'curveLeft',o:[o('दाईं ओर से यातायात','Traffic from the right'),o('बाईं ओर से यातायात','Traffic from Left'),o('बाईं ओर मुड़ा हुआ रास्ता','Curved to Left')],a:2},
+ {s:'curveRight',o:[o('बाईं ओर से यातायात','Traffic from Left'),o('दाईं ओर मुड़ा हुआ रास्ता','Curved to Right'),o('दाईं ओर से यातायात','Traffic from the right')],a:1},
+ {s:'narrows',o:[o('संकरी सड़क','Road Narrows'),o('डिवाइडेड रोड समाप्त','End of the Divided Road'),o('दो तरफ का यातायात','Two way traffic')],a:0},
+ {s:'round',o:[o('गोल चक्कर (Roundabout)','A Round about'),o('गति कम करें','Decrease speed'),o('रुकें और रास्ता दें','Stop and yield')],a:0},
+ {s:'winding',o:[o('संकरी सड़क','Road Narrows'),o('खतरनाक सड़क','Danger Road'),o('संकरी सड़क','Road Narrows')],a:1,fix:1},
+ {s:'excl',o:[o('रास्ता दें','Give a way'),o('सावधानी से आगे बढ़ें','Proceed with care'),o('सड़क समाप्त','Road End')],a:1},
+ {s:'noUturn',o:[o('संकरी सड़क','Road Narrows'),o('यू-टर्न मना है','No U Turn'),o('रुकें और रास्ता दें','Stop and Yield')],a:1},
+ {s:'noParkingP',o:[o('आगे ट्रैफिक लाइट','Traffic Light ahead'),o('सावधानी से','With Care'),o('पार्किंग मना है','No Parking')],a:2},
+ {s:'bumpy',o:[o('उबड़-खाबड़ सड़क','Bumpy Road'),o('सावधानी से आगे बढ़ें','Proceed with care'),o('तीखी ढलान','Steep Downgrade')],a:0},
+ {s:'pedAhead',o:[o('बजरी / पथरीली सड़क','Gravel / Rock Road'),o('बच्चे खेल रहे हैं','Children Playing'),o('आगे पैदल यात्री','Pedestrians ahead')],a:2},
+ {s:'pedSignal',o:[o('वाहन प्रतिबंधित','No Vehicles Allowed'),o('पैदल यात्रियों को रास्ता मिलेगा (राइट ऑफ वे)','Pedestrians have the right of way'),o('बच्चे खेल रहे हैं','Children Playing')],a:1},
+ {s:'noEntry',o:[o('ओवरटेक करना मना है','No Passing'),o('प्रवेश निषेध','No Entry'),o('रुकें','Stop')],a:1},
+ {s:'noThrough',o:[o('आगे रास्ता बंद (नो थ्रू रोड)','No Through Road'),o('अस्पताल','Hospital'),o('रास्ता दें','Give a way')],a:0},
+ {s:'none',o:[o('बाएं','Left'),o('पीछे','Back'),o('दाएं','Right'),o('कोई प्राथमिकता नहीं','No Priority')],a:2,q:['टी-जंक्शन (T-Junction) पर किस तरफ से आने वाली कार को प्राथमिकता (priority) है?','Priority in the T-Junction: the car comes from the …?']},
+ {s:'none',o:[o('बाएं','Left'),o('पीछे','Back'),o('दाएं','Right'),o('कोई प्राथमिकता नहीं','No Priority')],a:0,q:['गोल चक्कर (Roundabout) में किस तरफ से आने वाली कार को प्राथमिकता है?','Priority in the roundabout: the car comes from the …?']},
+ {s:'none',o:[o('ओवरटेक की अनुमति है','Overtaking allowed'),o('चेतावनी रेखाएं','Warning Lines'),o('पैदल यात्री','Pedestrian'),o('ओवरटेक मना है','Overtaking Prohibited')],a:3,q:['दो-तरफा सड़क को बांटने वाली लगातार (solid) रेखाओं का अर्थ है …','Continuous lines dividing a two-way road mean …']},
+ {s:'none',o:[o('सिर्फ दमकल की गाड़ी','Fire car only'),o('सिर्फ आपातकालीन वाहन','Emergency only'),o('सिर्फ ट्रक','Trucks only'),o('सभी वाहन','All vehicles')],a:1,q:['शोल्डर लेन (सड़क का किनारा) में किसे चलने की अनुमति है?','Using the shoulder lane is allowed for …?']},
+];
+// kerb colour questions
+const KO={kTaxi:o('टैक्सी स्टैंड','Taxi Stop'),yb:o('पार्किंग मना','No Parking'),kPark:o('पार्किंग (अनुमति)','Parking'),kFire:o('फायर (दमकल) के लिए रुकना','Fire Stopping'),kAmb:o('एम्बुलेंस के लिए रुकना','Ambulance Stopping'),kBus:o('बस के लिए रुकना','Bus Stopping')};
+const KQ=['kTaxi','kPark','kFire','kAmb','kBus'];
+const kerbOpts={kTaxi:['kTaxi','yb','kPark'],kPark:['kBus','kPark','kFire'],kFire:['kFire','kAmb','kTaxi'],kAmb:['kPark','kAmb','kBus'],kBus:['kBus','yb','kFire']};
+KQ.forEach(k=>Q.push({s:k,o:kerbOpts[k].map(x=>KO[x]),a:kerbOpts[k].indexOf(k),q:['किनारे (kerb) के इस रंग का क्या अर्थ है?','What does this kerb colour mean?']}));
+Q.forEach((x,i)=>{x.id=i; if(x.fix){x.o[0]=o('संकरी सड़क (Road Narrows)','Road Narrows');x.o[2]=o('दो तरफ का यातायात','Two way traffic');}});
+// remove accidental duplicate "No Passing" (2-car) already asked earlier with different options
+const QS=Q.filter(x=>!x.dup);
+
+/* ---------- APP ---------- */
+const $=id=>document.getElementById(id);
+const L='ABCD';
+let list=[],idx=0,score=0,wrong=[],locked=false;
+$('n').textContent=QS.length;
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function show(id){['start','quiz','res'].forEach(x=>$(x).classList.toggle('hide',x!==id));window.scrollTo(0,0)}
+function begin(qs){list=shuffle(qs);idx=0;score=0;wrong=[];show('quiz');render()}
+function render(){
+ const q=list[idx];locked=false;
+ $('pos').textContent=`सवाल ${idx+1} / ${list.length}`;$('sc').textContent=`सही: ${score}`;
+ $('bar').style.width=(idx/list.length*100)+'%';
+ $('sign').innerHTML=S[q.s]();$('sign').style.display=q.s==='none'?'none':'flex';
+ $('qh').textContent=q.q?q.q[0]:W;$('qe').textContent=q.q?q.q[1]:WE;
+ $('opts').innerHTML='';$('msg').textContent='';$('msg').className='msg';$('next').classList.add('hide');
+ q.o.forEach((op,i)=>{const b=document.createElement('button');b.className='opt';
+  b.innerHTML=`<b class="l">${L[i]}</b><span class="t">${op[0]}<small>${op[1]}</small></span>`;
+  b.onclick=()=>pick(i);$('opts').appendChild(b)});
+}
+function pick(i){
+ if(locked)return;locked=true;const q=list[idx];const bs=$('opts').children;
+ for(const b of bs)b.disabled=true;
+ bs[q.a].classList.add('ok');
+ if(i===q.a){score++;$('msg').textContent='✔ सही जवाब! · Correct';$('msg').classList.add('g')}
+ else{bs[i].classList.add('no');wrong.push({q,i});$('msg').textContent='✘ गलत · Wrong';$('msg').classList.add('r')}
+ $('sc').textContent=`सही: ${score}`;
+ $('next').textContent=idx===list.length-1?'नतीजा देखें · Result':'अगला · Next';$('next').classList.remove('hide');
+ $('next').scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+$('next').onclick=()=>{idx++;if(idx>=list.length)finish();else render()};
+function finish(){
+ show('res');const t=list.length,p=Math.round(score/t*100);
+ $('rs').textContent=`${score} / ${t}`;
+ $('rp').textContent=wrong.length?`${p}% — ${wrong.length} गलतियाँ · mistakes`:'🎉 सब सही! Perfect!';
+ $('retryw').classList.toggle('hide',!wrong.length);
+ $('wrongs').classList.toggle('hide',!wrong.length);
+ $('wl').innerHTML=wrong.map(w=>{const q=w.q;return `<div class="rev">${q.s==='none'?'':S[q.s]()}<div><p><b>${q.q?q.q[0]:W}</b></p><p class="w">✘ ${q.o[w.i][0]} <small>(${q.o[w.i][1]})</small></p><p class="c">✔ ${q.o[q.a][0]} <small>(${q.o[q.a][1]})</small></p></div></div>`}).join('');
+ $('bar').style.width='100%';
+}
+$('go').onclick=()=>begin(QS);
+$('again').onclick=()=>begin(QS);
+$('retryw').onclick=()=>begin(wrong.map(w=>w.q));
+</script>
+</body>
+</html>
