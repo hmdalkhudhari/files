@@ -8,11 +8,19 @@ E_ = html.escape
 FILES = json.load(open(H/'library.json', encoding='utf8'))
 cats = ['الكل'] + list(dict.fromkeys(f['cat'] for f in FILES))
 cnt = {c: (len(FILES) if c == 'الكل' else sum(1 for f in FILES if f['cat'] == c)) for c in cats}
+def logos(f):
+    if f['slug'] == 'ai-agents-prompts': ks = ['muse', 'grok', 'chatgpt', 'claude']
+    elif 'muse' in f['slug']: ks = ['muse']
+    elif f['cat'] == 'ChatGPT' or 'ChatGPT' in f['title']: ks = ['chatgpt']
+    elif f['cat'] == 'Claude' or 'Claude' in f['title'] or 'claude' in f['slug']: ks = ['claude']
+    else: ks = []
+    return ''.join(f'<img src="logos/{k}.svg" alt="" width="22" height="22" style="vertical-align:middle;margin-inline-end:4px;border-radius:5px">' for k in ks)
+def card(f): return f'<li data-c="{E_(f["cat"])}" data-s="{E_(f["title"]+" "+f["desc"])}"><a class="hc" href="../{f["slug"]}/"><div class="card"><span class="tg">{logos(f)}{E_(f["cat"])}{" · جديد" if f.get("new") else ""}{(" · " + B.AR(int(f["date"][8:])) + "/" + B.AR(int(f["date"][5:7]))) if f.get("date") else ""}</span><b>{E_(f["title"])}</b><span class="d">{E_(f["desc"])}</span></div></a></li>'
+NEW = [f for f in FILES if f.get('date')]
 body = ('<p class="lead" style="margin-top:22px">كل الملفات اللي نرسلها للناس بمكان واحد. ابحث أو اختر قسم. أي ملف جديد ينضاف هنا.</p>'
  '<input class="hubq" id="hq" type="search" placeholder="ابحث · Search" autocomplete="off">'
  '<div class="chp" id="chp">' + ''.join(f'<button type="button" class="{"on" if c=="الكل" else ""}" data-c="{E_(c)}">{E_(c)} ({B.AR(cnt[c])})</button>' for c in cats) + '</div>'
- '<ul id="hl">' + ''.join(
-   f'<li data-c="{E_(f["cat"])}" data-s="{E_(f["title"]+" "+f["desc"])}"><a class="hc" href="../{f["slug"]}/"><div class="card"><span class="tg">{E_(f["cat"])}{" · جديد" if f.get("new") else ""}</span><b>{E_(f["title"])}</b><span class="d">{E_(f["desc"])}</span></div></a></li>' for f in FILES) + '</ul>'
+ + ('<h2 style="margin:18px 0 8px">🔥 الجديد</h2><ul class="hlnew" style="list-style:none;padding:0;margin:0 0 14px">' + ''.join(card(f) for f in NEW) + '</ul><h2 style="margin:8px 0">كل الملفات</h2>' if NEW else '') + '<ul id="hl">' + ''.join(card(f) for f in FILES) + '</ul>'
  '<script>(function(){var c="الكل",q="",li=[].slice.call(document.querySelectorAll("#hl li"));function ap(){li.forEach(function(x){x.hidden=!((c=="الكل"||x.dataset.c==c)&&(!q||x.dataset.s.toLowerCase().indexOf(q)>-1))})}'
  'document.getElementById("hq").oninput=function(){q=this.value.trim().toLowerCase();ap()};document.querySelectorAll("#chp button").forEach(function(b){b.onclick=function(){c=b.dataset.c;document.querySelectorAll("#chp button").forEach(function(z){z.classList.toggle("on",z===b)});ap()}})})()</script>')
 pg = B.page('مكتبة الملفات المجانية', 'ملفات مجانية', '<em>مكتبة الملفات المجانية</em>', 'كل أوامرنا وأدواتنا الجاهزة بمكان واحد.', [], body,
