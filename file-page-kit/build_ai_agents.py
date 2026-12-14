@@ -9,7 +9,7 @@ ROOT = pathlib.Path(__file__).parent.parent
 AR = B.AR
 LOGO = {'muse':'muse','grok':'grok','dots':'chatgpt','duet':'claude'}
 def lg(k, sz=34): return f'<img src="logos/{LOGO[k]}.svg" alt="" width="{sz}" height="{sz}" style="vertical-align:middle;margin-inline-end:8px;border-radius:8px">'
-def sec(i, title, inner, logo=''): return f'<section id="s{i}"><h2>{lg(logo) if logo else ""}{AR(i)}. {E_(title)}</h2><div class="card">{inner}</div></section>'
+def sec(i, title, inner, logo=''): return f'<section id="s{i}"><h2>{lg(logo) if logo else ""}{(AR(i)+'. ') if i else ''}{E_(title)}</h2><div class="card">{inner}</div></section>'
 def go(url, txt): return f'<a class="go" href="{E_(url)}" target="_blank" rel="noopener">{E_(txt)}</a>'
 def short(t): return B.pbox(t).replace('class="pr"','class="pr open"').split('<button class="mo"')[0]
 def bi(a, e): return f'<div class="stp" style="grid-template-columns:minmax(0,1fr) 1px minmax(0,1fr)"><span class="a">{E_(a)}</span><i></i><span class="e" dir="ltr">{E_(e)}</span></div>'
@@ -86,6 +86,10 @@ DUET_P = [('من أمثلة Anthropic الرسمية', [
 DUET_TOP = [('أهم شي: بريف الصباح ومتابعة تطبيقاتك كل كم ساعة، والشغل الكبير يطلع ملف جاهز تعدله.', 'Top use: the morning brief and checking your apps every few hours, with bigger jobs delivered as editable files.'),
             ('فرقه: يستعمل ذاكرتك وسكيلاتك وكونكترزك وبلوجنزك من Claude. ما يشوف ملفات جهازك إلا اللي تحطه له، وما يتصل أو يرسل رسائل نصية.', 'What sets it apart: it uses your Claude memory, skills, connectors and plugins. It can\'t see your computer\'s files unless you attach them, and it doesn\'t call or text people.')]
 
+PICK = [('muse','شغلك إنستغرام وحساباتك بميتا؟ خذ ميوز Muse.','Your work is Instagram and Meta accounts? Take Muse.'),
+ ('grok','تبي بوتات تشتغل عنك ٢٤ ساعة بروتين مجدول؟ خذ قروك بوت Grok Bot.','Want Bots working 24/7 on a schedule? Take Grok Bot.'),
+ ('dots','مشترك ChatGPT Plus أو Pro؟ خذ دوت dots، موجود عندك.','On ChatGPT Plus or Pro? Take dots, you already have it.'),
+ ('duet','مشترك Claude مدفوع وتبي بريف كل صباح وملفات جاهزة؟ خذ دويت Claude Duet.','On a paid Claude plan and want a morning brief and ready files? Take Claude Duet.')]
 def prompts(groups):
     return ''.join(lab(t) + ''.join(short(a + '\n' + e) for a, e in rows) for t, rows in groups)
 def tool(i, logo, name, top, steps_rows, groups, link_txt, link_url, price_ar, price_en):
@@ -93,6 +97,7 @@ def tool(i, logo, name, top, steps_rows, groups, link_txt, link_url, price_ar, p
     return sec(i, name, inner, logo)
 body = (
  '<p class="lead" style="margin-top:22px">أربع أدوات AI «وكلاء» تشتغل عنك: ميوز، قروك بوت، دوت، دويت. هنا الفرق والأسعار والإعداد وأهم شي كل واحد، ومكتبة أوامر جاهزة بالنسخ.</p><p style="text-align:center;margin:6px 0 0">' + ''.join(lg(k, 52) for k in ('muse','grok','dots','duet')) + '</p>'
+ + sec(0, 'أي وحدة تناسبك؟', ''.join(f'<div class="lab">{lg(k, 26)}</div>' + bi(a, e) for k, a, e in PICK))
  + sec(1, 'الفرق بينهم باختصار', ''.join(f'<div class="lab">{lg(k, 26)}{E_(a)} · {E_(b)}</div>' + bi(c, d) for k, a, b, c, d in CMP) + ''.join(bi(a, e) for a, e in SAME))
  + sec(2, 'ميوز Muse', ''.join(bi(a, e) for a, e in MUSE_TOP) + bi('السعر: مجاني للبداية وفيه خطط مدفوعة. أسعار الخليج ما أعلنتها ميتا للحين.', 'Price: free to start with paid plans; Meta has not announced Gulf prices yet.') + go('https://hmdalkhudhari.github.io/files/muse-instagram/', 'دليل ميوز الكامل: ١٢ أمر وبرومبتين ←') + go('https://muse.ai/', 'الموقع الرسمي muse.ai ←'), 'muse')
  + tool(3, 'grok', 'قروك بوت Grok Bot', GROK_TOP, GROK_S, GROK_P, 'صفحة Grok Bot الرسمية ←', 'https://x.ai/bot', 'السعر: Premium ٣٠$ شهرياً (فيه Grok Bot وكمبيوتره وروتينات)، Super ١٠٠$، Ultra ٢٠٠$. خطط Team فيها بوتات مشتركة واجتماعات.', 'Price: Premium $30/month (Grok Bot, its own computer, routines), Super $100, Ultra $200. Team plans add shared Bots and meetings.')
@@ -102,7 +107,7 @@ body = (
      ('ابدأ بمهمة وحدة صغيرة (إيميل أو تقويم)، وخلي الموافقة شغالة على كل إرسال أو دفع.', 'Start with one small task (email or calendar) and keep approvals on for anything that sends or pays.'),
      ('هذي الأدوات تقرا إيميلات وصفحات ناس ثانية، فلا تعطيها صلاحية على شي مو لازم.', 'These tools read other people\'s emails and web pages, so don\'t give access to anything you don\'t need to.'),
      ('برومبتاتنا «صيغناها لك» مجرد بداية: عدّلها على شغلك.', 'The prompts marked «our own» are starters: adapt them to your work.')])))
-sects = [('s1', '١. الفرق'), ('s2', '٢. ميوز'), ('s3', '٣. قروك بوت'), ('s4', '٤. دوت'), ('s5', '٥. دويت'), ('s6', '٦. قبل ما تبدأ')]
+sects = [('s0', 'أي وحدة تناسبك؟'), ('s1', '١. الفرق'), ('s2', '٢. ميوز'), ('s3', '٣. قروك بوت'), ('s4', '٤. دوت'), ('s5', '٥. دويت'), ('s6', '٦. قبل ما تبدأ')]
 pg = B.page('أوامر وكلاء AI: ميوز وقروك بوت ودوت ودويت', 'ملف مجاني', 'أربع أدوات <em>تشتغل عنك</em>: الفرق والأوامر',
             'ميوز، قروك بوت، دوت، دويت: شنو كل واحد، كم سعره، شلون تبدأ، ومكتبة أوامر.', sects, body,
             'المصادر الرسمية: x.ai/bot وdocs.x.ai (Grok Bot)، help.openai.com وopenai.com (dots)، support.claude.com (Claude Duet)، about.fb.com وmuse.ai (Muse). تأكدنا منها ١٢ ديسمبر ٢٠٢٦، والأسعار والمزايا تتغير. © حمد الخضري @hmdalkhudhari',
