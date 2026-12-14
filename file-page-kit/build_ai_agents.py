@@ -7,7 +7,9 @@ import build2 as B
 E_ = html.escape
 ROOT = pathlib.Path(__file__).parent.parent
 AR = B.AR
-def sec(i, title, inner): return f'<section id="s{i}"><h2>{AR(i)}. {E_(title)}</h2><div class="card">{inner}</div></section>'
+LOGO = {'muse':'muse','grok':'grok','dots':'chatgpt','duet':'claude'}
+def lg(k, sz=34): return f'<img src="logos/{LOGO[k]}.svg" alt="" width="{sz}" height="{sz}" style="vertical-align:middle;margin-inline-end:8px;border-radius:8px">'
+def sec(i, title, inner, logo=''): return f'<section id="s{i}"><h2>{lg(logo) if logo else ""}{AR(i)}. {E_(title)}</h2><div class="card">{inner}</div></section>'
 def go(url, txt): return f'<a class="go" href="{E_(url)}" target="_blank" rel="noopener">{E_(txt)}</a>'
 def short(t): return B.pbox(t).replace('class="pr"','class="pr open"').split('<button class="mo"')[0]
 def bi(a, e): return f'<div class="stp" style="grid-template-columns:minmax(0,1fr) 1px minmax(0,1fr)"><span class="a">{E_(a)}</span><i></i><span class="e" dir="ltr">{E_(e)}</span></div>'
@@ -15,16 +17,16 @@ def lab(t): return f'<div class="lab">{E_(t)}</div>'
 
 # ---------- comparison ----------
 CMP = [
- ('ميوز Muse (ميتا)', 'Muse (Meta)',
+ ('muse', 'ميوز Muse (ميتا)', 'Muse (Meta)',
   'وكيل شخصي: تكلمه بتطبيقه أو muse.ai أو واتساب. يربط إنستغرام وحساباتك بميتا. مجاني للبداية، أسعار الخليج ما أعلنت.',
   'Personal agent in its app, muse.ai or WhatsApp. Connects with Instagram and Meta accounts. Free to start; Gulf prices not announced.'),
- ('قروك بوت Grok Bot (xAI)', 'Grok Bot (xAI)',
+ ('grok', 'قروك بوت Grok Bot (xAI)', 'Grok Bot (xAI)',
   'فريق «بوتات» شغالة ٢٤/٧ على كمبيوترها الخاص، تدخل أدواتك وتشتغل بالمتصفح، وتشتغل بروتين مجدول. تطبيق مكتب وجوال. اشتراك Premium بـ٣٠$ شهرياً.',
   'A team of bots working 24/7 on their own computer: they sign into your tools, use the browser and run scheduled routines. Desktop and mobile app. Premium is $30/month.'),
- ('دوت dots (OpenAI)', 'dots (OpenAI, inside ChatGPT)',
+ ('dots', 'دوت dots (OpenAI)', 'dots (OpenAI, inside ChatGPT)',
   'مساعد استباقي داخل ChatGPT له كمبيوتر سحابي، يكمل شغلك بين المحادثات ويطلع لك بتحديثات. مضمّن مع Plus وPro وBusiness.',
   'A proactive assistant inside ChatGPT with its own cloud computer; keeps working between chats and reaches out with updates. Included with Plus, Pro and Business.'),
- ('دويت Claude Duet (Anthropic)', 'Claude Duet (Anthropic)',
+ ('duet', 'دويت Claude Duet (Anthropic)', 'Claude Duet (Anthropic)',
   'مساعد يشتغل على حساب Claude: ذاكرتك وسكيلاتك وكونكترزك موجودة من أول رسالة. بريف كل صباح، وشغل أكبر يطلع ملفات بتبويب Make. بدون سعر إضافي مع Pro وMax وUltra وTeam. الكويت بقائمة الدول المدعومة.',
   'Works on your Claude account: your memory, skills and connectors are there from the first message. Morning brief; bigger jobs land as files in the Make tab. No extra cost on Pro, Max, Ultra, Team. Kuwait is on the supported list.')]
 SAME = [('الأربعة: شغل فعلي مو بس جواب، وكل واحد يطلب موافقتك قبل الأشياء المهمة مثل إرسال إيميل أو دفع.',
@@ -86,16 +88,16 @@ DUET_TOP = [('أهم شي: بريف الصباح ومتابعة تطبيقاتك
 
 def prompts(groups):
     return ''.join(lab(t) + ''.join(short(a + '\n' + e) for a, e in rows) for t, rows in groups)
-def tool(i, name, top, steps_rows, groups, link_txt, link_url, price_ar, price_en):
+def tool(i, logo, name, top, steps_rows, groups, link_txt, link_url, price_ar, price_en):
     inner = ''.join(bi(a, e) for a, e in top) + bi(price_ar, price_en) + lab('الإعداد · Setup') + B.steps(steps_rows) + lab('مكتبة الأوامر · Prompt library') + prompts(groups) + go(link_url, link_txt)
-    return sec(i, name, inner)
+    return sec(i, name, inner, logo)
 body = (
- '<p class="lead" style="margin-top:22px">أربع أدوات AI «وكلاء» تشتغل عنك: ميوز، قروك بوت، دوت، دويت. هنا الفرق والأسعار والإعداد وأهم شي كل واحد، ومكتبة أوامر جاهزة بالنسخ.</p>'
- + sec(1, 'الفرق بينهم باختصار', ''.join(f'<div class="lab">{E_(a)} · {E_(b)}</div>' + bi(c, d) for a, b, c, d in CMP) + ''.join(bi(a, e) for a, e in SAME))
- + sec(2, 'ميوز Muse', ''.join(bi(a, e) for a, e in MUSE_TOP) + bi('السعر: مجاني للبداية وفيه خطط مدفوعة. أسعار الخليج ما أعلنتها ميتا للحين.', 'Price: free to start with paid plans; Meta has not announced Gulf prices yet.') + go('https://hmdalkhudhari.github.io/files/muse-instagram/', 'دليل ميوز الكامل: ١٢ أمر وبرومبتين ←') + go('https://muse.ai/', 'الموقع الرسمي muse.ai ←'))
- + tool(3, 'قروك بوت Grok Bot', GROK_TOP, GROK_S, GROK_P, 'صفحة Grok Bot الرسمية ←', 'https://x.ai/bot', 'السعر: Premium ٣٠$ شهرياً (فيه Grok Bot وكمبيوتره وروتينات)، Super ١٠٠$، Ultra ٢٠٠$. خطط Team فيها بوتات مشتركة واجتماعات.', 'Price: Premium $30/month (Grok Bot, its own computer, routines), Super $100, Ultra $200. Team plans add shared Bots and meetings.')
- + tool(4, 'دوت dots (OpenAI)', DOTS_TOP, DOTS_S, DOTS_P, 'شرح OpenAI الرسمي للـdot ←', 'https://help.openai.com/en/articles/20001530-getting-started-with-your-dot', 'السعر: مضمّن مع ChatGPT Plus وPro وBusiness (Standard وPremium). حد يومي لشغل الـdot وممكن ينزل مستقبلاً.', 'Price: included with ChatGPT Plus, Pro and Business (Standard, Premium). There is a daily work limit that may go down later.')
- + tool(5, 'دويت Claude Duet', DUET_TOP, DUET_S, DUET_P, 'شرح Claude Duet الرسمي ←', 'https://support.claude.com/en/articles/17631495-get-started-with-claude-duet', 'السعر: بدون سعر إضافي مع Pro وMax وUltra وTeam، ويحسب من حدود خطتك الأسبوعية. الشغل الكبير يستهلك أكثر.', 'Price: no extra cost on Pro, Max, Ultra, Team; it counts against your plan\'s weekly limits and bigger jobs use more.')
+ '<p class="lead" style="margin-top:22px">أربع أدوات AI «وكلاء» تشتغل عنك: ميوز، قروك بوت، دوت، دويت. هنا الفرق والأسعار والإعداد وأهم شي كل واحد، ومكتبة أوامر جاهزة بالنسخ.</p><p style="text-align:center;margin:6px 0 0">' + ''.join(lg(k, 52) for k in ('muse','grok','dots','duet')) + '</p>'
+ + sec(1, 'الفرق بينهم باختصار', ''.join(f'<div class="lab">{lg(k, 26)}{E_(a)} · {E_(b)}</div>' + bi(c, d) for k, a, b, c, d in CMP) + ''.join(bi(a, e) for a, e in SAME))
+ + sec(2, 'ميوز Muse', ''.join(bi(a, e) for a, e in MUSE_TOP) + bi('السعر: مجاني للبداية وفيه خطط مدفوعة. أسعار الخليج ما أعلنتها ميتا للحين.', 'Price: free to start with paid plans; Meta has not announced Gulf prices yet.') + go('https://hmdalkhudhari.github.io/files/muse-instagram/', 'دليل ميوز الكامل: ١٢ أمر وبرومبتين ←') + go('https://muse.ai/', 'الموقع الرسمي muse.ai ←'), 'muse')
+ + tool(3, 'grok', 'قروك بوت Grok Bot', GROK_TOP, GROK_S, GROK_P, 'صفحة Grok Bot الرسمية ←', 'https://x.ai/bot', 'السعر: Premium ٣٠$ شهرياً (فيه Grok Bot وكمبيوتره وروتينات)، Super ١٠٠$، Ultra ٢٠٠$. خطط Team فيها بوتات مشتركة واجتماعات.', 'Price: Premium $30/month (Grok Bot, its own computer, routines), Super $100, Ultra $200. Team plans add shared Bots and meetings.')
+ + tool(4, 'dots', 'دوت dots (OpenAI)', DOTS_TOP, DOTS_S, DOTS_P, 'شرح OpenAI الرسمي للـdot ←', 'https://help.openai.com/en/articles/20001530-getting-started-with-your-dot', 'السعر: مضمّن مع ChatGPT Plus وPro وBusiness (Standard وPremium). حد يومي لشغل الـdot وممكن ينزل مستقبلاً.', 'Price: included with ChatGPT Plus, Pro and Business (Standard, Premium). There is a daily work limit that may go down later.')
+ + tool(5, 'duet', 'دويت Claude Duet', DUET_TOP, DUET_S, DUET_P, 'شرح Claude Duet الرسمي ←', 'https://support.claude.com/en/articles/17631495-get-started-with-claude-duet', 'السعر: بدون سعر إضافي مع Pro وMax وUltra وTeam، ويحسب من حدود خطتك الأسبوعية. الشغل الكبير يستهلك أكثر.', 'Price: no extra cost on Pro, Max, Ultra, Team; it counts against your plan\'s weekly limits and bigger jobs use more.')
  + sec(6, 'قبل ما تبدأ', ''.join(bi(a, e) for a, e in [
      ('ابدأ بمهمة وحدة صغيرة (إيميل أو تقويم)، وخلي الموافقة شغالة على كل إرسال أو دفع.', 'Start with one small task (email or calendar) and keep approvals on for anything that sends or pays.'),
      ('هذي الأدوات تقرا إيميلات وصفحات ناس ثانية، فلا تعطيها صلاحية على شي مو لازم.', 'These tools read other people\'s emails and web pages, so don\'t give access to anything you don\'t need to.'),
