@@ -85,7 +85,7 @@ def page(title, kicker, h1, sub, sects, body_sections, fine, slug='', cprompt=''
 <span class="kick">{E_(kicker)}</span>
 <h1>{h1}</h1><p>{E_(sub)}</p>
 <div class="acts"><button class="cl cp" type="button" data-t="{E_(cprompt)}">{CP}<span>انسخ لكلود</span></button><a href="{slug}.pdf" download>PDF</a><button type="button" id="shr">مشاركة</button></div>
-<a class="gl" href="https://bznstatus.com/consult/"><b>لكم خصم خاص<i>٢٥٪</i></b><span>اضغط هنا ←</span></a>
+<a class="gl" href="https://bznstatus.com/courses/1to1/"><b>دورة Claude من الصفر إلى AI Agent</b><span>تعلم كلود من الصفر ←</span></a>
 </div></header>
 <div class="jump"><div class="wrap"><select id="jump" aria-label="قفز لقسم"><option>قفز لقسم ↓ ({len(sects)})</option>{opts}</select></div></div>
 <main class="wrap">{body_sections}
