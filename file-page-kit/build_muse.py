@@ -76,18 +76,26 @@ D = [('اليوم ١: نزل ميوز، اربط إنستغرام بس، وال�
      ('اليوم ٥: اطلب الكابشنات وخطة الأسبوع، وراجعها قبل النشر.', 'Day 5: ask for captions and the week plan, and review them before posting.'),
      ('اليوم ٦: اقرأ التعليقات وصنفها، وجهز ردود تراجعها بنفسك.', 'Day 6: read and sort the comments, and prepare replies you review yourself.'),
      ('اليوم ٧: راجع أرقام الأسبوع، كرر اللي ضرب واترك اللي مات.', 'Day 7: review the week\'s numbers, repeat what worked and drop what did not.')]
+VID = [
+        ('شوف لي منو الحسابات اللي أنا متابعها وهي مو متابعتني. رتبها بلستة: اسم الحساب، رابط البروفايل، والعدد الكلي بالأخير.', 'Find the accounts I follow that do not follow me back. Put them in a list: username, profile link, and the total count at the end.'),
+        ('من هاللستة علّم لي الحسابات اللي ما تفاعلت معاها آخر ٣ شهور، واترك الأهل والأصدقاء والعملاء والحسابات اللي أتعلم منها. لا تسوي أنفولو لأي حساب قبل ما أوافق على اللستة.', 'From that list, mark the accounts I have not interacted with in the last 3 months, and keep family, friends, clients and accounts I learn from. Do not unfollow anyone before I approve the list.'),
+        ('سو أنفولو للحسابات اللي وافقت عليها بس، على دفعات صغيرة، وبالأخير عطني تقرير منو انشال.', 'Unfollow only the accounts I approved, in small batches, and give me a report at the end of who was removed.'),
+        ('راجع بروفايلي: الاسم، البايو، الرابط والمثبتات. اكتب لي ٣ نسخ بايو تخلي الزاير يفهم بـ٣ ثواني أنا منو ولمن وشنو يستفيد، وأنا أختار.', 'Review my profile: name, bio, link and pinned posts. Write 3 bio versions that let a visitor understand in 3 seconds who I am, who I help and what they get, and I will choose.'),
+        ('رتب لي الهايلايت: اقترح ٥ أقسام من الستوريات الموجودة عندي، وشنو ينحط بكل قسم، واسم قصير لكل واحد.', 'Organize my highlights: suggest 5 sections from my existing stories, what goes in each, and a short name for each one.'),
+        ('سو لي داشبورد كامل لحسابي: المتابعين، الجدد والطالعين، مشاهدات الريلز، أقوى ٥ منشورات، وأحسن أوقات النشر. وحدّثه لي كل ما أطلب.', 'Build me a full dashboard for my account: followers, gained and lost, reel views, top 5 posts and best posting times. Update it whenever I ask.')]
 body = (
  '<p class="lead" style="margin-top:22px">دليل مختصر لتشغيل ميوز على حسابك بإنستغرام: ابدأ بالخطوات، جرب ٣ برومبتات جاهزة، وبعدها اختر من '+AR(sum(len(r) for _,r in G))+' شغلة مرتبة بـ٦ أقسام.</p>'
  + sec(1, 'شنو ميوز؟', ''.join(bi(a, e) for a, e in KNOW) + go('https://muse.ai/', 'الموقع الرسمي muse.ai ←'))
  + sec(2, 'ابدأ بـ٥ خطوات', B.steps(S) + go('https://about.fb.com/news/2026/11/muse-is-rolling-out-to-more-people-around-the-world-muse-does-the-work-you-stay-in-control/', 'شرح ميتا الرسمي للربط والإعدادات ←'))
- + sec(3, 'برومبت البداية', pr('الصق هذا بميوز · Paste to Muse', P_START, 'ما تحتاج تعبي فراغات: هو يكتشفك من حسابك.'))
- + sec(4, 'خطة ٧ أيام', B.steps(D))
- + sec(5, 'برومبت تحليل حسابك', pr('الصق هذا بميوز · Paste to Muse', P_AN, 'ميوز يشوف اللي تقدر تشوفه بحسابك. أرقام الأداء تحتاج حساب احترافي (Professional) مربوط.') + go('https://business.meta.com/news/more-ways-to-grow-your-small-business-with-muse/', 'شرح ميتا لربط الحساب الاحترافي والصفحات والإعلانات ←'))
- + sec(6, 'برومبت الداشبورد الأسبوعي', pr('الصق هذا بميوز · Paste to Muse', P_DASH, 'يعطيك لوحة قياس بنفس الصيغة كل أسبوع، وقاعدة قرار لكل رقم.'))
- + sec(7, ''+AR(sum(len(r) for _,r in G))+' شغلة تجربها', '<p class="hint" style="margin:0 0 6px">اختر القسم اللي تبيه. بدّل اللي بين [ ]. مو كل شغلة متاحة بكل حساب وكل سوق، والنشر والإرسال دايماً بموافقتك.</p>'
+ + sec(3, 'أوامر الريل: اللي سويته بحسابي', '<p class="hint" style="margin:0 0 6px">شغّلهم بالترتيب. الأنفولو ما يصير إلا بعد ما توافق على اللستة بنفسك.</p>' + ''.join(short(a + '\n' + e) for a, e in VID))
+ + sec(4, 'برومبت البداية', pr('الصق هذا بميوز · Paste to Muse', P_START, 'ما تحتاج تعبي فراغات: هو يكتشفك من حسابك.'))
+ + sec(5, 'خطة ٧ أيام', B.steps(D))
+ + sec(6, 'برومبت تحليل حسابك', pr('الصق هذا بميوز · Paste to Muse', P_AN, 'ميوز يشوف اللي تقدر تشوفه بحسابك. أرقام الأداء تحتاج حساب احترافي (Professional) مربوط.') + go('https://business.meta.com/news/more-ways-to-grow-your-small-business-with-muse/', 'شرح ميتا لربط الحساب الاحترافي والصفحات والإعلانات ←'))
+ + sec(7, 'برومبت الداشبورد الأسبوعي', pr('الصق هذا بميوز · Paste to Muse', P_DASH, 'يعطيك لوحة قياس بنفس الصيغة كل أسبوع، وقاعدة قرار لكل رقم.'))
+ + sec(8, ''+AR(sum(len(r) for _,r in G))+' شغلة تجربها', '<p class="hint" style="margin:0 0 6px">اختر القسم اللي تبيه. بدّل اللي بين [ ]. مو كل شغلة متاحة بكل حساب وكل سوق، والنشر والإرسال دايماً بموافقتك.</p>'
    + '<div style="display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px">' + ''.join(f'<a href="#g{k}" style="background:#F1F0EC;border-radius:999px;padding:3px 12px;font-weight:700;font-size:13px;color:#1E2A66;text-decoration:none">{E_(t.split(". ",1)[1])} ({AR(len(r))})</a>' for k,(t,r) in enumerate(G,1)) + '</div>'
    + ''.join(f'<div class="lab" id="g{k}" style="scroll-margin-top:120px">{E_(t)}</div>' + ''.join(f'<p class="hint" style="margin:10px 0 0"><b>{E_(nm)}</b></p>' + short(a + '\n' + e) for nm, a, e in r) for k,(t,r) in enumerate(G,1))))
-sects = [('s1', '١. شنو ميوز'), ('s2', '٢. ٥ خطوات'), ('s3', '٣. برومبت البداية'), ('s4', '٤. خطة ٧ أيام'), ('s5', '٥. تحليل حسابك'), ('s6', '٦. الداشبورد'), ('s7', '٧. '+AR(sum(len(r) for _,r in G))+' شغلة')]
+sects = [('s1', '١. شنو ميوز'), ('s2', '٢. ٥ خطوات'), ('s3', '٣. أوامر الريل'), ('s4', '٤. برومبت البداية'), ('s5', '٥. خطة ٧ أيام'), ('s6', '٦. تحليل حسابك'), ('s7', '٧. الداشبورد'), ('s8', '٨. '+AR(sum(len(r) for _,r in G))+' شغلة')]
 pg = B.page('دليل ميوز لإنستغرام', 'ملف مجاني', 'ميوز <em>يشتغل على حسابك</em> بإنستغرام',
             'ميوز من ميتا ينزل بالكويت. هذا دليلك: ٥ خطوات و٣ برومبتات و58 شغلة وخطة ٧ أيام.', sects, body,
             'المصادر الرسمية: about.fb.com (إعلانات ميتا عن ميوز)، business.meta.com (ميوز للأعمال)، muse.ai. تأكدنا منها ١٢ ديسمبر ٢٠٢٦، والمزايا تتغير بحسب السوق والحساب. © حمد الخضري @hmdalkhudhari',
