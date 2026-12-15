@@ -197,13 +197,12 @@ function count(root){$('#'+root.id+' [data-n]').forEach(e=>{const n=+e.dataset.n
 
 $('.cp0').forEach(b=>b.onclick=async()=>{const t=b.dataset.t;try{await navigator.clipboard.writeText(t)}catch(_){const x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();document.execCommand('copy');x.remove()}const l=b.querySelector('span'),o=l.textContent;b.classList.add('ok');l.textContent='انتسخ ✓';setTimeout(()=>{b.classList.remove('ok');l.textContent=o},1600)});
 var sh=document.getElementById('shr');if(sh)sh.onclick=()=>{const d={title:document.title,url:location.href.split('#')[0]};if(navigator.share)navigator.share(d).catch(()=>{});else{navigator.clipboard&&navigator.clipboard.writeText(d.url);sh.textContent='انتسخ الرابط ✓';setTimeout(()=>sh.textContent='مشاركة',1600)}};
-var SUB_ENDPOINT='';
+var SUB_ENDPOINT='https://bznstatus.com/api/sub';
 var f=document.getElementById('sub');if(f)f.onsubmit=function(e){e.preventDefault();var em=f.email.value.trim(),ph=f.phone.value.trim(),m=document.getElementById('submsg');m.hidden=false;
 if(!em&&!ph){m.style.color='#C0392B';m.textContent='اكتب إيميلك أو رقمك.';return}
 if(em&&!/^[^@ ]+@[^@ ]+[.][^@ ]+$/.test(em)){m.style.color='#C0392B';m.textContent='الإيميل مو صحيح.';return}
 m.style.color='#1FA855';
-if(!SUB_ENDPOINT){m.textContent='معاينة: الحفظ يشتغل بعد ربط الجدول.';return}
-fetch(SUB_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({kind:'subscriber',email:em,phone:ph,page:location.pathname})}).then(function(){m.textContent='تم، شكراً لك ✓';f.reset()}).catch(function(){m.style.color='#C0392B';m.textContent='صار خطأ، جرب مرة ثانية.'})};
+fetch(SUB_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({kind:'subscriber',email:em,phone:ph,page:location.pathname})}).then(function(r){return r.json()}).then(function(j){if(!j||!j.ok)throw 0;m.textContent='تم، شكراً لك ✓';f.reset()}).catch(function(){m.style.color='#C0392B';m.textContent='صار خطأ، جرب مرة ثانية.'})};
 count(document.getElementById('p1'));
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -5% 0px'});
 $('.st,.pair,.ask,.me,.sub,.ph2').forEach(e=>{e.classList.add('rv');io.observe(e)});

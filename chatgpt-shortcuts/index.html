@@ -402,10 +402,9 @@ q.oninput=()=>{const v=q.value.trim().toLowerCase();let tot=0;
   rows.forEach(r=>{const ok=!v||r.dataset.s.includes(v);r.classList.toggle('hide',!ok);if(ok)m++});
   s.querySelectorAll('.grp').forEach(g=>g.classList.toggle('hide',!!v&&![...g.querySelectorAll('li[data-s]')].some(r=>!r.classList.contains('hide'))));
   s.classList.toggle('hide',!!v&&!m);if(v&&m)s.open=true;tot+=m});
- qn.hidden=!v;qn.textContent=v?(tot?'النتائج: '+tot:'ما لقيت شي، جرب كلمة ثانية'):''};</script><script>var SUB_ENDPOINT='';
+ qn.hidden=!v;qn.textContent=v?(tot?'النتائج: '+tot:'ما لقيت شي، جرب كلمة ثانية'):''};</script><script>var SUB_ENDPOINT='https://bznstatus.com/api/sub';
 var f=document.getElementById('sub');if(f)f.onsubmit=function(e){e.preventDefault();var em=f.email.value.trim(),ph=f.phone.value.trim(),m=document.getElementById('submsg');m.hidden=false;
 if(!em&&!ph){m.style.color='#C0392B';m.textContent='اكتب إيميلك أو رقمك.';return}
 if(em&&!/^[^@ ]+@[^@ ]+[.][^@ ]+$/.test(em)){m.style.color='#C0392B';m.textContent='الإيميل مو صحيح.';return}
 m.style.color='#1FA855';
-if(!SUB_ENDPOINT){m.textContent='معاينة: الحفظ يشتغل بعد ربط الجدول.';return}
-fetch(SUB_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({kind:'subscriber',email:em,phone:ph,page:location.pathname})}).then(function(){m.textContent='تم، شكراً لك ✓';f.reset()}).catch(function(){m.style.color='#C0392B';m.textContent='صار خطأ، جرب مرة ثانية.'})};</script></body></html>
+fetch(SUB_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({kind:'subscriber',email:em,phone:ph,page:location.pathname})}).then(function(r){return r.json()}).then(function(j){if(!j||!j.ok)throw 0;m.textContent='تم، شكراً لك ✓';f.reset()}).catch(function(){m.style.color='#C0392B';m.textContent='صار خطأ، جرب مرة ثانية.'})};</script></body></html>
