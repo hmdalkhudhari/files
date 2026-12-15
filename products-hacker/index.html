@@ -146,11 +146,10 @@ document.querySelectorAll('.cp').forEach(b=>b.onclick=async()=>{const t=b.datase
 document.querySelectorAll('.mo').forEach(m=>{const pr=m.previousElementSibling,p=pr.querySelector('p');if(p.scrollHeight<=p.clientHeight+2){m.hidden=true;return}m.onclick=()=>{const o=pr.classList.toggle('open');m.textContent=o?'صغّره ▴':'اعرض كامل ▾'}});
 const j=document.getElementById('jump');if(j)j.onchange=()=>{const s=document.getElementById(j.value);if(s)s.scrollIntoView({behavior:'auto'});j.selectedIndex=0};
 var sh=document.getElementById('shr');if(sh)sh.onclick=()=>{const d={title:document.title,url:location.href.split('#')[0]};if(navigator.share)navigator.share(d).catch(()=>{});else{navigator.clipboard&&navigator.clipboard.writeText(d.url);sh.textContent='انتسخ الرابط ✓';setTimeout(()=>sh.textContent='مشاركة',1600)}};
-var SUB_ENDPOINT='';
+var SUB_ENDPOINT='https://bznstatus.com/api/sub';
 var f=document.getElementById('sub');if(f)f.onsubmit=function(e){e.preventDefault();var em=f.email.value.trim(),ph=f.phone.value.trim(),m=document.getElementById('submsg');m.hidden=false;
 if(!em&&!ph){m.style.color='#C0392B';m.textContent='اكتب إيميلك أو رقمك.';return}
 if(em&&!/^[^@ ]+@[^@ ]+[.][^@ ]+$/.test(em)){m.style.color='#C0392B';m.textContent='الإيميل مو صحيح.';return}
 m.style.color='#1FA855';
-if(!SUB_ENDPOINT){m.textContent='معاينة: الحفظ يشتغل بعد ربط الجدول.';return}
-fetch(SUB_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({kind:'subscriber',email:em,phone:ph,page:location.pathname})}).then(function(){m.textContent='تم، شكراً لك ✓';f.reset()}).catch(function(){m.style.color='#C0392B';m.textContent='صار خطأ، جرب مرة ثانية.'})};
+fetch(SUB_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({kind:'subscriber',email:em,phone:ph,page:location.pathname})}).then(function(r){return r.json()}).then(function(j){if(!j||!j.ok)throw 0;m.textContent='تم، شكراً لك ✓';f.reset()}).catch(function(){m.style.color='#C0392B';m.textContent='صار خطأ، جرب مرة ثانية.'})};
 </script><script>document.querySelectorAll('.cp').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.t)}catch(e){const t=document.createElement('textarea');t.value=b.dataset.t;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}const l=b.querySelector('span');b.classList.add('ok');l.textContent='انتسخ ✓';setTimeout(()=>{b.classList.remove('ok');l.textContent='نسخ'},1600)});</script></body></html>
