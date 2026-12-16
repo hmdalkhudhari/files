@@ -8,6 +8,14 @@
   "date": "2026-12-06"
  },
  {
+  "slug": "claude-trading",
+  "title": "Claude يحلل لك السوق ببلاش",
+  "desc": "اربط Alpha Vantage بـClaude وجرب التحليل",
+  "cat": "Claude",
+  "new": true,
+  "nophoto": true
+ },
+ {
   "slug": "agents-7",
   "title": "٧ أنواع AI Agents وشلون يسوون كل واحد فيهم",
   "desc": "شنو كل نوع وأمر لكل واحد تسويه بنفسك بـClaude",
