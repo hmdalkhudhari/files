@@ -1,13 +1,5 @@
 [
  {
-  "slug": "ai-agents-prompts",
-  "title": "٤ وكلاء AI: ميوز وقروك بوت ودوت ودويت",
-  "desc": "الفرق والأسعار والإعداد وأهم شي كل واحد، ومكتبة أوامر جاهزة بالنسخ",
-  "cat": "Claude",
-  "new": true,
-  "date": "2026-12-12"
- },
- {
   "slug": "claude-trading",
   "title": "Claude يحلل لك السوق ببلاش",
   "desc": "اربط Alpha Vantage بـClaude وجرب التحليل",
@@ -22,6 +14,14 @@
   "cat": "Claude",
   "new": true,
   "date": "2026-12-15"
+ },
+ {
+  "slug": "ai-agents-prompts",
+  "title": "٤ وكلاء AI: ميوز وقروك بوت ودوت ودويت",
+  "desc": "الفرق والأسعار والإعداد وأهم شي كل واحد، ومكتبة أوامر جاهزة بالنسخ",
+  "cat": "Claude",
+  "new": true,
+  "date": "2026-12-12"
  },
  {
   "slug": "muse-instagram",
