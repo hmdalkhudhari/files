@@ -1,19 +1,27 @@
 [
  {
-  "slug": "agents-7",
-  "title": "٧ أنواع AI Agents وشلون يسوون كل واحد فيهم",
-  "desc": "شنو كل نوع وأمر لكل واحد تسويه بنفسك بـClaude",
-  "cat": "Claude",
-  "new": true,
-  "date": "2026-12-15"
- },
- {
   "slug": "ai-agents-prompts",
   "title": "٤ وكلاء AI: ميوز وقروك بوت ودوت ودويت",
   "desc": "الفرق والأسعار والإعداد وأهم شي كل واحد، ومكتبة أوامر جاهزة بالنسخ",
   "cat": "Claude",
   "new": true,
   "date": "2026-12-12"
+ },
+ {
+  "slug": "claude-trading",
+  "title": "Claude يحلل لك السوق ببلاش",
+  "desc": "اربط Alpha Vantage بـClaude وجرب التحليل",
+  "cat": "Claude",
+  "new": true,
+  "nophoto": true
+ },
+ {
+  "slug": "agents-7",
+  "title": "٧ أنواع AI Agents وشلون يسوون كل واحد فيهم",
+  "desc": "شنو كل نوع وأمر لكل واحد تسويه بنفسك بـClaude",
+  "cat": "Claude",
+  "new": true,
+  "date": "2026-12-15"
  },
  {
   "slug": "muse-instagram",
