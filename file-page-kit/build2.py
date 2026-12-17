@@ -59,6 +59,8 @@ if(em&&!/^[^@ ]+@[^@ ]+[.][^@ ]+$/.test(em)){m.style.color='#C0392B';m.textConte
 m.style.color='#1FA855';
 fetch(SUB_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({kind:'subscriber',email:em,phone:ph,page:location.pathname})}).then(function(r){return r.json()}).then(function(j){if(!j||!j.ok)throw 0;m.textContent='تم، شكراً لك ✓';f.reset()}).catch(function(){m.style.color='#C0392B';m.textContent='صار خطأ، جرب مرة ثانية.'})};
 </script>"""
+import os
+JS = JS[:-len("</script>")] + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "copy-steps.js")).read() + "\n</script>"  # copy button copies full steps text, not just a link
 
 BASEURL='https://hmdalkhudhari.github.io/files/'
 def CPR(slug): return ('ساعدني أنفذ الخطوات اللي بهالصفحة خطوة خطوة، وانتظر مني بعد كل خطوة. اشرح لي بالعربي بشكل بسيط، وإذا علقت أرسل لك سكرين.\nHelp me follow the steps on this page one at a time and wait for me after each step. Explain in simple Arabic; if I get stuck I will send a screenshot.\n'+BASEURL+slug+'/')
