@@ -1,5 +1,13 @@
 [
  {
+  "slug": "skillspector",
+  "title": "SkillSpector: افحص أي Skill قبل تثبيته",
+  "desc": "أداة NVIDIA المجانية تعطيك سكور من ١٠٠ وتقول آمن ولا لا",
+  "cat": "Claude",
+  "new": true,
+  "date": "2026-12-18"
+ },
+ {
   "slug": "chatgpt-20-tricks",
   "title": "٢٠ شغلة خيالية يسويها ChatGPT Astra",
   "desc": "قراءة الشفايف وصوت الكيبورد والكاميرا و١٧ غيرها بأوامر جاهزة",
