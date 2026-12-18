@@ -1,5 +1,13 @@
 [
  {
+  "slug": "free-claude-code",
+  "title": "Claude Code بدون اشتراك: Free Claude Code",
+  "desc": "ثلاث خطوات: نزّله، اربط الشركة، اختار الموديل",
+  "cat": "Claude",
+  "new": true,
+  "date": "2026-12-18"
+ },
+ {
   "slug": "claude-widget",
   "title": "Widget من Claude لشاشة الآيفون",
   "desc": "Claude يبني لك Widget من محادثة وحدة وتضيفه على الشاشة",
