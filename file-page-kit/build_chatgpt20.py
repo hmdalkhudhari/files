@@ -57,7 +57,7 @@ T = [
   [('افتح تطبيق ChatGPT واضغط زر الصوت', 'Open the ChatGPT app and tap Voice'), ('اضغط ••• واختر Share Screen', 'Tap ••• and choose Share Screen'), ('افتح البرنامج وقول له الأمر', 'Open the app and say the request')],
   'شوف شاشتي وعلمني خطوة خطوة شلون أسوي [اللي تبيه] بهالبرنامج، وانتظرني بعد كل خطوة.'),
 ]
-body = ('<p class="lead" style="margin-top:22px">٢٠ شغلة خيالية يسويها ChatGPT الحين، مثل قراءة الشفايف وصوت الكيبورد والورقة قدام الكاميرا. كل شغلة: الخطوات عربي وإنجليزي، وأمر جاهز بزر نسخ.</p>')
+body = ('<p class="lead" style="margin-top:22px">٢٠ شغلة خيالية يسويها ChatGPT Astra (GPT-6.3 Astra، الموديل الجديد من OpenAI اللي يفهم الصوت والفيديو مباشرة)، مثل قراءة الشفايف وصوت الكيبورد والورقة قدام الكاميرا. قبل لا تبدأ اختار Astra من قائمة الموديلات فوق بـChatGPT. كل شغلة: الخطوات عربي وإنجليزي، وأمر جاهز بزر نسخ.</p>')
 sects = []
 for i, (ar, en, st, pr) in enumerate(T, 1):
     body += sec(i, f'{B.AR(i)}. {ar}', B.steps(st) + B.pbox(pr))
@@ -65,11 +65,11 @@ for i, (ar, en, st, pr) in enumerate(T, 1):
 n = len(T) + 1
 body += (f'<section id="s{n}"><h2>ملاحظة · Note</h2><div class="card"><p class="hint">الكاميرا ومشاركة الشاشة بالصوت موجودة بتطبيق ChatGPT للتلفون (آيفون وأندرويد) وحسب اشتراكك، والحدود تتغير. النتائج تقدير من الـAI، راجعها قبل لا تعتمد عليها.<br>'
          'Camera and screen sharing in Voice are in the ChatGPT mobile apps (iOS and Android) for eligible plans, and limits change. Results are AI estimates, so check them before you rely on them.</p>'
-         '<a class="go" href="https://help.openai.com/articles/8400625" target="_blank" rel="noopener">صفحة ChatGPT Voice الرسمية ←</a></div></section>')
+         '<a class="go" href="https://openai.com/index/introducing-gpt-6-3-astra/" target="_blank" rel="noopener">إعلان GPT-6.3 Astra الرسمي ←</a> <a class="go" href="https://help.openai.com/articles/8400625" target="_blank" rel="noopener">صفحة ChatGPT Voice الرسمية ←</a></div></section>')
 sects.append((f's{n}', 'ملاحظة'))
-pg = B.page('٢٠ شغلة خيالية يسويها ChatGPT', 'ملف حصري للمجتمع', '٢٠ شغلة <em>خيالية</em> يسويها ChatGPT',
+pg = B.page('٢٠ شغلة خيالية يسويها ChatGPT Astra', 'ملف حصري للمجتمع', '٢٠ شغلة <em>خيالية</em> يسويها ChatGPT Astra',
             'قراءة الشفايف، صوت الكيبورد، الورقة قدام الكاميرا و١٧ غيرها. أوامر جاهزة بزر نسخ.', sects, body,
-            'الخطوات من صفحة مساعدة OpenAI الرسمية، آخر فحص ١٨ ديسمبر ٢٠٢٦. © حمد الخضري @hmdalkhudhari',
+            'الخطوات من صفحات OpenAI الرسمية، آخر فحص ١٨ ديسمبر ٢٠٢٦. © حمد الخضري @hmdalkhudhari',
             slug='chatgpt-20-tricks', cprompt=B.CPR('chatgpt-20-tricks'))
 pg = pg.replace('href="../../../library/"', 'href="../library/"')
 pg = re.sub(r'<a href="[^"]*\.pdf" download>PDF</a>', '', pg)
