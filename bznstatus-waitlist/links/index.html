@@ -141,6 +141,7 @@ a:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:1
     <h1>حمد الخضري</h1>
     <p class="tag"><span class="lat">Business &amp; AI</span> · مؤسس Business Status</p>
     <div class="stats">
+      <span><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.5"/></svg><b class="lat">+52K</b> متابع</span>
       <span><svg viewBox="0 0 24 24"><path d="M3 9l9-5 9 5-9 5-9-5z"/><path d="M7 11v5c3 2 7 2 10 0v-5"/></svg><b class="lat">+150</b> متدرب</span>
       <span><svg viewBox="0 0 24 24"><path d="M4 10v4h3l5 4V6L7 10H4z"/><path d="M16 9a4 4 0 010 6"/></svg><b class="lat">+50</b> إعلان</span>
       <span><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4V5z"/><path d="M8 10h8M8 13h5"/></svg><b class="lat">+76</b> استشارة</span>
@@ -154,27 +155,32 @@ a:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:1
       <span class="chev tw">‹</span>
     </button>
     <div class="drawer" id="courses"><div class="dw-in">
-      <a class="row sub" href="/courses/claude/?utm_source=ig&utm_medium=bio&utm_content=links_waitlist_course">
+      <a class="row sub" href="/courses/claude/?utm_source=ig&utm_medium=bio&utm_content=links_waitlist_course" data-hit="course">
         <span class="rt"><b>دورة <span class="lat">Claude</span> المسجلة</b><span>قائمة الانتظار · ٢٠ درس وشهادة</span></span>
         <span class="mini">40 د.ك</span>
       </a>
-      <a class="row sub" href="/courses/1to1/?utm_source=ig&utm_medium=bio&utm_content=links_book_1to1">
+      <a class="row sub" href="/courses/1to1/?utm_source=ig&utm_medium=bio&utm_content=links_book_1to1" data-hit="1to1">
         <span class="rt"><b>جلسة ١:١ معاي</b><span>٣ ساعات أونلاين، نبني وكيلك</span></span>
         <span class="mini">130 د.ك</span>
       </a>
     </div></div>
+    <a class="row" href="https://hmdalkhudhari.github.io/files/library/?utm_source=ig&utm_medium=bio&utm_content=links_library" data-hit="library">
+      <span class="ic"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg></span>
+      <span class="rt"><b>ملفات مجانية</b><span>أدوات وبرومبتات وملفات تحملها ببلاش</span></span>
+      <span class="chev">‹</span>
+    </a>
 
-    <a class="row" href="/kit/?utm_source=ig&utm_medium=bio&utm_content=links">
+    <a class="row" href="/kit/?utm_source=ig&utm_medium=bio&utm_content=links" data-hit="kit">
       <span class="ic"><svg viewBox="0 0 24 24"><path d="M4 10v4h3l5 4V6L7 10H4z"/><path d="M16 9a4 4 0 010 6"/></svg></span>
       <span class="rt"><b>الإعلانات والتعاون</b><span>إعلانك أو Collab على حسابي، والباقات</span></span>
       <span class="chev">‹</span>
     </a>
-    <a class="row" href="/consult/?utm_source=ig&utm_medium=bio&utm_content=links">
+    <a class="row" href="/consult/?utm_source=ig&utm_medium=bio&utm_content=links" data-hit="consult">
       <span class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4V5z"/><path d="M8 10h8M8 13h5"/></svg></span>
       <span class="rt"><b>الاستشارات</b><span>جلسة خاصة لمشروعك أو محتواك</span></span>
       <span class="chev">‹</span>
     </a>
-    <a class="row" href="/?utm_source=ig&utm_medium=bio&utm_content=links">
+    <a class="row" href="/?utm_source=ig&utm_medium=bio&utm_content=links" data-hit="bs">
       <span class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="9" width="10" height="10" rx="2"/><rect x="11" y="4" width="9" height="9" rx="2"/></svg></span>
       <span class="rt"><b>خدمات Business Status</b><span>إدارة المشاريع، التسويق، وحلول الذكاء الاصطناعي</span></span>
       <span class="chev">‹</span>
@@ -192,6 +198,11 @@ a:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:1
 
 <script>
 {
+  const hit = (id) => { try { const body = JSON.stringify({ page: 'links', target: id, t: Date.now() });
+    if (navigator.sendBeacon) navigator.sendBeacon('/api/hit', new Blob([body], { type: 'application/json' }));
+    else fetch('/api/hit', { method: 'POST', body, keepalive: true, headers: { 'Content-Type': 'application/json' } }); } catch (e) {} };
+  document.querySelectorAll('[data-hit]').forEach(a => a.addEventListener('click', () => hit(a.dataset.hit)));
+  document.querySelectorAll('.acc').forEach(b => b.addEventListener('click', () => hit('courses-open')));
   document.querySelectorAll('.acc').forEach(b => {
     const d = document.getElementById(b.getAttribute('aria-controls'));
     b.addEventListener('click', () => { const o = b.getAttribute('aria-expanded') === 'true'; b.setAttribute('aria-expanded', String(!o)); d.classList.toggle('open', !o); });
