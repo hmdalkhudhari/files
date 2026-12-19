@@ -109,8 +109,9 @@ h1{font-size:clamp(34px,8vw,48px);line-height:1.08;font-weight:700;letter-spacin
 .drawer{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--ease)}
 .drawer.open{grid-template-rows:1fr}
 .dw-in{overflow:hidden;background:rgba(0,0,0,.22)}
-.row.sub{padding-inline-start:68px;min-height:58px}
-.row.sub+.row.sub:before{inset-inline-start:68px}
+.row.sub{padding-inline-start:22px;min-height:58px;gap:10px}
+.row.sub+.row.sub:before{inset-inline-start:22px}
+.row.sub .rt b{white-space:normal;overflow:visible;font-size:16px}
 .chev{color:var(--ink2);font-size:22px;line-height:1;opacity:.6}
 
 .social{display:flex;justify-content:center;gap:12px;margin:40px 0 18px}
