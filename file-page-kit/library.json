@@ -1,5 +1,13 @@
 [
  {
+  "slug": "claude-fbi",
+  "title": "محادثة مع Claude تنتهي بالاعتقال",
+  "desc": "الخبر وروابط مصادره",
+  "cat": "Claude",
+  "new": true,
+  "date": "2026-12-19"
+ },
+ {
   "slug": "claude-widget",
   "title": "Widget من Claude لشاشة الآيفون",
   "desc": "Claude يبني لك Widget من محادثة وحدة وتضيفه على الشاشة",
