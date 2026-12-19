@@ -103,6 +103,14 @@ h1{font-size:clamp(34px,8vw,48px);line-height:1.08;font-weight:700;letter-spacin
 .rt>span{display:block;font-size:14px;color:var(--ink2);margin-top:1px}
 .mini{flex:none;font-size:14px;font-weight:600;padding:6px 12px;border-radius:980px;color:#14183a;
   background:linear-gradient(180deg,#ffd75c,var(--gold) 55%,var(--gold2));box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 6px 16px -6px rgba(242,194,48,.55)}
+.acc{width:100%;border:0;background:none;color:inherit;font:inherit;text-align:start;cursor:pointer}
+.tw{transition:transform .35s var(--ease)}
+.acc[aria-expanded=true] .tw{transform:rotate(-90deg)}
+.drawer{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--ease)}
+.drawer.open{grid-template-rows:1fr}
+.dw-in{overflow:hidden;background:rgba(0,0,0,.22)}
+.row.sub{padding-inline-start:68px;min-height:58px}
+.row.sub+.row.sub:before{inset-inline-start:68px}
 .chev{color:var(--ink2);font-size:22px;line-height:1;opacity:.6}
 
 .social{display:flex;justify-content:center;gap:12px;margin:40px 0 18px}
@@ -114,7 +122,7 @@ h1{font-size:clamp(34px,8vw,48px);line-height:1.08;font-weight:700;letter-spacin
 
 .rise{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
 .rise.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.bg i{animation:none}.rise{opacity:1;transform:none;transition:none}.tile,.tile:hover,.social a:hover{transform:none;transition:none}}
+@media (prefers-reduced-motion:reduce){.bg i{animation:none}.drawer,.tw{transition:none}.rise{opacity:1;transform:none;transition:none}.tile,.tile:hover,.social a:hover{transform:none;transition:none}}
 a:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:12px}
 </style>
 </head>
@@ -128,21 +136,23 @@ a:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:1
     <p class="tag"><span class="lat">Business &amp; AI</span> · مؤسس Business Status</p>
   </section>
 
-  <h3 class="section-h rise">احجز</h3>
   <nav class="group rise">
-    <a class="row" href="/courses/claude/?utm_source=ig&utm_medium=bio&utm_content=links_waitlist_course">
+    <button class="row acc" type="button" aria-expanded="false" aria-controls="courses">
       <span class="ic"><svg viewBox="0 0 24 24"><path d="M3 9l9-5 9 5-9 5-9-5z"/><path d="M7 11v5c3 2 7 2 10 0v-5"/></svg></span>
-      <span class="rt"><b>دورة <span class="lat">Claude</span> المسجلة</b><span>قائمة الانتظار · ٢٠ درس وشهادة</span></span>
-      <span class="mini">40 د.ك</span>
-    </a>
-    <a class="row" href="/courses/1to1/?utm_source=ig&utm_medium=bio&utm_content=links_book_1to1">
-      <span class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><path d="M15 14.5c3 0 6 2 6 5.5"/></svg></span>
-      <span class="rt"><b>جلسة ١:١ معاي</b><span>٣ ساعات أونلاين، نبني وكيلك</span></span>
-      <span class="mini">130 د.ك</span>
-    </a>
-  </nav>
+      <span class="rt"><b>الدورات</b><span>دورة مسجلة وجلسات ١:١</span></span>
+      <span class="chev tw">‹</span>
+    </button>
+    <div class="drawer" id="courses"><div class="dw-in">
+      <a class="row sub" href="/courses/claude/?utm_source=ig&utm_medium=bio&utm_content=links_waitlist_course">
+        <span class="rt"><b>دورة <span class="lat">Claude</span> المسجلة</b><span>قائمة الانتظار · ٢٠ درس وشهادة</span></span>
+        <span class="mini">40 د.ك</span>
+      </a>
+      <a class="row sub" href="/courses/1to1/?utm_source=ig&utm_medium=bio&utm_content=links_book_1to1">
+        <span class="rt"><b>جلسة ١:١ معاي</b><span>٣ ساعات أونلاين، نبني وكيلك</span></span>
+        <span class="mini">130 د.ك</span>
+      </a>
+    </div></div>
 
-  <nav class="group rise" style="margin-top:14px">
     <a class="row" href="/kit/?utm_source=ig&utm_medium=bio&utm_content=links">
       <span class="ic"><svg viewBox="0 0 24 24"><path d="M4 10v4h3l5 4V6L7 10H4z"/><path d="M16 9a4 4 0 010 6"/></svg></span>
       <span class="rt"><b>الإعلانات والتعاون</b><span>إعلانك أو Collab على حسابي، والباقات</span></span>
@@ -158,7 +168,7 @@ a:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:1
       <span class="rt"><b>خدمات Business Status</b><span>إدارة المشاريع، التسويق، وحلول الذكاء الاصطناعي</span></span>
       <span class="chev">‹</span>
     </a>
-  </nav>
+    </nav>
 
   <nav class="social rise" aria-label="تواصل">
     <a href="https://wa.me/96590000937" aria-label="واتساب"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1112 20a8 8 0 01-3.9-1L4 20z"/></svg></a>
@@ -171,6 +181,10 @@ a:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:1
 
 <script>
 {
+  document.querySelectorAll('.acc').forEach(b => {
+    const d = document.getElementById(b.getAttribute('aria-controls'));
+    b.addEventListener('click', () => { const o = b.getAttribute('aria-expanded') === 'true'; b.setAttribute('aria-expanded', String(!o)); d.classList.toggle('open', !o); });
+  });
   const els = document.querySelectorAll('.rise');
   if (!('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('in')); }
   else {
