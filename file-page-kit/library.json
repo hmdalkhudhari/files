@@ -1,5 +1,13 @@
 [
  {
+  "slug": "claude-chatgpt",
+  "title": "Claude وChatGPT بعقل واحد (Obsidian)",
+  "desc": "مجلد ملاحظات واحد يقرون منه الاثنين، بإضافة Obsidian الرسمية",
+  "cat": "Claude",
+  "new": true,
+  "date": "2026-12-20"
+ },
+ {
   "slug": "claude-widget",
   "title": "Widget من Claude لشاشة الآيفون",
   "desc": "Claude يبني لك Widget من محادثة وحدة وتضيفه على الشاشة",
