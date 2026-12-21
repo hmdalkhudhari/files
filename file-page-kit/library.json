@@ -8,6 +8,14 @@
   "date": "2026-12-18"
  },
  {
+  "slug": "paperclip",
+  "title": "Claude يسويلك شركة كاملة (Paperclip)",
+  "desc": "برنامج مجاني يوظف لك مبرمج ومصمم ومسوق AI ويشتغلون من لوحة وحدة",
+  "cat": "Claude",
+  "new": true,
+  "date": "2026-12-21"
+ },
+ {
   "slug": "claude-chatgpt",
   "title": "Claude وChatGPT بعقل واحد (Obsidian)",
   "desc": "مجلد ملاحظات واحد يقرون منه الاثنين، بإضافة Obsidian الرسمية",
