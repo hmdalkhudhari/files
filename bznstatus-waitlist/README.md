@@ -13,3 +13,9 @@
 - /api/checkout يرفض بيع الدورة إلا إذا متغير Netlify COURSE_OPEN=1. حطه قبل النشر: netlify env:set COURSE_OPEN 1 (ولا تلمس أي متغير ثاني).
 - بعد النشر شيك: /courses/claude/ زر «اشترك في الدورة» يودي /pay/?p=course وتطلع صفحة الدفع 40 د.ك (لا تدفع)، و /links سطر الدورة يقول «اشترك الحين».
 - إذا ما قال افتح البيع: خل الملفات العادية (قائمة انتظار) ولا تلمس COURSE_OPEN.
+
+## شيل Apple Pay من الدفع كله (حمد ٢١ ديسمبر: «للدفع بكل شي شيل الابل بي، لانه ياخذون نسبه مني»)
+- بهالمجلد: شلت شارة «Apple Pay» من pay/index.html و courses/claude/index.html.
+- بمجلد الموقع كامل: دوّر على "Apple Pay" و "ApplePay" بكل الصفحات (consult, kit, courses/1to1, system, ...) وشيل أي شارة أو نص يقول إن Apple Pay متاح. لا تلمس apple-touch-icon.
+- netlify/functions/checkout.mjs (Hesabe): شيك إذا الطلب يحدد نوع الدفع. إذا تقدر تحصر الدفع على KNET والبطاقات بدون Apple Pay حسب توثيق Hesabe الرسمي، سوها. إذا ما تقدر من الكود أو مو متأكد، لا تخمن قيمة؛ قول لحمد إن إخفاء Apple Pay من صفحة Hesabe يكون من حسابه عندهم أو يطلبه منهم.
+- بعد النشر جرّب /pay/?p=one2one لين صفحة Hesabe بس (لا تدفع) وشوف إذا Apple Pay للحين يطلع.
