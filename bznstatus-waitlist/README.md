@@ -6,3 +6,10 @@
 - links/index.html + links/hamad-links.webp: صفحة روابط البايو الجديدة (bznstatus.com/links) بشكل Apple، كحلي غامج، قسم «احجز» (دورة Claude → قائمة الانتظار، جلسة ١:١) وباقي الروابط. حمد وافق ١٩ ديسمبر «ادمجها و انشرها»: تنزل بنفس نشرة تعديل صفحة الدورة. خذ نسخة احتياطية من links/index.html القديم قبل النسخ.
 - links/index.html يرسل ضغطات الروابط لـ /api/hit بـ POST JSON {page:"links", target, t}. قبل النشر شيك netlify/functions/hit.mjs: إذا يبي شكل ثاني عدّل دالة hit بالصفحة بس، ولا تغير الفنكشن. والضغطات تطلع بلوحة /admin إذا stats يقراها.
 - صورة hamad-links.webp: خلفيتها تغيرت لكحلي يمشي مع الصفحة.
+
+## خيار فتح بيع الدورة المسجلة (مجلد _sale-open) — فقط إذا حمد قال بكلامه «افتح البيع»
+- لا تنسخ مجلد _sale-open نفسه للموقع.
+- إذا حمد قال افتح البيع: بعد نسخ الملفات العادية، انسخ فوقها _sale-open/courses/config.js → courses/config.js و _sale-open/links/index.html → links/index.html. الفرق بس: COURSE_OPEN:true، وسطر الدورة بصفحة الروابط يقول «اشترك الحين» بدل «قائمة الانتظار».
+- /api/checkout يرفض بيع الدورة إلا إذا متغير Netlify COURSE_OPEN=1. حطه قبل النشر: netlify env:set COURSE_OPEN 1 (ولا تلمس أي متغير ثاني).
+- بعد النشر شيك: /courses/claude/ زر «اشترك في الدورة» يودي /pay/?p=course وتطلع صفحة الدفع 40 د.ك (لا تدفع)، و /links سطر الدورة يقول «اشترك الحين».
+- إذا ما قال افتح البيع: خل الملفات العادية (قائمة انتظار) ولا تلمس COURSE_OPEN.
