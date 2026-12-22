@@ -8,6 +8,14 @@
   "date": "2026-12-18"
  },
  {
+  "slug": "claude-youtube",
+  "title": "Claude يشغّل قناتك باليوتيوب",
+  "desc": "سكيلات مجانية تكتب السكربت والعناوين والشورتس وترد على الكومنتات",
+  "cat": "Claude",
+  "new": true,
+  "date": "2026-12-22"
+ },
+ {
   "slug": "claude-human-writing",
   "title": "Claude يكتب مثل الإنسان",
   "desc": "علامات كتابة الـAI من ويكيبيديا وسكيل Human Writing يطبقها",
