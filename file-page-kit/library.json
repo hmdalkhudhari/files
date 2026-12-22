@@ -1,5 +1,13 @@
 [
  {
+  "slug": "free-claude-code",
+  "title": "Claude Code بدون اشتراك: Free Claude Code",
+  "desc": "ثلاث خطوات: نزّله، اربط الشركة، اختار الموديل",
+  "cat": "Claude",
+  "new": true,
+  "date": "2026-12-18"
+ },
+ {
   "slug": "claude-youtube",
   "title": "Claude يشغّل قناتك باليوتيوب",
   "desc": "سكيلات مجانية تكتب السكربت والعناوين والشورتس وترد على الكومنتات",
