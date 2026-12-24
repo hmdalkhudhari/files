@@ -41,10 +41,14 @@ sects.append((f's{n+1}', 'ملاحظة'))
 write('ai-tools-ranking', 'أدوات AI لكل مهمة', 'ملف حصري للمجتمع', 'لا تستخدم كل <em>أدوات AI</em>', 'الأداة المناسبة لكل مهمة، من الفيديو مع عباس خالد. عربي وإنجليزي.', sects, b,
       'الأدوات وترتيبها من الفيديو، والروابط من المواقع الرسمية، آخر فحص ٢٤ ديسمبر ٢٠٢٦. © حمد الخضري @hmdalkhudhari')
 # Hamad 2026-12-24: no 25% discount box on this page; the two account buttons take its place.
-S = 'margin-top:0;background:var(--navy);color:#fff;padding:13px 6px'
-def acct(u, t): return go(u, t).replace('class="go"', f'class="go" style="{S}"')
-DUO = '<div class="duo" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px">' + acct('https://www.instagram.com/hmdalkhudhari', 'حساب حمد') + acct('https://www.instagram.com/abbaskhaldd', 'حساب عباس') + '</div>'
+S = 'margin-top:0;background:var(--navy);color:#fff;padding:9px 6px;display:flex;align-items:center;justify-content:center;gap:10px'
+P = 'width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--y);flex:none'
+def acct(u, t, img): return go(u, t).replace('class="go"', f'class="go" style="{S}"').replace(f'>{t}<', f'><img src="{img}" alt="" width="44" height="44" style="{P}"><span>{t}</span><')
+DUO = '<div class="duo" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px">' + acct('https://www.instagram.com/hmdalkhudhari', 'حساب حمد', 'hamad.jpg') + acct('https://www.instagram.com/abbaskhaldd', 'حساب عباس', 'abbas.jpg') + '</div>'
 f = ROOT/'ai-tools-ranking'/'index.html'
 h, k = re.subn(r'<a class="gl".*?</a>', lambda m: DUO, f.read_text(encoding='utf8'), flags=re.S)
+assert k == 1
+# Hamad 2026-12-24: the file is public, so no «ملف حصري للمجتمع» label.
+h, k = re.subn(r'<span class="kick">.*?</span>\n?', '', h)
 assert k == 1
 f.write_text(h, encoding='utf8')
