@@ -65,7 +65,8 @@ h1{font-size:22px;margin:0 0 6px;color:#1E2A66}
   <div class="card">
    <div class="score" id="rs"></div>
    <div class="pass" id="rp"></div>
-   <button class="btn" id="again">पूरा टेस्ट दोबारा · Retake all</button>
+   <button class="btn" id="wa" style="background:#25D366;color:#fff">नतीजा WhatsApp पर भेजें · Send result</button>
+   <button class="btn alt" id="again">पूरा टेस्ट दोबारा · Retake all</button>
    <button class="btn alt hide" id="retryw">सिर्फ गलतियाँ दोबारा · Retry mistakes</button>
   </div>
   <div class="card hide" id="wrongs" style="margin-top:14px"><h1 style="font-size:19px">आपकी गलतियाँ · Your mistakes</h1><div id="wl"></div></div>
@@ -224,6 +225,9 @@ function finish(){
  $('wl').innerHTML=wrong.map(w=>{const q=w.q;return `<div class="rev">${q.s==='none'?'':S[q.s]()}<div><p><b>${q.q?q.q[0]:W}</b></p><p class="w">✘ ${q.o[w.i][0]} <small>(${q.o[w.i][1]})</small></p><p class="c">✔ ${q.o[q.a][0]} <small>(${q.o[q.a][1]})</small></p></div></div>`}).join('');
  $('bar').style.width='100%';
 }
+$('wa').onclick=()=>{const t=list.length;let m=`Traffic signs test result: ${score} / ${t} (${Math.round(score/t*100)}%)`;
+ if(wrong.length)m+=`\nMistakes (${wrong.length}):\n`+wrong.map(w=>'- '+w.q.o[w.q.a][1]).join('\n');
+ location.href='https://wa.me/?text='+encodeURIComponent(m)};
 $('go').onclick=()=>begin(QS);
 $('again').onclick=()=>begin(QS);
 $('retryw').onclick=()=>begin(wrong.map(w=>w.q));
