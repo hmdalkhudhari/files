@@ -28,20 +28,56 @@ T = [
    ('ChatGPT', 'https://chatgpt.com/', 'مساعد عام للمهام', 'General assistant for tasks'),
    ('Muse', 'https://muse.ai/', 'وكيل شخصي من ميتا', 'Meta\'s personal agent')]),
 ]
-b = '<p class="lead" style="margin-top:22px">كل الأدوات اللي ذكرناها بالفيديو، لكل مهمة، مع الرابط الرسمي. · Every tool from the video, by task, with the official link.</p>'
+LOGO = {'Perplexity': 'perplexity.svg', 'Gemini': 'gemini.svg', 'ChatGPT': 'openai.svg', 'Nano Banana': 'nanobanana.svg', 'ChatGPT Image': 'openai.svg', 'Seedance': 'seedance.svg', 'Kling': 'kling.svg', 'ElevenLabs': 'elevenlabs.svg', 'Fish Audio': 'fish.svg', 'NotebookLM': 'notebook.svg', 'n8n': 'n8n.svg', 'Make': 'make.svg', 'Claude Code': 'claude.svg', 'Muse': 'muse.svg', 'Gamma': 'gamma.png'}
+def img(n): return f'<img src="logos/{LOGO[n]}" alt="" width="34" height="34" loading="lazy">'
+# Design (Hamad 2026-12-24: tool logos, more professional): task tiles on top, then one row per tool.
+CSS = """<style>
+h1{margin-top:12px}.acts{grid-template-columns:1fr 1fr}.acts .cl{display:flex;align-items:center;justify-content:center}
+img[src$='gamma.png']{border-radius:50%}
+.tasks{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 6px}
+.tasks a{display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-height:104px;padding:14px;border:1px solid var(--line);border-radius:16px;background:#fff;color:var(--navy);text-decoration:none;font-weight:800;font-size:15.5px;line-height:1.35;box-shadow:0 1px 2px rgba(30,42,102,.05)}
+.tasks .ls{display:flex}.tasks .ls i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;border:1px solid var(--line);margin-inline-end:-7px}
+.tasks .ls img{width:19px;height:19px;object-fit:contain}
+.tk{display:flex;align-items:center;gap:12px;margin:34px 0 12px}
+.tk .num{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--y);font-weight:900;font-size:19px}
+.tk h2{margin:0;font-size:21px;line-height:1.25}.tk h2 small{display:block;font:500 12.5px var(--fl);color:var(--soft);direction:ltr;text-align:right;margin-top:2px}
+.tools{border:1px solid var(--line);border-radius:18px;background:#fff;overflow:hidden;box-shadow:0 6px 20px rgba(30,42,102,.06)}
+.tools>div+div{border-top:1px solid var(--line)}
+.tl{display:flex;align-items:center;gap:12px;padding:14px;color:var(--navy);text-decoration:none}
+.tl .ic{flex:none;display:grid;place-items:center;width:58px;height:58px;border-radius:15px;background:#F4F5FA}
+.tl .ic img{width:34px;height:34px;object-fit:contain}
+.tl .tx{flex:1;min-width:0;display:block}
+.tl b{display:block;font:700 16.5px/1.3 var(--fl);direction:ltr;text-align:right}
+.tl .a{display:block;font-size:14.5px;font-weight:500;color:#3D4468;line-height:1.45;margin-top:2px}
+.tl .e{display:block;font:500 12px/1.4 var(--fl);color:var(--soft);direction:ltr;text-align:right;margin-top:3px}
+.tl .op{flex:none;background:var(--navy);color:#fff;font-weight:800;font-size:14px;border-radius:11px;padding:9px 13px}
+.tl:active,.tl:hover{background:#FAFAFD}
+.ppl{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ppl a{display:block;text-align:center;border:1px solid var(--line);border-radius:18px;padding:18px 10px 14px;color:var(--navy);text-decoration:none;box-shadow:0 6px 20px rgba(30,42,102,.06)}
+.ppl img{width:76px;height:76px;border-radius:50%;object-fit:cover;border:3px solid var(--y)}
+.ppl b{display:block;font-size:17px;margin-top:6px}.ppl small{display:block;font:500 12px var(--fl);color:var(--soft);direction:ltr}
+.ppl .op{display:block;margin-top:12px;background:var(--navy);color:#fff;border-radius:11px;padding:9px;font-weight:800;font-size:14.5px}
+a:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+@media print{.tasks{display:none}.tools{break-inside:avoid}}
+</style>"""
+b = CSS + '<h2>شنو تبي تسوي؟</h2><p class="lead">اختار مهمتك وتوصل للأداة المناسبة. · Pick your task.</p><nav class="tasks">'
+b += ''.join(f'<a href="#s{i}"><span>{E_(ar)}</span><span class="ls">' + ''.join(f'<i>{img(x[0])}</i>' for x in tools) + '</span></a>' for i, (ar, en, tools) in enumerate(T, 1)) + '</nav>'
+def head(num, ar, en): return f'<div class="tk"><span class="num">{num}</span><h2>{E_(ar)} <small>{E_(en)}</small></h2></div>'
+def row(n, u, a, e): return f'<div><a class="tl" href="{E_(u)}" target="_blank" rel="noopener"><span class="ic">{img(n)}</span><span class="tx"><b>{E_(n)}</b><span class="a">{E_(a)}</span><span class="e">{E_(e)}</span></span><span class="op">افتح ←</span></a></div>'
 sects = []
 for i, (ar, en, tools) in enumerate(T, 1):
-    inner = ''.join(f'<div class="stp" style="grid-template-columns:minmax(0,1fr) 1px minmax(0,1fr)"><span class="a"><b>{E_(n)}</b>: {E_(a)}</span><i></i><span class="e" dir="ltr">{E_(e)}</span></div>' + go(u, f'افتح {n} ←') for n, u, a, e in tools)
-    b += sec(i, f'{ar} · {en}', inner); sects.append((f's{i}', f'{AR(i)}. {ar}'))
+    b += f'<section id="s{i}">{head(AR(i), ar, en)}<div class="tools">' + ''.join(row(*x) for x in tools) + '</div></section>'
+    sects.append((f's{i}', f'{AR(i)}. {ar}'))
 n = len(T) + 1
-b += f'<section id="s{n}"><h2>الحسابين · The accounts</h2><div class="card">' + go('https://www.instagram.com/hmdalkhudhari', 'حمد الخضري @hmdalkhudhari ←') + go('https://www.instagram.com/abbaskhaldd', 'عباس خالد @abbaskhaldd ←') + '</div></section>'
+def who(u, name, h, pic): return f'<a href="{u}" target="_blank" rel="noopener"><img src="{pic}" alt="" width="76" height="76"><b>{name}</b><small>@{h}</small><span class="op">تابع ←</span></a>'
+b += f'<section id="s{n}"><h2>تابعونا للمزيد</h2><p class="lead">نشرح أدوات AI بالعربي. · Follow us for more.</p><div class="ppl">' + who('https://www.instagram.com/hmdalkhudhari', 'حمد الخضري', 'hmdalkhudhari', 'hamad.jpg') + who('https://www.instagram.com/abbaskhaldd', 'عباس خالد', 'abbaskhaldd', 'abbas.jpg') + '</div></section>'
 sects.append((f's{n}', 'الحسابين'))
 b += f'<section id="s{n+1}"><h2>ملاحظة · Note</h2><div class="card"><p class="hint">الخطط والحدود المجانية تتغير من أداة لأداة ومن وقت لوقت، شيّك صفحة الأسعار الرسمية قبل لا تعتمد عليها. · Plans and free limits change over time; check each official pricing page first.</p></div></section>'
 sects.append((f's{n+1}', 'ملاحظة'))
 write('ai-tools-ranking', 'أدوات AI لكل مهمة', 'ملف حصري للمجتمع', 'لا تستخدم كل <em>أدوات AI</em>', 'الأداة المناسبة لكل مهمة، من الفيديو مع عباس خالد. عربي وإنجليزي.', sects, b,
       'الأدوات وترتيبها من الفيديو، والروابط من المواقع الرسمية، آخر فحص ٢٤ ديسمبر ٢٠٢٦. © حمد الخضري @hmdalkhudhari')
 # Hamad 2026-12-24: no 25% discount box on this page; the two account buttons take its place.
-S = 'margin-top:0;background:var(--navy);color:#fff;padding:9px 6px;display:flex;align-items:center;justify-content:center;gap:10px'
+S = 'margin-top:0;background:var(--navy);color:#fff;padding:9px 6px;display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;font-size:15px'
 P = 'width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--y);flex:none'
 def acct(u, t, img): return go(u, t).replace('class="go"', f'class="go" style="{S}"').replace(f'>{t}<', f'><img src="{img}" alt="" width="44" height="44" style="{P}"><span>{t}</span><')
 DUO = '<div class="duo" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px">' + acct('https://www.instagram.com/hmdalkhudhari', 'حساب حمد', 'hamad.jpg') + acct('https://www.instagram.com/abbaskhaldd', 'حساب عباس', 'abbas.jpg') + '</div>'
