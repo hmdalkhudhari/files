@@ -32,7 +32,7 @@ LOGO = {'Perplexity': 'perplexity.svg', 'Gemini': 'gemini.svg', 'ChatGPT': 'open
 def img(n): return f'<img src="logos/{LOGO[n]}" alt="" width="34" height="34" loading="lazy">'
 # Design (Hamad 2026-12-24: tool logos, more professional): task tiles on top, then one row per tool.
 CSS = """<style>
-h1{margin-top:12px}.acts{grid-template-columns:1fr 1fr}.acts .cl{display:flex;align-items:center;justify-content:center}
+h1{margin-top:8px}.acts{grid-template-columns:1fr}.jump{top:0}section{scroll-margin-top:76px}
 img[src$='gamma.png']{border-radius:50%}
 .tasks{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 6px}
 .tasks a{display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-height:104px;padding:14px;border:1px solid var(--line);border-radius:16px;background:#fff;color:var(--navy);text-decoration:none;font-weight:800;font-size:15.5px;line-height:1.35;box-shadow:0 1px 2px rgba(30,42,102,.05)}
@@ -87,4 +87,8 @@ assert k == 1
 # Hamad 2026-12-24: the file is public, so no «ملف حصري للمجتمع» label.
 h, k = re.subn(r'<span class="kick">.*?</span>\n?', '', h)
 assert k == 1
+# Hamad 2026-12-24: this is a collab file, so none of his own branding on top (bar, logo, tag, library link) and no copy-for-Claude button.
+for pat in (r'<nav class="bar">.*?</nav>\n?', r'<div class="logo".*?</div><div class="tag">.*?</div>\n?', r'<a class="back".*?</a>(?:<br>)?\n?', r'<button class="cl cp".*?</button>'):
+    h, k = re.subn(pat, '', h, flags=re.S)
+    assert k == 1, pat
 f.write_text(h, encoding='utf8')
