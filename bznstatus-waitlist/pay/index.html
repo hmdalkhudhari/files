@@ -1,0 +1,75 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>الدفع · Business Status</title><meta name="robots" content="noindex">
+<link rel="icon" href="/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800;900&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/courses/ui.css">
+<style>
+.w{max-width:560px}
+.opts{display:grid;gap:10px;margin:8px 0 4px}
+.opt{display:grid;grid-template-columns:0 1fr auto;gap:12px;align-items:center;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+.opt input{width:18px;height:18px;accent-color:#F5B800;margin:0}
+.opt b{display:block;font-size:16.5px}.opt small{color:var(--mut)}
+.opt .pr{font:800 18px "Poppins",sans-serif;color:var(--gold);white-space:nowrap}
+.opt:has(input:checked){border-color:var(--gold);background:rgba(245,184,0,.08)}
+.tot{display:flex;justify-content:space-between;align-items:center;margin:20px 0 12px;font-size:17px}
+.tot b{font:800 26px "Poppins",sans-serif;color:var(--gold)}
+.cp{margin-top:14px}.cp summary{cursor:pointer;color:var(--gold);font-weight:700;list-style:none}.cp summary::-webkit-details-marker{display:none}
+.cpr{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:8px}.cpr input{margin:0;text-transform:uppercase}.cpr button{border-radius:14px;border:1px solid var(--gold);background:none;color:var(--gold);font:700 15px "Tajawal";padding:0 18px;cursor:pointer}
+.cpm{font-size:14px;margin-top:6px}.cpm.ok{color:#7be0a4}.cpm.no{color:#ff9d9d}
+.pm{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}.pm span{border:1px solid var(--line);border-radius:8px;padding:3px 10px;font:700 12.5px "Poppins",sans-serif;color:var(--mut)}
+.tm{text-align:center;font-size:13px;color:var(--mut);margin-top:10px}.tm a{color:inherit}
+.safe{display:flex;gap:8px;align-items:center;justify-content:center;color:var(--mut);font-size:13.5px;margin-top:12px}
+</style>
+</head><body>
+<div class="w">
+<nav class="top"><a class="lg" href="/">Business <b>Status</b></a><a class="in" href="/learn/">دخول المتدربين</a></nav>
+<h1 style="font-size:34px">الدفع</h1>
+<form id="f" class="card" novalidate>
+<div class="opt" id="prod" style="cursor:default"><span></span><span><b id="pt"></b><small id="ps"></small></span><span class="pr" id="pp"></span></div>
+<label for="name">الاسم</label><input id="name" name="name" autocomplete="name" required>
+<label for="email">الإيميل</label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" dir="ltr" required>
+<label for="phone">رقم التلفون</label><input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" dir="ltr" placeholder="9XXXXXXX" required>
+<div id="pwb"><label for="pw">اختار كلمة سر لحسابك بالدورة</label><input id="pw" name="pw" type="password" autocomplete="new-password" dir="ltr" minlength="6"><small class="muted">تدخل فيها من أي جهاز بعد الدفع</small></div>
+<details class="cp"><summary>عندك كود خصم؟</summary><div class="cpr"><input id="code" dir="ltr" autocomplete="off" placeholder="الكود" aria-label="كود الخصم"><button type="button" id="cpb">طبّق</button></div><div class="cpm" id="cpm" hidden></div></details>
+<div class="tot"><span>المجموع</span><b id="tot">—</b></div>
+<button class="btn" style="width:100%" id="go">ادفع بأمان</button>
+<div class="err" id="err" hidden></div>
+<div class="safe">🔒 الدفع بصفحة Hesabe الرسمية، وبيانات بطاقتك ما تمر على موقعنا</div>
+<div class="pm"><span>KNET</span><span>VISA</span><span>Mastercard</span></div>
+<p class="tm">بالدفع أنت موافق على <a href="/courses/terms/">الشروط وسياسة الاسترجاع</a></p>
+</form>
+<p class="ft">Business Status · شركة مرخّصة في دولة الكويت</p>
+</div>
+<script>
+(function(){
+var P={course:[40,'الدورة المسجلة','Claude من الصفر إلى AI Agent · وصول سنة'],one2one:[130,'الدورة 1:1','Claude من الصفر إلى AI Agent · ٣ ساعات معاي'],consult:[60,'استشارة خاصة','جلسة أونلاين لمشروعك أو محتواك']},f=document.getElementById('f'),err=document.getElementById('err'),go=document.getElementById('go');
+var q=new URLSearchParams(location.search).get('p');if(!P[q])q='course';var pr=P[q];
+document.getElementById('pt').textContent=pr[1];document.getElementById('ps').textContent=pr[2];document.getElementById('pp').innerHTML=(q==='course'?'<s style="opacity:.55;font-size:.75em">60</s> ':q==='one2one'?'<s style="opacity:.55;font-size:.75em">150</s> ':'')+pr[0]+' د.ك';
+document.getElementById('tot').textContent=pr[0]+' د.ك'+(q==='course'?' (خصم 30٪)':'');document.getElementById('pwb').hidden=q!=='course';
+if(q==='consult'){document.querySelector('.top .in').hidden=true}
+var code='',cpm=document.getElementById('cpm'),ci=document.getElementById('code');
+function tot(a){document.getElementById('tot').textContent=a+' د.ك'}
+document.getElementById('cpb').onclick=function(){var v=ci.value.trim();if(!v)return;cpm.hidden=true;
+ fetch('/api/coupon',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({code:v,p:q})}).then(function(r){return r.json()}).then(function(j){cpm.hidden=false;
+  if(j.ok){code=j.code;cpm.className='cpm ok';cpm.textContent='تم ✓ خصم '+j.pct+'٪ بالكود '+j.code;tot(j.amount)}
+  else{code='';cpm.className='cpm no';cpm.textContent=j.error||'الكود مو صحيح';tot(pr[0])}
+ }).catch(function(){cpm.hidden=false;cpm.className='cpm no';cpm.textContent='تأكد من النت وجرّب مرة ثانية'})};
+var qc=new URLSearchParams(location.search).get('code');if(qc){ci.value=qc;document.querySelector('.cp').open=true;document.getElementById('cpb').click()}
+f.addEventListener('submit',function(e){
+ e.preventDefault();err.hidden=true;
+ var b={p:q,name:f.name.value.trim(),email:f.email.value.trim(),phone:f.phone.value.replace(/\D/g,''),pw:f.pw.value,code:code};
+ function bad(m,el){err.textContent=m;err.hidden=false;el&&el.focus()}
+ if(!b.name)return bad('اكتب اسمك',f.name);
+ if(!/^\S+@\S+\.\S+$/.test(b.email))return bad('الإيميل مو صحيح',f.email);
+ if(b.phone.length<8)return bad('رقم التلفون ٨ أرقام',f.phone);
+ if(q==='course'&&b.pw.length<6)return bad('كلمة السر ٦ حروف أو أكثر',f.pw);
+ go.disabled=true;go.textContent='لحظة...';
+ fetch('/api/checkout',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json()}).then(function(j){
+  if(j.url){try{localStorage.setItem('bz_pay',JSON.stringify({ref:j.ref,p:b.p,email:b.email}))}catch(e){}location.href=j.url;return}
+  bad(j.error||'صار خطأ، جرّب مرة ثانية');go.disabled=false;go.textContent='ادفع بأمان';
+ }).catch(function(){bad('تأكد من النت وجرّب مرة ثانية');go.disabled=false;go.textContent='ادفع بأمان';});
+});
+})();
+</script>
+<script src="/courses/config.js"></script>
+<script src="/t.js" defer></script></body></html>
