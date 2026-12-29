@@ -22,5 +22,5 @@ b += sec(3, 'اعرف وضع وظيفتك · Check your own job',
   + B.pbox('اقرأ هالدراسة ولخصها بالعربي البسيط. وبعدين قول لي وين وظيفتي [اكتب وظيفتك] من التعرض حسب الدراسة، وشنو المهارات اللي أطورها.\nRead this study and summarise it in simple Arabic. Then tell me where my job [write your job] stands on exposure per the study and which skills to build.\n' + RES))
 b += '<section id="s4"><h2>المصادر · Sources</h2><div class="card">' + go(RES, 'Anthropic: Labor market impacts of AI ←') + '</div></section>'
 sects = [('s1','١. الدراسة'),('s2','٢. شنو تقول'),('s3','٣. وظيفتك'),('s4','المصادر')]
-write('jobs-2027', 'وظايف بتختفي: دراسة Anthropic', 'ملف حصري للمجتمع', 'وظايف <em>بتختفي؟</em> الدراسة كاملة', 'دراسة Anthropic عن الوظايف الأكثر تأثراً بالـAI، والتقرير الكامل. عربي وإنجليزي.', sects, b,
+write('jobs-2027', 'وظايف بتختفي: دراسة Anthropic', 'ملف مجاني', 'وظايف <em>بتختفي؟</em> الدراسة كاملة', 'دراسة Anthropic عن الوظايف الأكثر تأثراً بالـAI، والتقرير الكامل. عربي وإنجليزي.', sects, b,
       'من صفحة Anthropic الرسمية «Labor market impacts of AI: A new measure and early evidence» (مارس ٢٠٢٦)، آخر فحص ٢٢ ديسمبر ٢٠٢٦. © حمد الخضري @hmdalkhudhari')
