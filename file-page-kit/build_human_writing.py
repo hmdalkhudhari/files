@@ -22,5 +22,5 @@ b += sec(3, 'استخدمها · Use it',
   + B.pbox('عدّل هالنص بسكيل Human Writing وخله يطلع كأني كاتبه بيدي:\nEdit this text with the Human Writing skill so it reads like I wrote it by hand:'))
 b += '<section id="s4"><h2>المصادر · Sources</h2><div class="card">' + go(WIKI, 'Wikipedia: Signs of AI writing ←') + '</div></section>'
 sects = [('s1','١. العلامات'),('s2','٢. السكيل'),('s3','٣. استخدمها'),('s4','المصادر')]
-write('claude-human-writing', 'Claude يكتب مثل الإنسان', 'ملف حصري للمجتمع', 'خل Claude يكتب <em>مثل الإنسان</em>', 'علامات كتابة الـAI من ويكيبيديا وسكيل يطبقها. الخطوات عربي وإنجليزي.', sects, b,
+write('claude-human-writing', 'Claude يكتب مثل الإنسان', 'ملف مجاني', 'خل Claude يكتب <em>مثل الإنسان</em>', 'علامات كتابة الـAI من ويكيبيديا وسكيل يطبقها. الخطوات عربي وإنجليزي.', sects, b,
       'الخطوات من فيديو حمد، والعلامات من صفحة ويكيبيديا «Signs of AI writing»، آخر فحص ٢٢ ديسمبر ٢٠٢٦. © حمد الخضري @hmdalkhudhari')
