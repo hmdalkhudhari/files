@@ -79,7 +79,7 @@ header='''<header><div class="wrap">
 <span class="kick">ملف مجاني</span>
 <h1><em dir="ltr" data-n="17">17</em> بلوجن رسمي<br>من <em dir="ltr">Anthropic</em> لـClaude</h1>
 <p>شنو يسوي كل واحد، وكيف تثبته بدقيقتين.</p>
-<a class="gl" href="https://bznstatus.com/consult/"><b>لكم خصم خاص<i>٢٥٪</i></b><span>اضغط هنا ←</span></a>
+<a class="gl" href="https://bznstatus.com/courses/1to1/"><b>دورة Claude من الصفر إلى AI Agent</b><span>تعلم كلود من الصفر ←</span></a>
 </div></header>'''
 main=f'''<main class="wrap">
 <section class="how"><h2 style="margin:0">٤ خطوات بس</h2><ol class="steps">{st}</ol></section>

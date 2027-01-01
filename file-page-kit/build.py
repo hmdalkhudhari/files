@@ -55,7 +55,7 @@ page = f'''<!doctype html>
 <span class="kick">{E_(S["kicker"])}</span>
 <h1>{S["h1_html"]}</h1>
 <p>{E_(S["sub"])}</p>
-<a class="gl" href="https://bznstatus.com/consult/"><b>لكم خصم خاص<i>٢٥٪</i></b><span>اضغط هنا ←</span></a>
+<a class="gl" href="https://bznstatus.com/courses/1to1/"><b>دورة Claude من الصفر إلى AI Agent</b><span>تعلم كلود من الصفر ←</span></a>
 {claude_block}
 </div></header>
 <main class="wrap">
