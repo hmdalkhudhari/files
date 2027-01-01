@@ -1,5 +1,29 @@
 [
  {
+  "slug": "capafy-skill",
+  "title": "سو Skill بـClaude وبيعه",
+  "desc": "حوّل خبرتك إلى Skill وارفعه على Capafy، بالأوامر والرسوم والدول",
+  "cat": "Claude",
+  "new": true,
+  "date": "2027-01-01"
+ },
+ {
+  "slug": "ai-agent-5min",
+  "title": "AI Agent بخمس دقايق",
+  "desc": "الأمر اللي يكتب ملف الموظف، وشلون تحطه داخل Project",
+  "cat": "Claude",
+  "new": true,
+  "date": "2027-01-01"
+ },
+ {
+  "slug": "day-trader",
+  "title": "جرّب الصفقة ١٠,٠٠٠ مرة بـClaude",
+  "desc": "١١ مهارة مجانية تختبر الصفقة قبل ما تخاطر، بحساب تجريبي",
+  "cat": "Claude",
+  "new": true,
+  "date": "2027-01-01"
+ },
+ {
   "slug": "claude-5-tools",
   "title": "٥ أدوات مجانية لـClaude",
   "desc": "عيون وأذون، حركات، فيديوات موشن، ذاكرة، وتصميم ما يبين AI، بأوامر التثبيت",
